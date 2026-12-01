@@ -13,7 +13,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $phone = trim($_POST['phone'] ?? '');
 
     if ($phone === '') {
-        header('Location: login.php');
+        header('Location: ' . $base . '/views/pages/public/login.php');
         exit;
     }
 
@@ -21,7 +21,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $_SESSION['pending_phone'] = $countryCode . ' ' . $phone;
 
     // Pindah ke halaman verifikasi OTP
-    header('Location: verifikasi-otp.php');
+    header('Location: ' . $base . '/views/pages/public/verifikasi-otp.php');
     exit;
 }
 
@@ -339,6 +339,6 @@ ob_start();
 
 $content = ob_get_clean();
 
-require __DIR__ . '/../layouts/main.php';
+require __DIR__ . '/../../layouts/main.php';
 
 ?>

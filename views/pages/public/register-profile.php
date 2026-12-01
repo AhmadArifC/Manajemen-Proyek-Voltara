@@ -5,11 +5,12 @@ if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 
+
 $base = '/voltara-app';
 
 // Harus verifikasi OTP terlebih dahulu
 if (empty($_SESSION['otp_verified'])) {
-    header('Location: ' . $base . '/views/pages/verifikasi-otp.php');
+    header('Location: ' . $base . '/views/pages/public/verifikasi-otp.php');
     exit;
 }
 
@@ -60,12 +61,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     unset($_SESSION['register_error']);
 
     // Masuk ke landing page setelah registrasi
-    header('Location: landing.php');
+    header('Location: ' . $base . '/views/pages/landing.php');
     exit;
 }
 
 $pageTitle = 'VOLTARA - Buat Profil User';
 $pageCss = 'register-profile.css';
+$pageJs = 'public/register-profile.js';
 $activePage = 'beranda';
 
 $isLoginPage = false;
@@ -341,36 +343,7 @@ ob_start();
     </div>
 </div>
 
-<!-- JAVASCRIPT UNTUK SWITCH ROLE -->
-<script>
-document.addEventListener('DOMContentLoaded', function () {
-
-    const roleTabs = document.querySelectorAll('.role-tab');
-    const accountType = document.getElementById('accountType');
-
-    roleTabs.forEach(function (tab) {
-
-        tab.addEventListener('click', function () {
-
-            // Hapus selected dari semua tab
-            roleTabs.forEach(function (item) {
-                item.classList.remove('selected');
-            });
-
-            // Aktifkan tab yang diklik
-            this.classList.add('selected');
-
-            // Simpan pilihan ke input hidden
-            accountType.value = this.dataset.role;
-
-        });
-
-    });
-
-});
-</script>
-
 <?php
 $content = ob_get_clean();
-require __DIR__ . '/../layouts/main.php';
+require __DIR__ . '/../../layouts/main.php';
 ?>

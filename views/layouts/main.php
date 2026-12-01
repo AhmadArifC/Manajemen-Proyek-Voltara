@@ -2,25 +2,7 @@
 <?php
 /**
  * views/layouts/main.php
- * Kerangka HTML untuk semua halaman di views/pages/.
- *
- * Cara pakai di halaman (contoh views/pages/landing.php):
- *
- *     $pageTitle  = "VOLTARA - Beranda";
- *     $pageCss    = "landing.css";
- *     $activePage = "beranda";
- *
- *     ob_start();
- *
- *     ... isi halaman (HTML) ...
- *
- *     $content = ob_get_clean();
- *
- *     require __DIR__ . '/../layouts/main.php';
- *
- * Variabel opsional:
- * $showHeader (default true)
- * $showFooter (default true)
+ * Kerangka HTML untuk semua halaman VOLTARA.
  */
 
 if (session_status() === PHP_SESSION_NONE) {
@@ -31,10 +13,11 @@ if (session_status() === PHP_SESSION_NONE) {
 // KONFIGURASI DASAR
 // ========================================
 
-$base       = '/voltara-app'; // Nama folder proyek di htdocs
+$base       = '/voltara-app';
 
 $pageTitle  = $pageTitle  ?? 'VOLTARA';
 $pageCss    = $pageCss    ?? 'landing.css';
+$pageJs     = $pageJs     ?? '';
 $activePage = $activePage ?? '';
 
 $content    = $content    ?? '';
@@ -71,10 +54,17 @@ $showFooter = $showFooter ?? true;
     <link rel="stylesheet"
           href="<?= $base ?>/public/css/<?= htmlspecialchars($pageCss) ?>">
 
+    <!-- LEAFLET CSS KHUSUS HALAMAN PETA -->
+    <?php if (!empty($includeMap)): ?>
+        <link
+            rel="stylesheet"
+            href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        >
+    <?php endif; ?>
+
 </head>
 
 <body>
-
 
 <!-- ========================================
      HEADER
@@ -88,16 +78,11 @@ if ($showHeader) {
 
 ?>
 
-
 <!-- ========================================
      KONTEN UTAMA
 ========================================= -->
 
-<main>
-
-    <?= $content ?>
-
-</main>
+<?= $content ?>
 
 
 <!-- ========================================
@@ -106,148 +91,39 @@ if ($showHeader) {
 
 <?php if ($showFooter) require __DIR__ . '/../components/footer.php'; ?>
 
-<script>
-document.addEventListener('DOMContentLoaded', function () {
-    const toggle = document.getElementById('profileToggle');
-    const menu = document.getElementById('profileMenu');
-
-    if (!toggle || !menu) return;
-
-    toggle.addEventListener('click', function () {
-        const isOpen = menu.classList.toggle('show');
-
-        toggle.classList.toggle('active', isOpen);
-        toggle.setAttribute('aria-expanded', isOpen);
-    });
-
-    document.addEventListener('click', function (event) {
-        if (!toggle.contains(event.target) &&
-            !menu.contains(event.target)) {
-
-            menu.classList.remove('show');
-            toggle.classList.remove('active');
-            toggle.setAttribute('aria-expanded', 'false');
-        }
-    });
-});
-</script>
 
 <!-- ========================================
-     JAVASCRIPT NAVIGASI
+     LEAFLET JAVASCRIPT
 ========================================= -->
 
-<script>
+<?php if (!empty($includeMap)): ?>
 
-document.addEventListener('DOMContentLoaded', function () {
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
-    const menuToggle = document.getElementById('menuToggle');
-    const navMenu = document.getElementById('navMenu');
-    const navbar = document.querySelector('.navbar');
-
-    if (!menuToggle || !navMenu || !navbar) return;
+<?php endif; ?>
 
 
-    // ====================================
-    // TOGGLE HAMBURGER
-    // ====================================
+<!-- ========================================
+     JAVASCRIPT GLOBAL
+========================================= -->
 
-    menuToggle.addEventListener('click', function (event) {
+<script src="<?= $base ?>/public/js/profile-menu.js"></script>
 
-        event.stopPropagation();
+<script src="<?= $base ?>/public/js/navigation.js"></script>
 
-        const isOpen = navMenu.classList.toggle('active');
-
-        menuToggle.setAttribute(
-            'aria-expanded',
-            isOpen ? 'true' : 'false'
-        );
-
-    });
+<script src="<?= $base ?>/public/js/otp-method.js"></script>
 
 
-    // ====================================
-    // MENCEGAH KLIK DI DALAM MENU
-    // DIANGGAP KLIK DI LUAR
-    // ====================================
+<!-- ========================================
+     JAVASCRIPT KHUSUS HALAMAN
+========================================= -->
 
-    navMenu.addEventListener('click', function (event) {
+<?php if (!empty($pageJs)): ?>
 
-        event.stopPropagation();
+<script src="<?= $base ?>/public/js/<?= htmlspecialchars($pageJs) ?>"></script>
 
-    });
+<?php endif; ?>
 
-
-    // ====================================
-    // KLIK DI LUAR NAVBAR
-    // UNTUK MENUTUP MENU
-    // ====================================
-
-    document.addEventListener('click', function (event) {
-
-        if (!navbar.contains(event.target)) {
-
-            navMenu.classList.remove('active');
-
-            menuToggle.setAttribute(
-                'aria-expanded',
-                'false'
-            );
-
-        }
-
-    });
-
-
-    // ====================================
-    // MENUTUP MENU SETELAH LINK DIPILIH
-    // ====================================
-
-    navMenu.querySelectorAll('a').forEach(function (link) {
-
-        link.addEventListener('click', function () {
-
-            navMenu.classList.remove('active');
-
-            menuToggle.setAttribute(
-                'aria-expanded',
-                'false'
-            );
-
-        });
-
-    });
-
-});
-
-</script>
-
-<script>
-document.addEventListener('DOMContentLoaded', function () {
-
-    const methods = document.querySelectorAll('.otp-method');
-
-    methods.forEach(function (method) {
-
-        method.addEventListener('click', function () {
-
-            methods.forEach(function (item) {
-                item.classList.remove('selected');
-            });
-
-            this.classList.add('selected');
-
-            const radio = this.querySelector('input[type="radio"]');
-
-            if (radio) {
-                radio.checked = true;
-            }
-
-        });
-
-    });
-
-});
-</script>
 
 </body>
 </html>

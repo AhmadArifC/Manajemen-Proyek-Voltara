@@ -1,0 +1,701 @@
+:root {
+  --forest: #164e3b;
+  --deep: #073c2d;
+  --lime: #c5f34a;
+  --mint: #b5eed0;
+  --bg: #f5faf1;
+  --ink: #1f2923;
+  --muted: #647168;
+}
+
+body {
+  background: var(--bg);
+}
+
+.booking-page {
+  display: grid;
+  grid-template-columns: minmax(380px, 40%) minmax(0, 1fr);
+  gap: 24px;
+  padding: 28px 3.2%;
+  min-height: calc(100vh - 130px);
+  align-items: start;
+}
+
+.booking-left,
+.booking-right {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+.booking-card,
+.vehicle-card,
+.fare-card,
+.benefit-card {
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 2px 8px #163d2008;
+}
+
+/* FORM PEMESANAN */
+
+.booking-card {
+  padding: 26px 24px;
+}
+
+.booking-card-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.booking-label {
+  display: inline-block;
+  background: var(--lime);
+  color: var(--deep);
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.booking-card-heading h1 {
+  margin: 17px 0 6px;
+  font-size: clamp(20px, 2vw, 26px);
+  line-height: 1.25;
+  color: var(--ink);
+}
+
+.booking-card-heading p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.heading-icon {
+  width: 38px;
+  height: 38px;
+  min-width: 38px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--mint);
+  color: var(--deep);
+  font-size: 19px;
+}
+
+/* INPUT LOKASI */
+
+.booking-form {
+  margin-top: 18px;
+}
+
+.location-input-group {
+  padding: 8px;
+  background: #f1f5ec;
+  border-radius: 14px;
+}
+
+.location-input {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  background: #fff;
+  min-height: 64px;
+}
+
+.pickup-input {
+  border-radius: 10px 10px 4px 4px;
+  border-bottom: 1px solid #edf1e9;
+}
+
+.destination-input {
+  border-radius: 4px 4px 10px 10px;
+}
+
+.location-indicator {
+  width: 16px;
+  height: 16px;
+  min-width: 16px;
+  display: grid;
+  place-items: center;
+}
+
+.pickup-indicator {
+  width: 15px;
+  height: 15px;
+  border: 5px solid #527b12;
+  border-radius: 50%;
+}
+
+.destination-indicator {
+  color: var(--deep);
+  font-size: 17px;
+}
+
+.location-field {
+  flex: 1;
+  min-width: 0;
+}
+
+.location-field label {
+  display: block;
+  color: #3d493f;
+  font-size: 10px;
+  font-weight: 800;
+  margin-bottom: 4px;
+}
+
+.location-field input {
+  width: 100%;
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 13px;
+}
+
+.location-field input::placeholder {
+  color: #a5ada5;
+}
+
+.location-action {
+  width: 32px;
+  height: 32px;
+  border: 0;
+  background: transparent;
+  color: var(--deep);
+  font-size: 22px;
+  cursor: pointer;
+  border-radius: 8px;
+}
+
+.location-action:hover {
+  background: #edf5e8;
+}
+
+/* RINGKASAN RUTE */
+
+.route-summary {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin-top: 12px;
+  padding: 10px 5px;
+  border-radius: 9px;
+  background: var(--lime);
+}
+
+.route-summary-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  text-align: center;
+}
+
+.route-summary-item + .route-summary-item {
+  border-left: 1px solid #a9d52e;
+}
+
+.route-summary-item small {
+  color: #46532e;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.route-summary-item strong {
+  color: var(--deep);
+  font-size: 13px;
+}
+
+.route-note {
+  min-height: 16px;
+  margin: 8px 2px;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.search-driver-button {
+  width: 100%;
+  padding: 12px;
+  border: 0;
+  border-radius: 9px;
+  background: var(--deep);
+  color: var(--lime);
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.search-driver-button:hover {
+  background: var(--forest);
+}
+
+.search-driver-button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+/* PILIHAN ARMADA */
+
+.vehicle-card {
+  padding: 22px 24px;
+}
+
+.vehicle-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.vehicle-heading strong {
+  font-size: 11px;
+  letter-spacing: 0.5px;
+  color: #49544b;
+}
+
+.vehicle-heading span {
+  background: var(--mint);
+  color: var(--deep);
+  border-radius: 20px;
+  padding: 4px 9px;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.vehicle-option {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 100px;
+  padding: 14px;
+  background: var(--forest);
+  border-radius: 13px;
+  color: #fff;
+}
+
+.vehicle-image {
+  width: 85px;
+  min-width: 85px;
+  height: 65px;
+  display: grid;
+  place-items: center;
+  font-size: 48px;
+}
+
+.vehicle-description {
+  min-width: 0;
+}
+
+.vehicle-name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 19px;
+  font-weight: 800;
+}
+
+.vehicle-name span {
+  padding: 3px 6px;
+  background: var(--lime);
+  color: var(--deep);
+  border-radius: 5px;
+  font-size: 9px;
+}
+
+.vehicle-description p {
+  margin: 4px 0;
+  color: #d0dfd4;
+  font-size: 12px;
+}
+
+.vehicle-description small {
+  color: #b5d3bf;
+  font-size: 14px;
+}
+
+/* PENAWARAN HARGA */
+
+.fare-card {
+  padding: 22px 24px;
+}
+
+.fare-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.fare-heading strong {
+  color: var(--ink);
+  font-size: 14px;
+}
+
+.fare-heading span {
+  padding: 5px 9px;
+  border-radius: 20px;
+  background: #e8ece5;
+  color: #536159;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.fare-control {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 15px;
+  border-radius: 12px 12px 0 0;
+  background: #f1f5ec;
+}
+
+.fare-step-button {
+  width: 48px;
+  height: 48px;
+  min-width: 48px;
+  border: 0;
+  border-radius: 50%;
+  background: #e4e9df;
+  color: var(--ink);
+  font-size: 25px;
+  cursor: pointer;
+}
+
+.fare-step-button:hover {
+  background: var(--mint);
+}
+
+.fare-value {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.fare-value small {
+  color: #49544b;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.fare-value strong {
+  color: var(--deep);
+  font-size: clamp(24px, 3vw, 34px);
+  line-height: 1.2;
+}
+
+.fare-note {
+  margin: 0;
+  padding: 10px 12px;
+  background: #f1f5ec;
+  border-radius: 0 0 12px 12px;
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+/* PETA - BAGIAN YANG DIPERBAIKI */
+
+.driver-map-card {
+  position: relative;
+  width: 100%;
+  height: 760px;
+  min-height: 500px;
+  overflow: hidden;
+  border-radius: 16px;
+  background: #dff2df;
+  box-shadow: 0 2px 8px #163d2008;
+}
+
+/* Pembungkus peta harus punya tinggi pasti */
+
+.trip-map-card {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* Elemen Leaflet */
+
+#driverMap {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  z-index: 1;
+  background: #dff2df;
+}
+
+/* STATUS PETA */
+
+.map-driver-status {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  z-index: 500;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: calc(100% - 32px);
+  padding: 10px 14px;
+  border-radius: 30px;
+  background: #fff;
+  box-shadow: 0 2px 8px #172d2615;
+  font-size: 12px;
+}
+
+.map-driver-status strong {
+  color: var(--ink);
+}
+
+.map-driver-status > span:last-child {
+  color: var(--muted);
+}
+
+.status-dot {
+  width: 11px;
+  height: 11px;
+  min-width: 11px;
+  border-radius: 50%;
+  background: #a5d936;
+}
+
+/* LEGENDA PETA */
+
+.map-legend {
+  position: absolute;
+  bottom: 18px;
+  left: 18px;
+  z-index: 500;
+  display: flex;
+  gap: 14px;
+  padding: 10px 13px;
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px #00000018;
+  font-size: 11px;
+}
+
+.map-legend span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.legend-pickup,
+.legend-destination {
+  width: 10px;
+  height: 10px;
+  display: inline-block;
+  border-radius: 50%;
+}
+
+.legend-pickup {
+  background: #5b8614;
+}
+
+.legend-destination {
+  background: #073c2d;
+}
+
+/* LEAFLET MARKER */
+
+.leaflet-div-icon {
+  background: transparent;
+  border: 0;
+}
+
+.custom-map-marker {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border: 3px solid white;
+  border-radius: 50%;
+  background: var(--deep);
+  color: white;
+  font-size: 15px;
+  font-weight: 800;
+  box-shadow: 0 2px 7px #00000040;
+}
+
+.custom-map-marker.pickup {
+  background: #6d9418;
+}
+
+.custom-map-marker.destination {
+  background: var(--deep);
+}
+
+/* INFORMASI TAMBAHAN */
+
+.booking-benefits {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.benefit-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 16px;
+}
+
+.benefit-icon {
+  width: 32px;
+  height: 32px;
+  min-width: 32px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  font-size: 17px;
+  font-weight: bold;
+}
+
+.protection-icon {
+  background: var(--mint);
+  color: var(--deep);
+}
+
+.price-icon {
+  background: var(--lime);
+  color: var(--deep);
+}
+
+.benefit-card strong {
+  display: block;
+  color: var(--ink);
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.benefit-card p {
+  margin: 3px 0 0;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.map-disclaimer {
+  margin: -8px 2px 0;
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1000px) {
+  .booking-page {
+    grid-template-columns: 1fr;
+  }
+
+  .driver-map-card {
+    height: 550px;
+  }
+}
+
+@media (max-width: 600px) {
+  .booking-page {
+    padding: 16px;
+    gap: 16px;
+  }
+
+  .booking-card,
+  .vehicle-card,
+  .fare-card {
+    padding: 18px;
+  }
+
+  .booking-card-heading h1 {
+    font-size: 21px;
+  }
+
+  .booking-card-heading p {
+    font-size: 12px;
+  }
+
+  .vehicle-option {
+    gap: 8px;
+    padding: 12px;
+  }
+
+  .vehicle-image {
+    width: 65px;
+    min-width: 65px;
+    font-size: 38px;
+  }
+
+  .vehicle-name {
+    font-size: 16px;
+  }
+
+  .driver-map-card {
+    height: 430px;
+    min-height: 430px;
+  }
+
+  .map-driver-status {
+    left: 10px;
+    top: 10px;
+    font-size: 9px;
+    padding: 9px 10px;
+    gap: 5px;
+  }
+
+  .map-legend {
+    left: 10px;
+    bottom: 10px;
+    font-size: 9px;
+    gap: 8px;
+  }
+
+  .booking-benefits {
+    grid-template-columns: 1fr;
+  }
+
+  .fare-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .fare-step-button {
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+  }
+}
+
+/* STATUS TARIF MINIMUM */
+.fare-note.minimum-reached,
+#recommendedFare.minimum-reached {
+  display: inline-block;
+  padding: 8px 14px;
+  border-radius: 20px;
+  background: #dc2626;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1.4;
+}

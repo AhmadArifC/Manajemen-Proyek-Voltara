@@ -1,20 +1,23 @@
+
 <?php
 /**
  * views/components/header.php
  */
 
+$base         = $base ?? '';
+$activePage   = $activePage ?? '';
 $isLoginPage  = $isLoginPage ?? false;
 $isDriverPage = $isDriverPage ?? false;
 $isPublicPage = $isPublicPage ?? false;
 
-// Halaman login tetap menampilkan navbar pengunjung.
-// Halaman publik tetap bisa membaca session user.
+// Halaman login tidak menampilkan profil pengguna.
 $user = $isLoginPage
     ? null
     : ($_SESSION['user'] ?? null);
-    
-// Menu halaman publik
-if ($isPublicPage || $isLoginPage) {
+
+
+// MENU PENGUNJUNG
+if (!$user) {
 
     $menu = [
         'beranda' => [
@@ -35,6 +38,8 @@ if ($isPublicPage || $isLoginPage) {
         ],
     ];
 
+
+// MENU SETELAH LOGIN
 } else {
 
     $menu = [
@@ -44,16 +49,17 @@ if ($isPublicPage || $isLoginPage) {
         ],
         'pesan' => [
             'Pesan Kendaraan',
-            $base . '/views/pages/order.php'
+            $base . '/views/pages/public/pesan-kendaraan.php'
         ],
         'riwayat' => [
             'Riwayat Pemesanan',
-            $base . '/views/pages/riwayat.php'
+            $base . '/views/pages/public/riwayat.php'
         ],
     ];
 }
 
-// Inisial nama pengguna
+
+// INISIAL NAMA PENGGUNA
 $initials = '';
 
 if ($user) {
@@ -67,10 +73,12 @@ if ($user) {
 ?>
 
 <header class="navbar <?= $isLoginPage ? 'login-navbar' : '' ?>">
+
     <!-- LOGO -->
     <a href="<?= $base ?>/views/pages/landing.php" class="logo">
         VOLT<span>ARA</span>
     </a>
+
 
     <!-- HAMBURGER BUTTON -->
     <button
@@ -84,131 +92,137 @@ if ($user) {
         ☰
     </button>
 
+
     <!-- NAVIGATION MENU -->
     <nav class="nav-menu" id="navMenu">
 
         <?php foreach ($menu as $key => [$label, $link]): ?>
 
-            <a href="<?= $link ?>"
-               class="<?= $activePage === $key ? 'active' : '' ?>">
-
+            <a
+                href="<?= $link ?>"
+                class="<?= $activePage === $key ? 'active' : '' ?>"
+            >
                 <?= htmlspecialchars($label) ?>
-
             </a>
 
         <?php endforeach; ?>
 
-        <?php if ($user && !$isLoginPage && !$isDriverPage): ?>
 
-    <a href="<?= $base ?>/views/pages/driver.php"
-       class="driver-mode">
+        <?php if ($user && !$isDriverPage): ?>
 
-        Mode Pengemudi
+            <a
+                href="<?= $base ?>/views/pages/driver/driver.php"
+                class="driver-mode"
+            >
+                Mode Pengemudi
+            </a>
 
-    </a>
-
-<?php endif; ?>
+        <?php endif; ?>
 
     </nav>
 
+
     <!-- PROFILE / LOGIN -->
     <div class="nav-profile">
-        
-<?php if ($isLoginPage || !$user): ?>
-    
-            <a href="<?= $base ?>/views/pages/login.php"
-               class="nav-register">
 
+        <?php if (!$user): ?>
+
+            <a
+                href="<?= $base ?>/views/pages/public/login.php"
+                class="nav-register"
+            >
                 Daftar
-
             </a>
 
-            <a href="<?= $base ?>/views/pages/login.php"
-               class="nav-login">
-
+            <a
+                href="<?= $base ?>/views/pages/public/login.php"
+                class="nav-login"
+            >
                 <span>⇥</span> Masuk / Login
-
             </a>
 
-        <?php elseif ($user): ?>
 
-            <button type="button"
-                    class="notification"
-                    aria-label="Notifikasi">
+        <?php else: ?>
 
-                <svg class="icon-bell"
-                     width="20"
-                     height="20"
-                     viewBox="0 0 24 24"
-                     fill="none"
-                     stroke="currentColor"
-                     stroke-width="1.8"
-                     stroke-linecap="round"
-                     stroke-linejoin="round">
+            <!-- NOTIFIKASI -->
+            <button
+                type="button"
+                class="notification"
+                aria-label="Notifikasi"
+            >
 
+                <svg
+                    class="icon-bell"
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                >
                     <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/>
                     <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>
-
                 </svg>
 
             </button>
 
+
+            <!-- PROFILE DROPDOWN -->
             <div class="profile-dropdown">
 
-    <button type="button"
-            class="profile profile-trigger"
-            id="profileToggle"
-            aria-expanded="false"
-            aria-controls="profileMenu">
+                <button
+                    type="button"
+                    class="profile profile-trigger"
+                    id="profileToggle"
+                    aria-expanded="false"
+                    aria-controls="profileMenu"
+                >
 
-        <div class="profile-avatar">
-            <?= htmlspecialchars($initials) ?>
-        </div>
+                    <div class="profile-avatar">
+                        <?= htmlspecialchars($initials) ?>
+                    </div>
 
-        <div class="profile-info">
-            <strong>
-                <?= htmlspecialchars($user['name']) ?>
-            </strong>
+                    <div class="profile-info">
 
-            <small>
-                <?= htmlspecialchars($user['status'] ?? 'Pelanggan') ?>
-            </small>
-        </div>
+                        <strong>
+                            <?= htmlspecialchars($user['name']) ?>
+                        </strong>
 
-        <svg class="profile-chevron"
-             width="14"
-             height="14"
-             viewBox="0 0 24 24"
-             fill="none"
-             stroke="currentColor"
-             stroke-width="2.2"
-             stroke-linecap="round"
-             stroke-linejoin="round">
+                        <small>
+                            <?= htmlspecialchars($user['status'] ?? 'Pelanggan') ?>
+                        </small>
 
-            <path d="m6 9 6 6 6-6"/>
-        </svg>
+                    </div>
 
-    </button>
+                    <svg
+                        class="profile-chevron"
+                        width="14"
+                        height="14"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2.2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                    >
+                        <path d="m6 9 6 6 6-6"/>
+                    </svg>
 
-    <div class="profile-menu" id="profileMenu">
+                </button>
 
-        <a href="<?= $base ?>/views/pages/landing.php?logout=1">
-            <span>↪</span>
-            Logout
-        </a>
 
-    </div>
+                <div class="profile-menu" id="profileMenu">
 
-</div>
+                    <a href="<?= $base ?>/views/pages/landing.php?logout=1">
+                        <span>↪</span>
+                        Logout
+                    </a>
 
-        <?php else: ?>
+                </div>
 
-            <a href="<?= $base ?>/views/pages/login.php"
-               class="nav-login">
-
-                Masuk / Login
-
-            </a>
+            </div>
 
         <?php endif; ?>
 

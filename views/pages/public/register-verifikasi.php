@@ -51,6 +51,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 $pageTitle = 'VOLTARA - Verifikasi Nomor HP';
 $pageCss = 'register-verifikasi.css';
+$pageJs = 'public/register-verifikasi.js';
 $activePage = '';
 $isLoginPage = true;
 
@@ -400,26 +401,10 @@ ob_start();
 
 </div>
 
-<script>
-document.querySelectorAll('.account-tab input').forEach(function (radio) {
-
-    radio.addEventListener('change', function () {
-
-        document.querySelectorAll('.account-tab').forEach(function (tab) {
-            tab.classList.remove('selected');
-        });
-
-        this.closest('.account-tab').classList.add('selected');
-
-    });
-
-});
-</script>
-
 <?php
 
 $content = ob_get_clean();
 
-require __DIR__ . '/../layouts/main.php';
+require __DIR__ . '/../../layouts/main.php';
 
 ?>

@@ -110,7 +110,8 @@ ob_start();
             lonjakan biaya, bayar tunai setelah sampai.
         </p>
 
-        <a href="/voltara-app/views/pages/login.php" class="hero-button">
+
+        <a href=" <?= $base ?>/views/pages/public/login.php" class="hero-button">
             Masuk untuk Pesan
         </a>
 
@@ -446,11 +447,12 @@ ob_start();
 
     <div class="cta-buttons">
 
-        <a href="/voltara-app/views/pages/login.php" class="cta-primary">
+        <a href="<?= $base ?>/views/pages/public/login.php" class="cta-primary">
             Pesan Perjalanan
         </a>
+        
 
-<a href="/voltara-app/views/pages/driver.php" class="cta-secondary">
+        <a href="<?= $base ?>/views/pages/driver/driver.php" class="cta-secondary">
             Daftar Mitra Driver
         </a>
 

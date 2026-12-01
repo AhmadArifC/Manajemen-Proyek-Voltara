@@ -12,7 +12,7 @@
 function render($view, $data = [])
 {
     extract($data);
-
+    
     $viewFile = __DIR__ . '/../views/pages/' . $view . '.php';
 
     if (!is_file($viewFile)) {

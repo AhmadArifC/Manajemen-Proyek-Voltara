@@ -257,7 +257,7 @@ ob_start();
 
                 <form
                     method="POST"
-                    action="<?= $base ?>/views/pages/driver-verifikasi.php"
+                    action="<?= $base ?>/views/pages/driver/driver-verifikasi.php"
                     class="driver-login-form"
                 >
 
@@ -346,7 +346,7 @@ ob_start();
                 <!-- DAFTAR / MASUK -->
                 <div class="driver-register-login">
                     <strong>Belum punya akun?</strong>
-                    <a href="<?= $base ?>/views/pages/driver-register.php">
+                    <a href="<?= $base ?>/views/pages/driver/driver-register.php">
                         Daftar
                     </a>
                     sekarang.
@@ -370,5 +370,5 @@ ob_start();
 
 <?php
 $content = ob_get_clean();
-require __DIR__ . '/../layouts/main.php';
+require __DIR__ . '/../../layouts/main.php';
 ?>

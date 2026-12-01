@@ -12,19 +12,20 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     if (!preg_match('/^[0-9]{4}$/', $otpCode)) {
         $_SESSION['otp_error'] = 'Masukkan 4 digit kode OTP.';
-        header('Location: ' . $base . '/views/pages/verifikasi-otp.php');
+        header('Location: ' . $base . '/views/pages/public/verifikasi-otp.php');
         exit;
     }
 
     // MODE UJI COBA: semua 4 digit diterima
     $_SESSION['otp_verified'] = true;
 
-    header('Location: ' . $base . '/views/pages/register-profile.php');
+    header('Location: ' . $base . '/views/pages/public/register-profile.php');
     exit;
 }
 
 $pageTitle = 'VOLTARA - Verifikasi OTP';
 $pageCss = 'verifikasi-otp.css';
+$pageJs = 'public/verifikasi-otp.js';
 $activePage = '';
 
 $showHeader = false;
@@ -327,6 +328,6 @@ document.addEventListener('DOMContentLoaded', function () {
 
 $content = ob_get_clean();
 
-require __DIR__ . '/../layouts/main.php';
+require __DIR__ . '/../../layouts/main.php';
 
 ?>
