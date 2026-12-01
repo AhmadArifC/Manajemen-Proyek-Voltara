@@ -1,0 +1,1079 @@
+
+:root {
+    --forest: #164e3b;
+    --deep: #073c2d;
+    --lime: #c5f34a;
+    --mint: #b5eed0;
+    --bg: #f5faf1;
+    --ink: #1f2923;
+    --muted: #647168;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+.booking-shell {
+    display: grid;
+    grid-template-columns: minmax(370px, 40%) minmax(500px, 1fr);
+    gap: 24px;
+    padding: 24px 3.2%;
+    align-items: start;
+}
+
+.booking-left {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.booking-card,
+.map-card,
+.info-card {
+    background: white;
+    border: 1px solid #edf2e9;
+    border-radius: 16px;
+    box-shadow: 0 1px 2px #163d2010;
+}
+
+
+/* FORM LOKASI */
+
+.main-form-card {
+    padding: 32px 24px 24px;
+}
+
+.section-label {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    background: var(--lime);
+    color: #17261b;
+    padding: 4px 9px;
+    border-radius: 30px;
+}
+
+.card-heading-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 15px;
+}
+
+.card-heading-row h1 {
+    font-size: 25px;
+    margin: 0;
+    color: var(--ink);
+}
+
+.car-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: var(--mint);
+    display: grid;
+    place-items: center;
+}
+
+.intro {
+    font-size: 13px;
+    color: #536159;
+    line-height: 1.55;
+    margin: 8px 0 12px;
+}
+
+
+/* LOKASI */
+
+.location-form {
+    background: #f1f5ec;
+    border-radius: 14px;
+    padding: 12px;
+    position: relative;
+}
+
+.route-line {
+    position: absolute;
+    left: 19px;
+    top: 42px;
+    height: 75px;
+    border-left: 2px solid #b6c5b7;
+}
+
+.location-row {
+    background: white;
+    border-radius: 9px;
+    min-height: 54px;
+    padding: 8px 40px 8px 9px;
+    position: relative;
+    margin-bottom: 10px;
+}
+
+.location-row label {
+    display: block;
+    font-size: 10px;
+    font-weight: 700;
+    margin-bottom: 3px;
+    color: #46544b;
+}
+
+.location-row input {
+    width: 100%;
+    border: 0;
+    outline: 0;
+    font: inherit;
+    font-size: 13px;
+    background: transparent;
+    color: var(--ink);
+}
+
+.location-row input::placeholder {
+    color: #b2beb5;
+}
+
+.route-dot {
+    position: absolute;
+    left: -24px;
+    top: 22px;
+    width: 12px;
+    height: 12px;
+    border: 4px solid #507900;
+    background: white;
+    border-radius: 50%;
+    z-index: 2;
+}
+
+.route-flag {
+    position: absolute;
+    left: -24px;
+    top: 17px;
+    color: var(--deep);
+}
+
+.locate-btn,
+.swap-btn {
+    position: absolute;
+    right: 9px;
+    top: 12px;
+    border: 0;
+    background: transparent;
+    font-size: 20px;
+    cursor: pointer;
+    color: var(--deep);
+}
+
+.search-btn {
+    display: block;
+    width: 100%;
+    border: 0;
+    padding: 12px;
+    border-radius: 10px;
+    background: var(--forest);
+    color: white;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 12px;
+}
+
+.search-btn:hover {
+    background: var(--deep);
+}
+
+.form-message {
+    font-size: 12px;
+    padding: 8px 2px 0;
+    color: var(--deep);
+}
+
+
+/* ARMADA */
+
+.vehicle-selection {
+    padding: 24px;
+}
+
+.selection-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    gap: 10px;
+}
+
+.green-pill {
+    background: var(--mint);
+    border-radius: 30px;
+    padding: 4px 9px;
+    white-space: nowrap;
+}
+
+.vehicle-option {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--forest);
+    border-radius: 13px;
+    color: white;
+    padding: 16px;
+}
+
+.vehicle-option img {
+    width: 88px;
+    height: 62px;
+    object-fit: contain;
+    border-radius: 10px;
+}
+
+.vehicle-text {
+    flex: 1;
+}
+
+.vehicle-title {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    flex-wrap: wrap;
+}
+
+.vehicle-text strong {
+    font-size: 20px;
+}
+
+.premium {
+    font-size: 10px;
+    background: var(--lime);
+    color: var(--deep);
+    padding: 3px 5px;
+    border-radius: 4px;
+}
+
+.vehicle-text small {
+    display: block;
+    color: #b2d4bd;
+    font-size: 12px;
+    margin-top: 2px;
+}
+
+.capacity {
+    display: block;
+    color: #8ab99d;
+    font-size: 16px;
+    margin-top: 3px;
+}
+
+
+/* PETA */
+
+.booking-right {
+    min-width: 0;
+}
+
+.map-card {
+    height: min(66vh, 760px);
+    min-height: 550px;
+    position: relative;
+    overflow: hidden;
+    background: #e5f5e7;
+}
+
+.map-status {
+    position: absolute;
+    z-index: 500;
+    top: 16px;
+    left: 16px;
+    background: white;
+    border-radius: 28px;
+    padding: 10px 16px;
+    box-shadow: 0 2px 8px #172d2615;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.status-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #9ad438;
+}
+
+#map {
+    height: 100%;
+    width: 100%;
+}
+
+
+/* INFO */
+
+.info-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 14px;
+}
+
+.info-card {
+    display: flex;
+    gap: 12px;
+    padding: 16px;
+    min-height: 88px;
+}
+
+.info-icon {
+    height: 32px;
+    width: 32px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: var(--mint);
+    flex-shrink: 0;
+}
+
+.info-icon.deal {
+    background: var(--lime);
+}
+
+.info-card strong {
+    font-size: 14px;
+    color: var(--ink);
+}
+
+.info-card p {
+    font-size: 12px;
+    color: #536159;
+    line-height: 1.5;
+    margin: 3px 0 0;
+}
+
+
+/* PENAWARAN */
+
+.offer-card {
+    padding: 28px 24px 24px;
+}
+
+.offer-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 18px;
+    flex-wrap: wrap;
+}
+
+.offer-header h3 {
+    font-size: 15px;
+    color: var(--ink);
+    margin: 0;
+}
+
+.recommendation {
+    background: #e2e7df;
+    color: #455149;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.recommendation.minimum-reached {
+    background: #f4777c;
+    color: #6e1017;
+}
+
+.offer-box {
+    background: #f1f5ec;
+    border-radius: 14px;
+    padding: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.price-adjust {
+    width: 48px;
+    height: 48px;
+    min-width: 48px;
+    border: none;
+    border-radius: 50%;
+    background: #e0e5dc;
+    color: var(--ink);
+    font-size: 26px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.price-adjust:hover {
+    background: var(--mint);
+}
+
+.price-adjust:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.price-display {
+    text-align: center;
+    flex: 1;
+    min-width: 0;
+}
+
+.price-display label {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    color: #46544b;
+    margin-bottom: 3px;
+}
+
+.price-display strong {
+    font-size: clamp(25px, 4vw, 34px);
+    color: var(--deep);
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.offer-submit {
+    width: 100%;
+    border: none;
+    border-radius: 9px;
+    padding: 12px;
+    margin-top: 10px;
+    background: var(--deep);
+    color: var(--lime);
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.offer-submit:hover {
+    background: var(--forest);
+}
+
+.offer-submit:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.offer-note {
+    font-size: 12px;
+    color: var(--muted);
+    margin: 10px 0 0;
+    text-align: center;
+}
+
+
+/* STATUS PENCARIAN */
+
+.waiting-card {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.waiting-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.waiting-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--ink);
+}
+
+.waiting-title strong {
+    font-size: 16px;
+}
+
+.waiting-symbol {
+    color: var(--forest);
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.bidding-pill {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--forest);
+    background: var(--mint);
+    padding: 5px 9px;
+    border-radius: 20px;
+}
+
+
+/* STATUS MENCARI */
+
+.driver-search-status {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    background: #f6faf4;
+    border-radius: 12px;
+    padding: 14px;
+}
+
+.search-icon-box {
+    width: 50px;
+    height: 50px;
+    min-width: 50px;
+    background: var(--deep);
+    color: var(--lime);
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+}
+
+.search-icon {
+    font-size: 26px;
+    animation: searchPulse 1.2s infinite;
+}
+
+.search-status-text {
+    min-width: 0;
+}
+
+.search-status-text > strong {
+    display: block;
+    color: var(--forest);
+    font-size: 17px;
+}
+
+.search-timer {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+.timer-dot {
+    width: 7px;
+    height: 7px;
+    background: #789000;
+    border-radius: 50%;
+    animation: searchPulse 1.2s infinite;
+}
+
+
+/* DRIVER YANG DIHUBUNGI */
+
+.driver-contact-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #eef3ed;
+    padding: 12px;
+    border-radius: 10px;
+}
+
+.driver-avatar-group {
+    display: flex;
+    flex-shrink: 0;
+}
+
+.driver-avatar {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    color: white;
+    font-size: 11px;
+    font-weight: 700;
+    border: 2px solid white;
+    margin-left: -5px;
+}
+
+.driver-avatar:first-child {
+    margin-left: 0;
+}
+
+.avatar-one {
+    background: #164e3b;
+}
+
+.avatar-two {
+    background: #667900;
+}
+
+.avatar-three {
+    background: #87938b;
+}
+
+.driver-contact-info p {
+    font-size: 11px;
+    color: #455149;
+    line-height: 1.5;
+    margin: 0;
+}
+
+
+/* ILUSTRASI PENCARIAN */
+
+.search-illustration {
+    background: #f1f5ec;
+    border-radius: 14px;
+    min-height: 260px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    padding: 20px;
+}
+
+.illustration-circle {
+    width: 190px;
+    height: 190px;
+    position: relative;
+    border-radius: 50%;
+    background: #557400;
+    display: grid;
+    place-items: center;
+}
+
+.eco-face {
+    width: 140px;
+    height: 140px;
+    background: var(--lime);
+    border-radius: 48% 48% 45% 45%;
+    position: relative;
+    transform: rotate(-8deg);
+}
+
+.face-eye {
+    position: absolute;
+    top: 48px;
+    width: 13px;
+    height: 13px;
+    background: #164e3b;
+    border-radius: 50%;
+}
+
+.eye-left {
+    left: 36px;
+}
+
+.eye-right {
+    right: 36px;
+}
+
+.face-cheek {
+    position: absolute;
+    top: 70px;
+    width: 17px;
+    height: 10px;
+    background: #91d58b;
+    border-radius: 50%;
+}
+
+.cheek-left {
+    left: 15px;
+}
+
+.cheek-right {
+    right: 15px;
+}
+
+.face-mouth {
+    position: absolute;
+    left: 50px;
+    top: 75px;
+    width: 40px;
+    height: 22px;
+    border-bottom: 4px solid #164e3b;
+    border-radius: 50%;
+}
+
+.magnifier {
+    position: absolute;
+    left: -12px;
+    top: 78px;
+    width: 90px;
+    height: 90px;
+    z-index: 2;
+    transform: rotate(-35deg);
+}
+
+.magnifier-lens {
+    width: 74px;
+    height: 74px;
+    border: 9px solid #ffb17c;
+    background: #b5eed0a0;
+    border-radius: 50%;
+}
+
+.magnifier-handle {
+    position: absolute;
+    width: 16px;
+    height: 38px;
+    background: #ffb17c;
+    border-radius: 12px;
+    left: 29px;
+    top: 65px;
+}
+
+.leaf {
+    position: absolute;
+    color: var(--lime);
+    font-size: 24px;
+}
+
+.leaf-left {
+    left: -25px;
+    top: 10px;
+}
+
+.leaf-right {
+    right: -20px;
+    top: 5px;
+}
+
+.search-illustration p {
+    font-size: 13px;
+    color: #455149;
+    margin: 15px 0 0;
+}
+
+@keyframes searchPulse {
+    0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: 0.5;
+        transform: scale(1.15);
+    }
+}
+
+
+/* DAFTAR DRIVER */
+
+.driver-offers {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.driver-offer-item {
+    background: #f1f5ec;
+    border-radius: 12px;
+    padding: 12px;
+}
+
+.driver-offer-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.driver-profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+}
+
+.driver-photo-placeholder {
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    background: var(--forest);
+    color: var(--lime);
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.driver-profile-info {
+    min-width: 0;
+}
+
+.driver-profile-info strong {
+    font-size: 13px;
+    color: var(--ink);
+}
+
+.driver-rating {
+    display: inline-block;
+    font-size: 10px;
+    color: #46544b;
+    background: #dfe7dc;
+    padding: 2px 5px;
+    border-radius: 4px;
+    margin-left: 3px;
+}
+
+.driver-details {
+    font-size: 11px;
+    color: #536159;
+    line-height: 1.5;
+    margin-top: 3px;
+}
+
+.driver-price-area {
+    text-align: right;
+    flex-shrink: 0;
+}
+
+.driver-price-area small {
+    display: block;
+    font-size: 9px;
+    font-weight: 700;
+    color: #536159;
+}
+
+.driver-price-area strong {
+    font-size: 19px;
+    color: var(--deep);
+    white-space: nowrap;
+}
+
+.choose-driver-btn {
+    width: 100%;
+    border: 0;
+    border-radius: 8px;
+    padding: 9px;
+    margin-top: 10px;
+    background: var(--forest);
+    color: white;
+    cursor: pointer;
+    font-size: 12px;
+    transition: 0.2s;
+}
+
+.choose-driver-btn:hover {
+    background: var(--deep);
+}
+
+.choose-driver-btn.selected {
+    background: var(--lime);
+    color: var(--deep);
+    font-weight: 700;
+}
+
+
+/* DRIVER TERPILIH */
+
+.selected-driver-box {
+    padding: 12px;
+    background: #e5f5e7;
+    border-radius: 10px;
+    border: 1px solid #b5eed0;
+}
+
+.selected-driver-message {
+    font-size: 13px;
+    color: var(--deep);
+    font-weight: 600;
+}
+
+
+/* PEMBAYARAN */
+
+.payment-info {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    background: #e5eadf;
+    padding: 14px;
+    border-radius: 12px;
+}
+
+.payment-icon {
+    width: 38px;
+    height: 38px;
+    min-width: 38px;
+    background: var(--deep);
+    color: var(--lime);
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+}
+
+.payment-info strong {
+    display: block;
+    font-size: 11px;
+    color: var(--ink);
+}
+
+.payment-info p {
+    font-size: 11px;
+    line-height: 1.6;
+    color: #536159;
+    margin: 4px 0 0;
+}
+
+
+/* KONFIRMASI */
+
+.confirm-booking {
+    width: 100%;
+    border: 0;
+    padding: 14px;
+    border-radius: 12px;
+    background: var(--lime);
+    color: var(--deep);
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    box-shadow: 0 2px 5px #163d2015;
+}
+
+.confirm-booking:hover {
+    filter: brightness(0.96);
+}
+
+
+/* BATAL */
+
+.cancel-booking {
+    width: 100%;
+    border: 0;
+    padding: 12px;
+    border-radius: 10px;
+    background: #ffe8e6;
+    color: #d41414;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.cancel-booking:hover {
+    background: #ffd6d3;
+}
+
+.cancel-note {
+    text-align: center;
+    font-size: 11px;
+    color: #536159;
+    margin: -6px 0 0;
+}
+
+
+/* RESPONSIVE */
+
+@media (max-width: 1000px) {
+
+    .booking-shell {
+        grid-template-columns: 1fr;
+    }
+
+    .map-card {
+        height: 60vh;
+        min-height: 420px;
+    }
+
+    .info-cards {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+
+    .booking-shell {
+        padding: 16px;
+        gap: 16px;
+    }
+
+    .main-form-card {
+        padding: 22px 16px;
+    }
+
+    .card-heading-row h1 {
+        font-size: 21px;
+    }
+
+    .vehicle-selection {
+        padding: 18px;
+    }
+
+    .vehicle-option {
+        padding: 10px;
+    }
+
+    .vehicle-option img {
+        width: 70px;
+    }
+
+    .vehicle-text strong {
+        font-size: 16px;
+    }
+
+    .capacity {
+        font-size: 14px;
+    }
+
+    .map-card {
+        min-height: 380px;
+        height: 55vh;
+    }
+
+    .map-status {
+        font-size: 11px;
+        left: 10px;
+        top: 10px;
+    }
+
+    .info-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .offer-card {
+        padding: 18px;
+    }
+
+    .offer-header {
+        align-items: flex-start;
+    }
+
+    .offer-box {
+        padding: 12px 8px;
+        gap: 8px;
+    }
+
+    .price-adjust {
+        width: 42px;
+        height: 42px;
+        min-width: 42px;
+    }
+
+    .price-display strong {
+        font-size: 25px;
+    }
+
+    .waiting-card {
+        padding: 14px;
+    }
+
+    .driver-offer-top {
+        align-items: flex-start;
+    }
+
+    .driver-price-area strong {
+        font-size: 16px;
+    }
+
+    .driver-photo-placeholder {
+        width: 38px;
+        height: 38px;
+        min-width: 38px;
+    }
+
+}
