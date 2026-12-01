@@ -1,15 +1,19 @@
+
 <?php
 
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 
+// Path dasar aplikasi
+$base = '/voltara-app';
+
 // Proses logout
 if (isset($_GET['logout'])) {
     $_SESSION = [];
     session_destroy();
 
-    header('Location: /voltara-app/views/pages/landing.php');
+    header('Location: ' . $base . '/views/pages/landing.php');
     exit;
 }
 
@@ -110,8 +114,7 @@ ob_start();
             lonjakan biaya, bayar tunai setelah sampai.
         </p>
 
-
-        <a href=" <?= $base ?>/views/pages/public/login.php" class="hero-button">
+        <a href="<?= $base ?>/views/pages/public/login.php" class="hero-button">
             Masuk untuk Pesan
         </a>
 
@@ -216,7 +219,7 @@ ob_start();
 <!-- ================= PRICE NEGOTIATION ================= -->
 
 <section class="pricing-section" id="pricing">
-    
+
     <div class="pricing-container">
 
         <div class="pricing-content">
@@ -374,9 +377,9 @@ ob_start();
         <div class="vehicle-image">
 
             <img
-    src="/voltara-app/public/img/voltara-car.jpg"
-    alt="Armada mobil listrik VOLTARA"
->
+                src="<?= $base ?>/public/img/voltara-car.jpg"
+                alt="Armada mobil listrik VOLTARA"
+            >
 
             <div class="vehicle-overlay">
 
@@ -450,7 +453,6 @@ ob_start();
         <a href="<?= $base ?>/views/pages/public/login.php" class="cta-primary">
             Pesan Perjalanan
         </a>
-        
 
         <a href="<?= $base ?>/views/pages/driver/driver.php" class="cta-secondary">
             Daftar Mitra Driver

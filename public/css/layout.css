@@ -521,19 +521,19 @@ svg {
   }
 }
 
-/* ==============================
+/* ========================================
    PROFILE DROPDOWN
-============================== */
+======================================== */
 
 .profile-dropdown {
   position: relative;
-  width: max-content;
+  display: inline-block;
+  width: auto;
   z-index: 1000;
 }
 
 .profile-trigger {
   width: 100%;
-  border: none;
   cursor: pointer;
   font: inherit;
   text-align: left;
@@ -542,21 +542,21 @@ svg {
 .profile-menu {
   display: none;
   position: absolute;
-  top: 100%;
+  top: calc(100% + 5px);
   right: 0;
 
-  width: 100%;
-  min-width: 0;
+  width: 150px;
+  min-width: 150px;
   box-sizing: border-box;
 
-  background: #fff;
+  background: #ffffff;
   border: 1px solid #e8e8e8;
-  border-top: none;
-
-  border-radius: 0 0 14px 14px;
+  border-radius: 10px;
 
   padding: 5px;
-  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.1);
+
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.12);
+  z-index: 1001;
 }
 
 .profile-menu.show {
@@ -568,7 +568,7 @@ svg {
   align-items: center;
   gap: 10px;
 
-  min-height: 48px;
+  min-height: 42px;
   padding: 0 12px;
 
   color: #d93636;
@@ -577,8 +577,8 @@ svg {
   font-size: 12px;
   font-weight: 600;
 
-  border-radius: 9px;
-  transition: background 0.2s;
+  border-radius: 8px;
+  transition: background 0.2s ease;
 }
 
 .profile-menu a:hover {
@@ -587,10 +587,6 @@ svg {
 
 .profile-trigger .profile-chevron {
   transition: transform 0.2s ease;
-}
-
-.profile-trigger.active {
-  border-radius: 14px 14px 0 0;
 }
 
 .profile-trigger.active .profile-chevron {
