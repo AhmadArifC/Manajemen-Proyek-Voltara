@@ -1,67 +1,30 @@
-
 <?php
+require_once __DIR__ . '/../../../bootstrap.php';
+require_once BASE_PATH . '/controllers/auth_controller.php';
 
-if (session_status() === PHP_SESSION_NONE) {
-    session_start();
-}
+$base = BASE_URL;
 
-
-$base = '/voltara-app';
-
-// Harus verifikasi OTP terlebih dahulu
-if (empty($_SESSION['otp_verified'])) {
+if (empty($_SESSION['pending_user_id']) || empty($_SESSION['otp_verified'])) {
     header('Location: ' . $base . '/views/pages/public/verifikasi-otp.php');
     exit;
 }
 
-// Ambil pilihan role dari tahap verifikasi sebelumnya
 $selectedRole = $_SESSION['pending_role'] ?? 'penumpang';
-
-// Pastikan pilihan role valid
 if (!in_array($selectedRole, ['penumpang', 'driver'], true)) {
     $selectedRole = 'penumpang';
 }
 
-// Proses penyimpanan profil
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-
-    $name = trim($_POST['name'] ?? '');
-    $phone = $_SESSION['pending_phone'] ?? '';
-    $quietRide = isset($_POST['quiet_ride']);
-
-    // Ambil pilihan role dari tombol yang dipilih
-    $accountType = $_POST['account_type'] ?? $selectedRole;
-
-    if (!in_array($accountType, ['penumpang', 'driver'], true)) {
-        $accountType = 'penumpang';
-    }
-
-    if ($name === '' || !isset($_POST['terms'])) {
-        $_SESSION['register_error'] = 'Nama dan persetujuan wajib diisi.';
-        $_SESSION['pending_role'] = $accountType;
-
+    try {
+        $hasil = authSaveProfile($_POST, $_FILES);
+        header('Location: ' . authRedirectUrl($hasil['next']));
+    } catch (ApiException $e) {
+        $_SESSION['register_error'] = $e->getMessage();
+        if (in_array($_POST['account_type'] ?? '', ['penumpang', 'driver'], true)) {
+            $_SESSION['pending_role'] = $_POST['account_type'];
+        }
         header('Location: register-profile.php');
-        exit;
     }
-
-    // Simpan data pengguna ke session
-    $_SESSION['user'] = [
-    'name' => $name,
-    'phone' => $phone,
-    'role' => 'user',
-    'account_type' => 'penumpang',
-    'status' => 'Pelanggan',
-    'quiet_ride' => $quietRide
-];
-
-    unset($_SESSION['pending_phone']);
-    unset($_SESSION['pending_role']);
-    unset($_SESSION['otp_verified']);
-    unset($_SESSION['otp_method']);
-    unset($_SESSION['register_error']);
-
-    // Masuk ke landing page setelah registrasi
-    header('Location: ' . $base . '/views/pages/landing.php');
     exit;
 }
 
@@ -143,7 +106,7 @@ ob_start();
                 </div>
             <?php endif; ?>
 
-            <form method="POST" action="" class="profile-form">
+            <form method="POST" action="" class="profile-form" enctype="multipart/form-data">
 
                 <!-- ROLE YANG DIPILIH -->
                 <input

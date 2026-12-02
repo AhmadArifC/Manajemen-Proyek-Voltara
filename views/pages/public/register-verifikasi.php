@@ -1,51 +1,28 @@
-
 <?php
+require_once __DIR__ . '/../../../bootstrap.php';
+require_once BASE_PATH . '/controllers/auth_controller.php';
 
-if (session_status() === PHP_SESSION_NONE) {
-    session_start();
-}
-
-$base = '/voltara-app';
-
-// Pilihan akun sebelumnya, default Penumpang
+$base = BASE_URL;
 $selectedRole = $_SESSION['pending_role'] ?? 'penumpang';
 
-// Proses tombol Lanjutkan & Kirim OTP
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $accountType = in_array($_POST['account_type'] ?? '', ['penumpang', 'driver'], true)
+        ? $_POST['account_type'] : 'penumpang';
 
-    $countryCode = $_POST['country_code'] ?? '+62';
-    $phone = trim($_POST['phone'] ?? '');
-    $otpMethod = $_POST['otp_method'] ?? 'whatsapp';
-    $accountType = $_POST['account_type'] ?? 'penumpang';
-
-    // Validasi jenis akun
-    if (!in_array($accountType, ['penumpang', 'driver'], true)) {
-        $_SESSION['error'] = 'Jenis akun tidak valid.';
+    try {
+        authRequestOtp([
+            'mode'         => 'register',
+            'country_code' => $_POST['country_code'] ?? '+62',
+            'phone'        => $_POST['phone'] ?? '',
+            'otp_method'   => $_POST['otp_method'] ?? 'whatsapp',
+            'account_type' => $accountType,
+        ]);
+        header('Location: verifikasi-otp.php');
+    } catch (ApiException $e) {
+        $_SESSION['error'] = $e->getMessage();
+        $_SESSION['pending_role'] = $accountType;
         header('Location: register-verifikasi.php');
-        exit;
     }
-
-    // Validasi metode OTP
-    if (!in_array($otpMethod, ['whatsapp', 'sms'], true)) {
-        $otpMethod = 'whatsapp';
-    }
-
-    // Validasi nomor HP
-    $phone = preg_replace('/[^0-9]/', '', $phone);
-
-    if (empty($phone)) {
-        $_SESSION['error'] = 'Nomor HP wajib diisi.';
-        header('Location: register-verifikasi.php');
-        exit;
-    }
-
-    // Simpan data sementara ke session
-    $_SESSION['pending_phone'] = $countryCode . ' ' . $phone;
-    $_SESSION['otp_method'] = $otpMethod;
-    $_SESSION['pending_role'] = $accountType;
-
-    // Pindah ke halaman OTP
-    header('Location: verifikasi-otp.php');
     exit;
 }
 

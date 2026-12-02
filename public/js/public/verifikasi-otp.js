@@ -63,35 +63,51 @@ document.addEventListener("DOMContentLoaded", function () {
   });
 
   // Countdown kirim ulang OTP
-  let seconds = 48;
-
+  const API = "/voltara-app/api/index.php";
   const countdown = document.getElementById("countdown");
   const resendButton = document.getElementById("resendOtp");
+  let timer = null;
 
-  const timer = setInterval(function () {
-    seconds--;
+  function startCountdown(total) {
+    let seconds = total;
+    clearInterval(timer);
+    resendButton.disabled = true;
+    render();
 
-    const minute = String(Math.floor(seconds / 60)).padStart(2, "0");
-    const second = String(seconds % 60).padStart(2, "0");
+    timer = setInterval(function () {
+      seconds--;
+      render();
+      if (seconds <= 0) {
+        clearInterval(timer);
+        resendButton.disabled = false;
+      }
+    }, 1000);
 
-    countdown.textContent = minute + ":" + second;
-
-    if (seconds <= 0) {
-      clearInterval(timer);
-      countdown.textContent = "00:00";
-      resendButton.disabled = false;
+    function render() {
+      const m = String(Math.floor(Math.max(0, seconds) / 60)).padStart(2, "0");
+      const s = String(Math.max(0, seconds) % 60).padStart(2, "0");
+      countdown.textContent = m + ":" + s;
     }
-  }, 1000);
+  }
 
-  // Kirim ulang OTP
-  resendButton.addEventListener("click", function () {
-    alert("Fitur kirim ulang OTP perlu dihubungkan ke backend.");
-  });
+  async function resendOtp(method) {
+    try {
+      const response = await fetch(API + "?r=auth/resend-otp", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ otp_method: method }),
+      });
+      const json = await response.json();
+      if (!json.ok) throw new Error(json.message);
+      startCountdown(json.data.cooldown);
+    } catch (error) {
+      alert(error.message);
+    }
+  }
 
-  // Pengiriman OTP melalui SMS
-  document.getElementById("smsFallback").addEventListener("click", function () {
-    alert("Fitur pengiriman SMS perlu dihubungkan ke backend.");
-  });
+  startCountdown(48);
+  resendButton.addEventListener("click", function () { resendOtp("whatsapp"); });
+  document.getElementById("smsFallback").addEventListener("click", function () { resendOtp("sms"); });
 
   // Validasi sebelum submit
   form.addEventListener("submit", function (event) {

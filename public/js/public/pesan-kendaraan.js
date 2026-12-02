@@ -61,6 +61,8 @@ document.addEventListener("DOMContentLoaded", function () {
   let minimumFare = 0;
 
   let routeCalculated = false;
+  let lastRoute = null;
+  let pollTimer = null;
   let calculatingRoute = false;
 
   let routeTimer = null;
@@ -145,6 +147,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
   // RESET INFORMASI RUTE
   function resetRoute() {
+    lastRoute = null;
     requestNumber++;
 
     routeCalculated = false;
@@ -452,6 +455,7 @@ document.addEventListener("DOMContentLoaded", function () {
       routeStatus.textContent = "Menghitung jarak dan estimasi perjalanan...";
 
       const route = await calculateRoute(pickup, destination);
+            lastRoute = { pickup: pickup, destination: destination, distanceKm: route.distance / 1000 };
 
       if (currentRequest !== requestNumber) return;
 
@@ -592,6 +596,77 @@ document.addEventListener("DOMContentLoaded", function () {
     );
   });
 
+  const API = "/voltara-app/api/index.php";
+
+  async function apiCall(route, body) {
+    const options = body
+      ? { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) }
+      : {};
+    const response = await fetch(API + "?r=" + route, options);
+    const json = await response.json();
+    if (!json.ok) {
+      const error = new Error(json.message);
+      error.status = response.status;
+      throw error;
+    }
+    return json.data;
+  }
+
+  async function submitOrder(pickupText, destinationText, price) {
+    if (!lastRoute) return;
+
+    searchButton.disabled = true;
+    routeStatus.textContent = "Mengirim pesananmu...";
+
+    try {
+      const order = await apiCall("order/create", {
+        alamat_jemput: pickupText,
+        jemput_lat: lastRoute.pickup.lat,
+        jemput_lng: lastRoute.pickup.lon,
+        alamat_tujuan: destinationText,
+        tujuan_lat: lastRoute.destination.lat,
+        tujuan_lng: lastRoute.destination.lon,
+        jarak_km: lastRoute.distanceKm,
+        harga_awal: price,
+      });
+
+      routeStatus.textContent = "Pesanan terkirim. Menunggu tawaran driver...";
+      pollOrder(order.id_pesanan);
+    } catch (error) {
+      if (error.status === 401 || error.status === 403) {
+        window.location.href = "/voltara-app/views/pages/public/login.php";
+        return;
+      }
+      routeStatus.textContent = error.message;
+      searchButton.disabled = false;
+    }
+  }
+
+  function pollOrder(idPesanan) {
+    clearInterval(pollTimer);
+
+    pollTimer = setInterval(async function () {
+      try {
+        const data = await apiCall("order/status&id_pesanan=" + idPesanan);
+        const status = data.order.status;
+
+        if (status === "menawar") {
+          routeStatus.textContent = data.offers.length + " driver mengirim tawaran.";
+          // TODO tim frontend: tampilkan data.offers sebagai kartu, tombol pilih memanggil
+          // apiCall("order/choose-offer", { id_pesanan: idPesanan, id_penawaran: ... })
+        }
+
+        if (status !== "mencari" && status !== "menawar") {
+          clearInterval(pollTimer);
+          routeStatus.textContent = "Status pesanan: " + status;
+        }
+      } catch (error) {
+        clearInterval(pollTimer);
+        routeStatus.textContent = error.message;
+      }
+    }, 4000);
+  }
+
   // TOMBOL CARI TAWARAN: UNTUK MENCARI DRIVER
   bookingForm.addEventListener("submit", function (event) {
     event.preventDefault();
@@ -620,29 +695,7 @@ document.addEventListener("DOMContentLoaded", function () {
       return;
     }
 
-    /*
-     * BAGIAN PENCARIAN DRIVER
-     *
-     * Hubungkan bagian ini dengan controller pencarian driver
-     * ketika endpoint/backend pencarian driver sudah tersedia.
-     */
-
-    routeStatus.textContent =
-      "Mencari driver untuk perjalanan " +
-      pickup +
-      " menuju " +
-      destination +
-      " dengan tawaran " +
-      formatRupiah(price) +
-      ".";
-
-    console.log("Data pencarian driver:", {
-      pickup: pickup,
-      destination: destination,
-      distance: distanceDisplay.textContent,
-      duration: durationDisplay.textContent,
-      fare: price,
-    });
+    submitOrder(pickup, destination, price);
   });
 
   // JALANKAN PETA

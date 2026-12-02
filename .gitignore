@@ -1,0 +1,8 @@
+# Dokumen pribadi driver dan log OTP jangan pernah ikut ke GitHub
+storage/uploads/
+storage/otp.log
+
+# Editor dan sistem
+.vscode/
+.DS_Store
+Thumbs.db

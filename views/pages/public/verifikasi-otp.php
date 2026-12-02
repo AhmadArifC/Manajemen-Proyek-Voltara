@@ -1,25 +1,22 @@
 <?php
+require_once __DIR__ . '/../../../bootstrap.php';
+require_once BASE_PATH . '/controllers/auth_controller.php';
 
-if (session_status() === PHP_SESSION_NONE) {
-    session_start();
+$base = BASE_URL;
+
+if (empty($_SESSION['pending_user_id'])) {
+    header('Location: ' . $base . '/views/pages/public/login.php');
+    exit;
 }
 
-$base = '/voltara-app';
-
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-
-    $otpCode = trim($_POST['otp_code'] ?? '');
-
-    if (!preg_match('/^[0-9]{4}$/', $otpCode)) {
-        $_SESSION['otp_error'] = 'Masukkan 4 digit kode OTP.';
+    try {
+        $hasil = authVerifyOtp(['otp_code' => $_POST['otp_code'] ?? '']);
+        header('Location: ' . authRedirectUrl($hasil['next']));
+    } catch (ApiException $e) {
+        $_SESSION['otp_error'] = $e->getMessage();
         header('Location: ' . $base . '/views/pages/public/verifikasi-otp.php');
-        exit;
     }
-
-    // MODE UJI COBA: semua 4 digit diterima
-    $_SESSION['otp_verified'] = true;
-
-    header('Location: ' . $base . '/views/pages/public/register-profile.php');
     exit;
 }
 
@@ -32,6 +29,8 @@ $showHeader = false;
 $showFooter = false;
 
 $phoneNumber = $_SESSION['pending_phone'] ?? '+62 812-3456-7890';
+$otpError = $_SESSION['otp_error'] ?? '';
+unset($_SESSION['otp_error']);
 
 ?>
 
@@ -73,6 +72,11 @@ $phoneNumber = $_SESSION['pending_phone'] ?? '+62 812-3456-7890';
             </span>
 
         </div>
+<?php if (!empty($otpError)): ?>
+    <div style="background:#fee2e2;color:#991b1b;padding:10px 14px;border-radius:10px;margin-bottom:12px;font-size:14px;">
+        <?= htmlspecialchars($otpError) ?>
+    </div>
+<?php endif; ?>
 
 
         <!-- OTP FORM -->

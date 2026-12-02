@@ -1,29 +1,27 @@
 <?php
+require_once __DIR__ . '/../../../bootstrap.php';
+require_once BASE_PATH . '/controllers/auth_controller.php';
 
-if (session_status() === PHP_SESSION_NONE) {
-    session_start();
-}
+$base = BASE_URL;
 
-$base = '/voltara-app';
-
-// Proses ketika tombol Lanjutkan diklik
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-
-    $countryCode = $_POST['country_code'] ?? '+62';
-    $phone = trim($_POST['phone'] ?? '');
-
-    if ($phone === '') {
+    try {
+        authRequestOtp([
+            'mode'         => 'login',
+            'country_code' => $_POST['country_code'] ?? '+62',
+            'phone'        => $_POST['phone'] ?? '',
+            'otp_method'   => $_POST['otp_method'] ?? 'whatsapp',
+        ]);
+        header('Location: ' . $base . '/views/pages/public/verifikasi-otp.php');
+    } catch (ApiException $e) {
+        $_SESSION['error'] = $e->getMessage();
         header('Location: ' . $base . '/views/pages/public/login.php');
-        exit;
     }
-
-    // Simpan nomor HP untuk halaman OTP
-    $_SESSION['pending_phone'] = $countryCode . ' ' . $phone;
-
-    // Pindah ke halaman verifikasi OTP
-    header('Location: ' . $base . '/views/pages/public/verifikasi-otp.php');
     exit;
 }
+
+$error = $_SESSION['error'] ?? '';
+unset($_SESSION['error']);
 
 $pageTitle  = "VOLTARA - Masuk";
 $pageCss    = 'login.css';
@@ -153,6 +151,11 @@ ob_start();
 
             </div>
 
+<?php if (!empty($error)): ?>
+    <div style="background:#fee2e2;color:#991b1b;padding:10px 14px;border-radius:10px;margin-bottom:12px;font-size:14px;">
+        <?= htmlspecialchars($error) ?>
+    </div>
+<?php endif; ?>
 
             <!-- LOGIN FORM -->
 
