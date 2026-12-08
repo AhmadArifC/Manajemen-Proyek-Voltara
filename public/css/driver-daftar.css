@@ -1,0 +1,837 @@
+/* =========================================
+   DRIVER REGISTER PAGE
+========================================= */
+
+.driver-register-page {
+  background: #f2faf2;
+  color: #063d2d;
+  padding: 30px 4.6% 38px;
+  min-height: 100vh;
+}
+
+/* =========================================
+   PROGRESS
+========================================= */
+
+.driver-progress {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #ffffff;
+  border-radius: 13px;
+  padding: 17px 20px;
+  margin-bottom: 48px;
+  box-shadow: 0 3px 15px rgba(0, 50, 35, 0.025);
+}
+
+.progress-step {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+}
+
+.step-number {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #eff2ef;
+  color: #8b948e;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.progress-step.active .step-number {
+  background: #d1f35c;
+  color: #173b22;
+}
+
+.progress-step strong {
+  display: block;
+  color: #a1aaa4;
+  font-size: 10px;
+  letter-spacing: 0.3px;
+  margin-bottom: 3px;
+}
+
+.progress-step.active strong {
+  display: inline-block;
+  color: #173b22;
+  background: #d9f47b;
+  padding: 3px 6px;
+  border-radius: 4px;
+}
+
+.progress-step p {
+  margin: 0;
+  color: #555f59;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.progress-divider {
+  width: 1px;
+  height: 34px;
+  background: #e6ece7;
+  margin: 0 25px;
+}
+
+/* =========================================
+   MAIN LAYOUT
+========================================= */
+
+.driver-register-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(390px, 1fr);
+  gap: 32px;
+  align-items: start;
+}
+
+.driver-intro {
+  min-width: 0;
+}
+
+.intro-labels {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 22px;
+}
+
+.intro-labels span {
+  background: #bcebd5;
+  color: #164532;
+  border-radius: 3px;
+  padding: 3px 5px;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.intro-labels small {
+  color: #4f5e54;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.intro-badge {
+  display: inline-block;
+  background: #d7f36b;
+  color: #263e0d;
+  border-radius: 5px;
+  padding: 5px 8px;
+  font-size: 10px;
+  font-weight: 800;
+  margin-bottom: 12px;
+}
+
+.driver-intro h1 {
+  color: #003d2c;
+  font-size: clamp(27px, 3vw, 40px);
+  line-height: 1.12;
+  letter-spacing: -1.5px;
+  margin: 0 0 12px;
+  font-weight: 800;
+}
+
+.driver-intro h1 span {
+  display: block;
+  color: #667400;
+  margin-top: 3px;
+}
+
+.intro-description {
+  color: #59635c;
+  font-size: 14px;
+  line-height: 1.65;
+  margin: 0 0 18px;
+}
+
+/* =========================================
+   CAR IMAGE
+========================================= */
+
+.driver-car-image {
+  height: 205px;
+  border-radius: 13px;
+  overflow: hidden;
+  position: relative;
+  background: linear-gradient(135deg, #dcebdc, #9db8a1);
+  box-shadow: 0 4px 10px rgba(0, 50, 35, 0.12);
+  margin-bottom: 18px;
+}
+
+.driver-car-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.car-image-caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 30px 14px 12px;
+  color: white;
+  background: linear-gradient(transparent, rgba(0, 35, 23, 0.85));
+}
+
+.car-image-caption strong {
+  font-size: 13px;
+}
+
+.car-image-caption span {
+  color: #d5e8dc;
+  font-size: 11px;
+}
+
+.car-lightning {
+  position: absolute;
+  right: 15px;
+  bottom: 13px;
+  color: #d7f34d;
+  font-size: 23px;
+}
+
+/* =========================================
+   BENEFIT CARDS
+========================================= */
+
+.driver-benefits {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.benefit-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  padding: 14px;
+  background: #eaf5e9;
+  border-radius: 11px;
+}
+
+.benefit-icon {
+  width: 37px;
+  height: 37px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.benefit-icon.lime {
+  background: #d5f15f;
+  color: #163b24;
+}
+
+.benefit-icon.dark {
+  background: #00432e;
+  color: #ffffff;
+}
+
+.benefit-icon.pale {
+  background: #dce9df;
+  color: #174b35;
+}
+
+.benefit-card h3 {
+  color: #06412e;
+  font-size: 15px;
+  margin: 1px 0 3px;
+}
+
+.benefit-card p {
+  color: #58645c;
+  font-size: 12px;
+  line-height: 1.55;
+  margin: 0;
+}
+
+/* =========================================
+   DOCUMENT CARD
+========================================= */
+
+.document-card {
+  background: #ffffff;
+  padding: 17px;
+  border-radius: 13px;
+  margin-top: 20px;
+  box-shadow: 0 3px 14px rgba(0, 50, 35, 0.035);
+}
+
+.document-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 13px;
+}
+
+.document-heading h3 {
+  margin: 0;
+  font-size: 16px;
+  color: #073f2d;
+}
+
+.document-heading > span {
+  background: #edf3ec;
+  color: #59665c;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 4px 7px;
+  border-radius: 4px;
+}
+
+.document-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.document-item {
+  background: #f0f8ef;
+  border-radius: 8px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.document-item strong {
+  color: #234d2a;
+  font-size: 11px;
+}
+
+.document-item span {
+  color: #69746c;
+  font-size: 10px;
+}
+
+.driver-help {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  background: #eaf2e9;
+  padding: 12px;
+  border-radius: 9px;
+  margin-top: 14px;
+}
+
+.help-icon {
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #d7f36b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.driver-help div {
+  flex: 1;
+  min-width: 0;
+}
+
+.driver-help div strong {
+  display: block;
+  color: #07432f;
+  font-size: 11px;
+}
+
+.driver-help div p {
+  margin: 3px 0 0;
+  color: #657067;
+  font-size: 10px;
+}
+
+.help-number {
+  color: #06422e;
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+/* =========================================
+   FORM CARD
+========================================= */
+
+.driver-form-card {
+  background: #ffffff;
+  padding: 32px;
+  border-radius: 17px;
+  box-shadow: 0 12px 28px rgba(0, 49, 32, 0.12);
+  margin-top: 0;
+}
+
+.account-switch {
+  display: flex;
+  align-items: center;
+  background: #edf5ed;
+  border-radius: 12px;
+  padding: 4px;
+  margin-bottom: 17px;
+}
+
+.account-switch span {
+  flex: 1;
+  text-align: center;
+  padding: 10px;
+  color: #56645a;
+  font-size: 12px;
+  font-weight: 700;
+  border-radius: 9px;
+}
+
+.account-switch .active {
+  color: #ffffff;
+  background: #174d3a;
+  box-shadow: 0 2px 5px rgba(0, 50, 35, 0.13);
+}
+
+.form-badge {
+  display: inline-block;
+  background: #d8f36c;
+  color: #25420e;
+  border-radius: 20px;
+  padding: 5px 10px;
+  font-size: 10px;
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+
+.driver-form-card h2 {
+  color: #003e2d;
+  font-size: 24px;
+  letter-spacing: -0.7px;
+  margin: 0 0 4px;
+}
+
+.form-description {
+  color: #5c665f;
+  font-size: 12px;
+  line-height: 1.6;
+  margin: 0 0 17px;
+}
+
+/* =========================================
+   FORM INPUTS
+========================================= */
+
+.form-group {
+  margin-bottom: 15px;
+}
+
+.form-group > label,
+.label-row label {
+  display: block;
+  color: #172b20;
+  font-size: 11px;
+  font-weight: 800;
+  margin-bottom: 7px;
+}
+
+.form-group > label span {
+  float: right;
+  color: #b64a4a;
+  font-weight: 500;
+}
+
+.label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.label-row small {
+  color: #69736c;
+  font-size: 10px;
+}
+
+.input-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 46px;
+  background: #f1f8f0;
+  border: 1px solid #edf3ec;
+  border-radius: 9px;
+  padding: 0 12px;
+}
+
+.input-icon {
+  color: #849389;
+  font-size: 17px;
+}
+
+.input-wrapper input,
+.input-wrapper select {
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #283b30;
+  font-size: 12px;
+  font-family: inherit;
+}
+
+.input-wrapper input::placeholder {
+  color: #89938c;
+}
+
+.input-wrapper select {
+  cursor: pointer;
+}
+
+.phone-wrapper {
+  display: flex;
+  align-items: center;
+  height: 47px;
+  background: #edf5eb;
+  border: 1px solid #e2eee1;
+  border-radius: 9px;
+  padding: 0 10px;
+  gap: 10px;
+}
+
+.country-code {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #243a2d;
+  font-size: 12px;
+  border-right: 1px solid #d7e3d6;
+  padding-right: 10px;
+  white-space: nowrap;
+}
+
+.indonesia-flag {
+  width: 17px;
+  height: 12px;
+  display: inline-block;
+  background: linear-gradient(to bottom, #e3262e 50%, #ffffff 50%);
+  border: 1px solid #d6d6d6;
+}
+
+.phone-wrapper input {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #20372a;
+  font-size: 13px;
+  font-family: inherit;
+  font-weight: 600;
+}
+
+.phone-wrapper input::placeholder {
+  color: #8a958d;
+  font-weight: 400;
+}
+
+.phone-check {
+  color: #6d8b22;
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.phone-hint {
+  display: block;
+  color: #667269;
+  font-size: 10px;
+  margin-top: 7px;
+}
+
+/* =========================================
+   OTP METHOD
+========================================= */
+
+.otp-method-options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+}
+
+.otp-method-option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  background: #f0f5ef;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.otp-method-option.selected {
+  background: #e8f4e9;
+  border-color: #d9e9da;
+}
+
+.otp-method-option input {
+  display: none;
+}
+
+.method-icon {
+  width: 29px;
+  height: 29px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 7px;
+  background: #174d3a;
+  color: #ffffff;
+  font-size: 15px;
+}
+
+.sms-icon {
+  background: #e2eae3;
+  color: #718078;
+}
+
+.otp-method-option strong {
+  display: block;
+  color: #33443a;
+  font-size: 10px;
+}
+
+.otp-method-option small {
+  display: block;
+  color: #7a867c;
+  font-size: 9px;
+  margin-top: 2px;
+}
+
+.otp-method-option.selected strong {
+  color: #06432e;
+}
+
+.otp-method-option.selected small {
+  color: #66802d;
+}
+
+/* =========================================
+   SUBMIT AND NOTES
+========================================= */
+
+.driver-submit {
+  width: 100%;
+  min-height: 47px;
+  border: 0;
+  border-radius: 10px;
+  background: #003d2b;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  margin-top: 2px;
+  transition: 0.2s ease;
+  box-shadow: 0 3px 6px rgba(0, 50, 35, 0.12);
+}
+
+.driver-submit:hover {
+  background: #07543b;
+  transform: translateY(-1px);
+}
+
+.form-register-note {
+  text-align: center;
+  color: #46554b;
+  font-size: 11px;
+  margin-top: 18px;
+}
+
+.form-register-note strong {
+  color: #123e2d;
+}
+
+.form-register-note a {
+  color: #344b3a;
+  text-decoration: underline;
+  font-weight: 700;
+}
+
+.form-terms {
+  max-width: 340px;
+  text-align: center;
+  color: #8a938d;
+  font-size: 10px;
+  line-height: 1.5;
+  margin: 8px auto 0;
+}
+
+.form-terms u {
+  cursor: pointer;
+}
+
+.driver-form-error {
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: #fff0f0;
+  color: #a83232;
+  border: 1px solid #f3d1d1;
+  font-size: 12px;
+  margin-bottom: 15px;
+}
+
+/* =========================================
+   STATISTICS
+========================================= */
+
+.driver-statistics {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+  background: #eaf5e9;
+  border-radius: 13px;
+  padding: 22px 20px;
+  margin-top: 35px;
+}
+
+.driver-statistics div {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.driver-statistics strong {
+  color: #003e2d;
+  font-size: 25px;
+  font-weight: 800;
+}
+
+.driver-statistics div:nth-child(2) strong {
+  color: #6b7800;
+}
+
+.driver-statistics span {
+  color: #5d695f;
+  font-size: 11px;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 900px) {
+  .driver-register-content {
+    grid-template-columns: 1fr;
+  }
+
+  .driver-form-card {
+    max-width: 620px;
+    width: 100%;
+    margin: 0 auto;
+  }
+
+  .driver-intro {
+    max-width: 700px;
+  }
+}
+
+@media (max-width: 600px) {
+  .driver-register-page {
+    padding: 20px 15px 28px;
+  }
+
+  .driver-progress {
+    padding: 12px 9px;
+    margin-bottom: 28px;
+  }
+
+  .progress-step {
+    gap: 6px;
+  }
+
+  .step-number {
+    width: 26px;
+    height: 26px;
+    font-size: 11px;
+  }
+
+  .progress-step strong {
+    font-size: 8px;
+  }
+
+  .progress-step p {
+    font-size: 9px;
+  }
+
+  .progress-divider {
+    margin: 0 7px;
+    height: 28px;
+  }
+
+  .driver-intro h1 {
+    font-size: 29px;
+  }
+
+  .intro-description {
+    font-size: 13px;
+  }
+
+  .driver-car-image {
+    height: 185px;
+  }
+
+  .driver-form-card {
+    padding: 22px 17px;
+  }
+
+  .driver-form-card h2 {
+    font-size: 22px;
+  }
+
+  .document-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .driver-help {
+    flex-wrap: wrap;
+  }
+
+  .help-number {
+    margin-left: 39px;
+  }
+
+  .driver-statistics {
+    grid-template-columns: 1fr 1fr;
+    padding: 18px;
+    gap: 20px;
+  }
+
+  .driver-statistics strong {
+    font-size: 22px;
+  }
+}
+
+@media (max-width: 380px) {
+  .otp-method-options {
+    grid-template-columns: 1fr;
+  }
+
+  .intro-labels {
+    flex-wrap: wrap;
+  }
+
+  .progress-divider {
+    margin: 0 4px;
+  }
+}

@@ -5,6 +5,10 @@
  * Kerangka HTML untuk semua halaman VOLTARA.
  */
 
+// ========================================
+// SESSION
+// ========================================
+
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
@@ -13,14 +17,19 @@ if (session_status() === PHP_SESSION_NONE) {
 // KONFIGURASI DASAR
 // ========================================
 
-$base = '';
+$base       = '';
 
-$pageTitle  = $pageTitle  ?? 'VOLTARA';
-$pageCss    = $pageCss    ?? 'landing.css';
-$pageJs     = $pageJs     ?? '';
+$pageTitle = $pageTitle ?? 'VOLTARA';
+
+$pageCss = $pageCss ?? 'landing.css';
+$pageJs = $pageJs ?? '';
+
+$headerCss = $headerCss ?? '';
+$headerJs = $headerJs ?? '';
+
 $activePage = $activePage ?? '';
 
-$content    = $content    ?? '';
+$content = $content ?? '';
 
 $showHeader = $showHeader ?? true;
 $showFooter = $showFooter ?? true;
@@ -36,30 +45,57 @@ $showFooter = $showFooter ?? true;
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title><?= htmlspecialchars($pageTitle) ?></title>
+    <title><?= htmlspecialchars($pageTitle, ENT_QUOTES, 'UTF-8') ?></title>
 
     <!-- GOOGLE FONT -->
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
 
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
-          rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
 
     <!-- CSS GLOBAL -->
-    <link rel="stylesheet"
-          href="<?= $base ?>/public/css/layout.css">
+
+    <link
+        rel="stylesheet"
+        href="<?= htmlspecialchars($base, ENT_QUOTES, 'UTF-8') ?>/public/css/layout.css"
+    >
 
     <!-- CSS KHUSUS HALAMAN -->
-    <link rel="stylesheet"
-          href="<?= $base ?>/public/css/<?= htmlspecialchars($pageCss) ?>">
+
+    <?php if (!empty($pageCss)): ?>
+
+        <link
+            rel="stylesheet"
+            href="<?= htmlspecialchars($base, ENT_QUOTES, 'UTF-8') ?>/public/css/<?= htmlspecialchars($pageCss, ENT_QUOTES, 'UTF-8') ?>"
+        >
+
+    <?php endif; ?>
+
+    <!-- CSS KHUSUS DRIVER HEADER -->
+
+    <?php if (!empty($headerCss)): ?>
+
+        <link
+            rel="stylesheet"
+            href="<?= htmlspecialchars($base, ENT_QUOTES, 'UTF-8') ?>/public/css/<?= htmlspecialchars($headerCss, ENT_QUOTES, 'UTF-8') ?>"
+        >
+
+    <?php endif; ?>
 
     <!-- LEAFLET CSS KHUSUS HALAMAN PETA -->
+
     <?php if (!empty($includeMap)): ?>
+
         <link
             rel="stylesheet"
             href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
         >
+
     <?php endif; ?>
 
 </head>
@@ -67,16 +103,15 @@ $showFooter = $showFooter ?? true;
 <body>
 
 <!-- ========================================
-     HEADER
+     HEADER PUBLIK
 ========================================= -->
 
-<?php
+<?php if ($showHeader): ?>
 
-if ($showHeader) {
-    require __DIR__ . '/../components/header.php';
-}
+    <?php require __DIR__ . '/../components/header.php'; ?>
 
-?>
+<?php endif; ?>
+
 
 <!-- ========================================
      KONTEN UTAMA
@@ -86,10 +121,14 @@ if ($showHeader) {
 
 
 <!-- ========================================
-     FOOTER
+     FOOTER PUBLIK
 ========================================= -->
 
-<?php if ($showFooter) require __DIR__ . '/../components/footer.php'; ?>
+<?php if ($showFooter): ?>
+
+    <?php require __DIR__ . '/../components/footer.php'; ?>
+
+<?php endif; ?>
 
 
 <!-- ========================================
@@ -98,7 +137,7 @@ if ($showHeader) {
 
 <?php if (!empty($includeMap)): ?>
 
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
 <?php endif; ?>
 
@@ -107,11 +146,25 @@ if ($showHeader) {
      JAVASCRIPT GLOBAL
 ========================================= -->
 
-<script src="<?= $base ?>/public/js/profile-menu.js"></script>
+<script src="<?= htmlspecialchars($base, ENT_QUOTES, 'UTF-8') ?>/public/js/profile-menu.js"></script>
 
-<script src="<?= $base ?>/public/js/navigation.js"></script>
+<script src="<?= htmlspecialchars($base, ENT_QUOTES, 'UTF-8') ?>/public/js/navigation.js"></script>
 
-<script src="<?= $base ?>/public/js/otp-method.js"></script>
+<script src="<?= htmlspecialchars($base, ENT_QUOTES, 'UTF-8') ?>/public/js/otp-method.js"></script>
+
+
+<!-- ========================================
+     JAVASCRIPT DRIVER HEADER
+========================================= -->
+
+<?php if (!empty($headerJs)): ?>
+
+    <script
+        src="<?= htmlspecialchars($base, ENT_QUOTES, 'UTF-8') ?>/public/js/<?= htmlspecialchars($headerJs, ENT_QUOTES, 'UTF-8') ?>"
+        defer
+    ></script>
+
+<?php endif; ?>
 
 
 <!-- ========================================
@@ -120,7 +173,10 @@ if ($showHeader) {
 
 <?php if (!empty($pageJs)): ?>
 
-<script src="<?= $base ?>/public/js/<?= htmlspecialchars($pageJs) ?>"></script>
+    <script
+        src="<?= htmlspecialchars($base, ENT_QUOTES, 'UTF-8') ?>/public/js/<?= htmlspecialchars($pageJs, ENT_QUOTES, 'UTF-8') ?>"
+        defer
+    ></script>
 
 <?php endif; ?>
 

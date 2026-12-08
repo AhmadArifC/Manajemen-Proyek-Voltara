@@ -1,25 +1,70 @@
+
 <?php
+
 require_once __DIR__ . '/../../../bootstrap.php';
-require_once BASE_PATH . '/controllers/auth_controller.php';
+
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
 
 $base = BASE_URL;
 
-if (empty($_SESSION['pending_user_id'])) {
+// Pastikan nomor HP tersedia
+if (empty($_SESSION['pending_phone'])) {
+    $_SESSION['error'] = 'Silakan masukkan nomor HP terlebih dahulu.';
     header('Location: ' . $base . '/views/pages/public/login.php');
     exit;
 }
 
+// Proses verifikasi OTP
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    try {
-        $hasil = authVerifyOtp(['otp_code' => $_POST['otp_code'] ?? '']);
-        header('Location: ' . authRedirectUrl($hasil['next']));
-    } catch (ApiException $e) {
-        $_SESSION['otp_error'] = $e->getMessage();
+
+    $otpCode = $_POST['otp_code'] ?? '';
+
+    // Validasi 4 digit OTP
+    if (!preg_match('/^[0-9]{4}$/', $otpCode)) {
+        $_SESSION['otp_error'] = 'Masukkan 4 digit kode OTP yang benar.';
         header('Location: ' . $base . '/views/pages/public/verifikasi-otp.php');
+        exit;
     }
+
+    // Mode login
+    if (($_SESSION['otp_mode'] ?? '') === 'login') {
+
+        // Simpan data user sementara di session
+        $_SESSION['user'] = [
+            'name' => 'user',
+            'phone' => $_SESSION['pending_phone'],
+            'role' => 'user',
+            'status' => 'Pelanggan',
+            'quiet_ride' => false
+        ];
+
+        $_SESSION['otp_verified'] = true;
+
+        // Bersihkan data sementara
+        unset(
+            $_SESSION['pending_phone'],
+            $_SESSION['otp_method'],
+            $_SESSION['otp_mode'],
+            $_SESSION['otp_error']
+        );
+
+        // Langsung menuju landing
+        header('Location: ' . $base . '/views/pages/landing.php');
+        exit;
+    }
+
+    // Mode registrasi
+    $_SESSION['otp_verified'] = true;
+
+    unset($_SESSION['otp_error']);
+
+    header('Location: ' . $base . '/views/pages/public/register-profile.php');
     exit;
 }
 
+// Pengaturan halaman
 $pageTitle = 'VOLTARA - Verifikasi OTP';
 $pageCss = 'verifikasi-otp.css';
 $pageJs = 'public/verifikasi-otp.js';
@@ -28,9 +73,12 @@ $activePage = '';
 $showHeader = false;
 $showFooter = false;
 
-$phoneNumber = $_SESSION['pending_phone'] ?? '+62 812-3456-7890';
+$phoneNumber = $_SESSION['pending_phone'] ?? '';
 $otpError = $_SESSION['otp_error'] ?? '';
+
 unset($_SESSION['otp_error']);
+
+ob_start();
 
 ?>
 

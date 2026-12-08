@@ -259,7 +259,9 @@ ob_start();
                     method="POST"
                     action="<?= $base ?>/views/pages/driver/driver-verifikasi.php"
                     class="driver-login-form"
+                    
                 >
+                <input type="hidden" name="action" value="request_otp">
 
                     <!-- NOMOR HP -->
                     <div class="driver-field-heading">
