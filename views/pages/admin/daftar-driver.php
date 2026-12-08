@@ -141,7 +141,7 @@ $statusLabels = [
                 Keuangan & Kas Tunai
             </a>
 
-            <a class="nav-link <?= activeMenu('pengaturan.php', $currentPage) ?>" href="pengaturan.php">
+            <a class="nav-link <?= activeMenu('pengaturan-sistem.php', $currentPage) ?>" href="pengaturan-sistem.php">
                 <i class="fa-solid fa-sliders"></i>
                 Pengaturan Sistem
             </a>

@@ -86,8 +86,8 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
 
 
             <!-- PENGATURAN -->
-            <a class="nav-link <?= basename($_SERVER['PHP_SELF']) == 'pengaturan.php' ? 'active' : '' ?>"
-               href="pengaturan.php">
+            <a class="nav-link <?= basename($_SERVER['PHP_SELF']) == 'pengaturan-sistem.php' ? 'active' : '' ?>"
+               href="pengaturan-sistem.php">
 
                 <i class="fa-solid fa-sliders"></i>
                 Pengaturan Sistem
