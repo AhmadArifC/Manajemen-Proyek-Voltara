@@ -311,32 +311,6 @@ function e($value) {
             </div>
 
 
-            <!-- TABS -->
-
-            <div class="settings-tabs">
-
-                <button class="tab-button active" data-tab="tarif">
-                    <i class="fa-solid fa-money-bill-wave"></i>
-                    Umum & Kebijakan Tarif
-                </button>
-
-                <button class="tab-button" data-tab="verifikasi">
-                    <i class="fa-solid fa-id-card"></i>
-                    Verifikasi Driver & AI OCR
-                </button>
-
-                <button class="tab-button" data-tab="otp">
-                    <i class="fa-regular fa-message"></i>
-                    Notifikasi & Gateway SMS/WA
-                </button>
-
-                <button class="tab-button" data-tab="keamanan">
-                    <i class="fa-solid fa-shield-halved"></i>
-                    Keamanan & Akses Akun
-                </button>
-
-            </div>
-
 
             <!-- SETTINGS GRID -->
 
