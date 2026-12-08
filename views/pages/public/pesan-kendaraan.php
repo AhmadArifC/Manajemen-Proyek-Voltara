@@ -263,7 +263,232 @@ ob_start();
                 CARI TAWARAN
             </button>
 
+            <!-- PANEL PENCARIAN DRIVER -->
+            <div
+                class="driver-search-card"
+                id="driverSearchCard"
+                hidden
+            >
+
+                <div class="driver-search-heading">
+
+                    <strong>
+                        ◎ Belum ada penawaran
+                    </strong>
+
+                    <span class="bidding-badge">
+                        BIDDING AKTIF
+                    </span>
+
+                </div>
+
+                <!-- STATUS PENCARIAN -->
+                <div class="driver-search-status">
+
+                    <div class="search-status-icon">
+                        ◎
+                    </div>
+
+                    <div class="search-status-info">
+
+                        <strong id="driverSearchTitle">
+                            Mencari Driver EV...
+                        </strong>
+
+                        <p>
+                            <span class="search-status-dot"></span>
+
+                            <span id="driverSearchDescription">
+                                Menghubungi mitra pengemudi terdekat
+                            </span>
+
+                            <span id="searchTimer">
+                                (00:00)
+                            </span>
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <!-- ILUSTRASI PENCARIAN -->
+                <div class="driver-search-illustration">
+
+                    <div class="search-illustration-circle">
+
+                        <span class="search-car">
+                            🚙
+                        </span>
+
+                        <span class="search-magnifier">
+                            ⌕
+                        </span>
+
+                    </div>
+
+                    <p id="driverSearchMessage">
+                        Lagi mencari Driver...
+                    </p>
+
+                </div>
+
+                <!-- METODE PEMBAYARAN -->
+                <div class="driver-search-payment">
+
+                    <div class="payment-icon">
+                        ▣
+                    </div>
+
+                    <div>
+
+                        <strong>
+                            Metode Pembayaran: TUNAI (CASH)
+                        </strong>
+
+                        <p>
+                            Bayar langsung ke mitra driver setelah sampai.
+                            Tanpa saldo dompet digital dan tanpa potongan
+                            biaya tersembunyi.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <!-- BATALKAN PESANAN -->
+                <button
+                    type="button"
+                    class="cancel-booking-button"
+                    id="cancelBookingButton"
+                >
+                    ⊗ Batalkan Pesanan
+                </button>
+
+                <p class="cancel-booking-note">
+                    Pencarian driver sedang berlangsung.
+                    Kamu dapat membatalkan pesanan kapan saja.
+                </p>
+
+            </div>
+
         </div>
+
+
+<!-- PENAWARAN DRIVER MASUK -->
+<div class="incoming-offers-card" id="incomingOffersSection" hidden>
+
+    <div class="offers-heading">
+        <div>
+            <strong>◎ Penawaran Driver Masuk</strong>
+            <p id="offersDescription">Menunggu penawaran dari driver...</p>
+        </div>
+
+        <span class="offers-status" id="offersStatus">
+            MENCARI DRIVER
+        </span>
+    </div>
+
+    <!-- DAFTAR PENAWARAN -->
+    <div class="driver-offers-list" id="driverOffersList"></div>
+
+    <!-- DRIVER TERPILIH -->
+    <div class="selected-driver" id="selectedDriverSection" hidden>
+
+        <div class="selected-driver-heading">
+            <strong>Driver Pilihan Anda</strong>
+            <span>TERPILIH</span>
+        </div>
+
+        <div id="selectedDriverInfo"></div>
+
+        <div class="payment-information">
+            <div class="payment-icon">▣</div>
+            <div>
+                <strong>Metode Pembayaran: TUNAI (CASH)</strong>
+                <p>Bayar langsung kepada mitra driver setelah perjalanan selesai.</p>
+            </div>
+        </div>
+
+        <button
+            type="button"
+            class="confirm-booking-button"
+            id="confirmBookingButton"
+        >
+            ✓ Konfirmasi & Tunggu Driver Menuju Lokasi
+        </button>
+
+        <button
+            type="button"
+            class="cancel-booking-button"
+            id="cancelBookingButton"
+        >
+            ⊗ Batalkan Pesanan
+        </button>
+
+        <p class="booking-status-message" id="bookingStatusMessage"></p>
+
+    </div>
+
+</div>
+
+
+<!-- PENAWARAN DRIVER MASUK -->
+<div class="incoming-offers-card" id="incomingOffersSection" hidden>
+
+    <div class="offers-heading">
+        <div>
+            <strong>◎ Penawaran Driver Masuk</strong>
+            <p id="offersDescription">Menunggu penawaran dari driver...</p>
+        </div>
+
+        <span class="offers-status" id="offersStatus">
+            MENCARI DRIVER
+        </span>
+    </div>
+
+    <!-- DAFTAR PENAWARAN -->
+    <div class="driver-offers-list" id="driverOffersList"></div>
+
+    <!-- DRIVER TERPILIH -->
+    <div class="selected-driver" id="selectedDriverSection" hidden>
+
+        <div class="selected-driver-heading">
+            <strong>Driver Pilihan Anda</strong>
+            <span>TERPILIH</span>
+        </div>
+
+        <div id="selectedDriverInfo"></div>
+
+        <div class="payment-information">
+            <div class="payment-icon">▣</div>
+            <div>
+                <strong>Metode Pembayaran: TUNAI (CASH)</strong>
+                <p>Bayar langsung kepada mitra driver setelah perjalanan selesai.</p>
+            </div>
+        </div>
+
+        <button
+            type="button"
+            class="confirm-booking-button"
+            id="confirmBookingButton"
+        >
+            ✓ Konfirmasi & Tunggu Driver Menuju Lokasi
+        </button>
+
+        <button
+            type="button"
+            class="cancel-booking-button"
+            id="cancelBookingButton"
+        >
+            ⊗ Batalkan Pesanan
+        </button>
+
+        <p class="booking-status-message" id="bookingStatusMessage"></p>
+
+    </div>
+
+</div>
+
 
     </section>
 
@@ -274,9 +499,15 @@ ob_start();
         <div class="driver-map-card">
 
             <div class="map-driver-status">
+
                 <span class="status-dot"></span>
+
                 <strong>Peta Rute Perjalanan</strong>
-                <span id="mapStatus">Memuat peta...</span>
+
+                <span id="mapStatus">
+                    Memuat peta...
+                </span>
+
             </div>
 
             <div class="trip-map-card">
@@ -311,7 +542,9 @@ ob_start();
                 </div>
 
                 <div>
-                    <strong>Perlindungan Perjalanan Hijau</strong>
+                    <strong>
+                        Perlindungan Perjalanan Hijau
+                    </strong>
 
                     <p>
                         Informasi perlindungan perjalanan
@@ -328,7 +561,9 @@ ob_start();
                 </div>
 
                 <div>
-                    <strong>Harga Deal & Tanpa Sengketa</strong>
+                    <strong>
+                        Harga Deal & Tanpa Sengketa
+                    </strong>
 
                     <p>
                         Driver menyetujui tawaranmu sebelum

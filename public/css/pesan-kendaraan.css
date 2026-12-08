@@ -223,8 +223,11 @@ body {
   line-height: 1.5;
 }
 
+/* TOMBOL CARI TAWARAN */
+
 .search-driver-button {
   width: 100%;
+  margin-top: 12px;
   padding: 12px;
   border: 0;
   border-radius: 9px;
@@ -409,7 +412,253 @@ body {
   line-height: 1.5;
 }
 
-/* PETA - BAGIAN YANG DIPERBAIKI */
+/* STATUS TARIF MINIMUM */
+
+.fare-note.minimum-reached,
+#recommendedFare.minimum-reached {
+  display: inline-block;
+  padding: 8px 14px;
+  border-radius: 20px;
+  background: #dc2626;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1.4;
+}
+
+/* =====================================
+   PANEL PENCARIAN DRIVER
+===================================== */
+
+.driver-search-card {
+  margin-top: 18px;
+  padding: 20px;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 2px 8px #163d2008;
+}
+
+.driver-search-card[hidden] {
+  display: none;
+}
+
+/* HEADER PANEL */
+
+.driver-search-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.driver-search-heading strong {
+  color: var(--ink);
+  font-size: 14px;
+}
+
+.bidding-badge {
+  padding: 5px 9px;
+  border-radius: 20px;
+  background: var(--mint);
+  color: var(--deep);
+  font-size: 10px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+/* STATUS PENCARIAN */
+
+.driver-search-status {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.search-status-icon {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  border-radius: 12px;
+  background: var(--deep);
+  color: var(--lime);
+  font-size: 25px;
+  animation: searchPulse 1.5s infinite;
+}
+
+.search-status-info {
+  min-width: 0;
+}
+
+.search-status-info strong {
+  display: block;
+  color: var(--deep);
+  font-size: 16px;
+}
+
+.search-status-info p {
+  margin: 5px 0 0;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.search-status-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 4px;
+  border-radius: 50%;
+  background: #a5d936;
+  animation: searchPulse 1s infinite;
+}
+
+/* ILUSTRASI PENCARIAN */
+
+.driver-search-illustration {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 230px;
+  margin-bottom: 18px;
+  border-radius: 12px;
+  background: #f1f5ec;
+}
+
+.search-illustration-circle {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 170px;
+  height: 170px;
+  border-radius: 50%;
+  background: #527b12;
+}
+
+.search-car {
+  font-size: 76px;
+  animation: carFloat 2s ease-in-out infinite;
+}
+
+.search-magnifier {
+  position: absolute;
+  right: 12px;
+  bottom: 20px;
+  display: grid;
+  place-items: center;
+  width: 55px;
+  height: 55px;
+  border: 5px solid #f5a477;
+  border-radius: 50%;
+  background: #b5eed0;
+  color: #527b12;
+  font-size: 34px;
+  transform: rotate(-25deg);
+}
+
+.driver-search-illustration p {
+  margin: 14px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* INFORMASI PEMBAYARAN */
+
+.driver-search-payment {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 18px;
+  padding: 14px;
+  border-radius: 10px;
+  background: #e9eee6;
+}
+
+.payment-icon {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--deep);
+  color: var(--lime);
+  font-size: 17px;
+}
+
+.driver-search-payment strong {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--ink);
+  font-size: 11px;
+}
+
+.driver-search-payment p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+/* BATALKAN PESANAN */
+
+.cancel-booking-button {
+  width: 100%;
+  padding: 12px;
+  border: 0;
+  border-radius: 9px;
+  background: #fee9e9;
+  color: #bd2525;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.cancel-booking-button:hover {
+  background: #fbd5d5;
+}
+
+.cancel-booking-note {
+  margin: 8px 0 0;
+  color: var(--muted);
+  text-align: center;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+/* ANIMASI PENCARIAN */
+
+@keyframes searchPulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.45;
+  }
+}
+
+@keyframes carFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+/* =====================================
+   PETA
+===================================== */
 
 .driver-map-card {
   position: relative;
@@ -422,8 +671,6 @@ body {
   box-shadow: 0 2px 8px #163d2008;
 }
 
-/* Pembungkus peta harus punya tinggi pasti */
-
 .trip-map-card {
   position: absolute;
   inset: 0;
@@ -432,8 +679,6 @@ body {
   min-height: 0;
   overflow: hidden;
 }
-
-/* Elemen Leaflet */
 
 #driverMap {
   position: absolute;
@@ -547,7 +792,9 @@ body {
   background: var(--deep);
 }
 
-/* INFORMASI TAMBAHAN */
+/* =====================================
+   INFORMASI TAMBAHAN
+===================================== */
 
 .booking-benefits {
   display: grid;
@@ -604,7 +851,9 @@ body {
   line-height: 1.5;
 }
 
-/* RESPONSIVE */
+/* =====================================
+   RESPONSIVE
+===================================== */
 
 @media (max-width: 1000px) {
   .booking-page {
@@ -685,17 +934,860 @@ body {
     height: 40px;
     min-width: 40px;
   }
+
+  .driver-search-card {
+    padding: 16px;
+  }
+
+  .driver-search-heading strong {
+    font-size: 12px;
+  }
+
+  .search-status-info strong {
+    font-size: 14px;
+  }
+
+  .driver-search-illustration {
+    min-height: 200px;
+  }
+
+  .search-illustration-circle {
+    width: 145px;
+    height: 145px;
+  }
+
+  .search-car {
+    font-size: 65px;
+  }
 }
 
-/* STATUS TARIF MINIMUM */
-.fare-note.minimum-reached,
-#recommendedFare.minimum-reached {
-  display: inline-block;
-  padding: 8px 14px;
-  border-radius: 20px;
-  background: #dc2626;
-  color: #fff;
+/* =========================================
+   PENAWARAN DRIVER MASUK
+========================================= */
+
+.incoming-offers-card {
+  padding: 22px 20px;
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 2px 8px #163d2008;
+}
+
+.incoming-offers-card[hidden],
+.selected-driver[hidden] {
+  display: none !important;
+}
+
+.offers-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.offers-heading strong {
+  color: var(--ink);
+  font-size: 16px;
+}
+
+.offers-heading p {
+  margin: 5px 0 0;
+  color: var(--muted);
   font-size: 11px;
+}
+
+.offers-status {
+  padding: 5px 10px;
+  border-radius: 20px;
+  background: var(--mint);
+  color: var(--deep);
+  font-size: 10px;
   font-weight: 800;
-  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.driver-offers-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.driver-offer-item {
+  padding: 13px;
+  background: #f1f5ec;
+  border: 1px solid #e6ecdf;
+  border-radius: 12px;
+}
+
+.driver-offer-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.driver-profile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.driver-avatar {
+  width: 42px;
+  height: 42px;
+  min-width: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--forest);
+  color: white;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.driver-details {
+  min-width: 0;
+}
+
+.driver-details strong {
+  display: block;
+  color: var(--ink);
+  font-size: 13px;
+}
+
+.driver-details p {
+  margin: 4px 0;
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.driver-rating {
+  color: #647168;
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.driver-fare {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.driver-fare small {
+  display: block;
+  color: var(--muted);
+  font-size: 9px;
+  font-weight: 700;
+}
+
+.driver-fare strong {
+  color: var(--deep);
+  font-size: 18px;
+}
+
+.driver-arrival {
+  margin: 9px 0;
+  color: #536159;
+  font-size: 10px;
+}
+
+.choose-offer-button,
+.reject-offer-button {
+  width: 100%;
+  padding: 9px;
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.choose-offer-button {
+  background: var(--forest);
+  color: white;
+}
+
+.choose-offer-button:hover {
+  background: var(--deep);
+}
+
+.reject-offer-button {
+  margin-top: 6px;
+  background: #fce8e7;
+  color: #b42318;
+}
+
+.choose-offer-button:disabled,
+.reject-offer-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.no-offers-message {
+  padding: 18px;
+  border-radius: 10px;
+  background: #f1f5ec;
+  color: var(--muted);
+  text-align: center;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* DRIVER TERPILIH */
+
+.selected-driver {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid #e6ecdf;
+}
+
+.selected-driver-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.selected-driver-heading strong {
+  font-size: 13px;
+  color: var(--ink);
+}
+
+.selected-driver-heading span {
+  padding: 5px 9px;
+  border-radius: 20px;
+  background: var(--lime);
+  color: var(--deep);
+  font-size: 9px;
+  font-weight: 800;
+}
+
+.selected-driver-info {
+  padding: 13px;
+  border-radius: 10px;
+  background: #f1f5ec;
+}
+
+.payment-information {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 13px 0;
+  padding: 13px;
+  border-radius: 10px;
+  background: #e8ece5;
+}
+
+.payment-icon {
+  width: 35px;
+  height: 35px;
+  min-width: 35px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--deep);
+  color: var(--lime);
+}
+
+.payment-information strong {
+  color: var(--ink);
+  font-size: 11px;
+}
+
+.payment-information p {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.confirm-booking-button,
+.cancel-booking-button {
+  width: 100%;
+  padding: 13px;
+  border: 0;
+  border-radius: 9px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.confirm-booking-button {
+  background: var(--lime);
+  color: var(--deep);
+}
+
+.confirm-booking-button:hover {
+  background: #b4e33e;
+}
+
+.cancel-booking-button {
+  margin-top: 9px;
+  background: #fce8e7;
+  color: #b42318;
+}
+
+.booking-status-message {
+  margin: 10px 0 0;
+  color: var(--muted);
+  text-align: center;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+/* =========================================
+   PENAWARAN DRIVER MASUK
+========================================= */
+
+.incoming-offers-card {
+  padding: 22px 20px;
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 2px 8px #163d2008;
+}
+
+.incoming-offers-card[hidden],
+.selected-driver[hidden] {
+  display: none !important;
+}
+
+.offers-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.offers-heading strong {
+  color: var(--ink);
+  font-size: 16px;
+}
+
+.offers-heading p {
+  margin: 5px 0 0;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.offers-status {
+  padding: 5px 10px;
+  border-radius: 20px;
+  background: var(--mint);
+  color: var(--deep);
+  font-size: 10px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.driver-offers-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.driver-offer-item {
+  padding: 13px;
+  background: #f1f5ec;
+  border: 1px solid #e6ecdf;
+  border-radius: 12px;
+}
+
+.driver-offer-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.driver-profile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.driver-avatar {
+  width: 42px;
+  height: 42px;
+  min-width: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--forest);
+  color: white;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.driver-details {
+  min-width: 0;
+}
+
+.driver-details strong {
+  display: block;
+  color: var(--ink);
+  font-size: 13px;
+}
+
+.driver-details p {
+  margin: 4px 0;
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.driver-rating {
+  color: #647168;
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.driver-fare {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.driver-fare small {
+  display: block;
+  color: var(--muted);
+  font-size: 9px;
+  font-weight: 700;
+}
+
+.driver-fare strong {
+  color: var(--deep);
+  font-size: 18px;
+}
+
+.driver-arrival {
+  margin: 9px 0;
+  color: #536159;
+  font-size: 10px;
+}
+
+.choose-offer-button,
+.reject-offer-button {
+  width: 100%;
+  padding: 9px;
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.choose-offer-button {
+  background: var(--forest);
+  color: white;
+}
+
+.choose-offer-button:hover {
+  background: var(--deep);
+}
+
+.reject-offer-button {
+  margin-top: 6px;
+  background: #fce8e7;
+  color: #b42318;
+}
+
+.choose-offer-button:disabled,
+.reject-offer-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.no-offers-message {
+  padding: 18px;
+  border-radius: 10px;
+  background: #f1f5ec;
+  color: var(--muted);
+  text-align: center;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* DRIVER TERPILIH */
+
+.selected-driver {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid #e6ecdf;
+}
+
+.selected-driver-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.selected-driver-heading strong {
+  font-size: 13px;
+  color: var(--ink);
+}
+
+.selected-driver-heading span {
+  padding: 5px 9px;
+  border-radius: 20px;
+  background: var(--lime);
+  color: var(--deep);
+  font-size: 9px;
+  font-weight: 800;
+}
+
+.selected-driver-info {
+  padding: 13px;
+  border-radius: 10px;
+  background: #f1f5ec;
+}
+
+.payment-information {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 13px 0;
+  padding: 13px;
+  border-radius: 10px;
+  background: #e8ece5;
+}
+
+.payment-icon {
+  width: 35px;
+  height: 35px;
+  min-width: 35px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--deep);
+  color: var(--lime);
+}
+
+.payment-information strong {
+  color: var(--ink);
+  font-size: 11px;
+}
+
+.payment-information p {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.confirm-booking-button,
+.cancel-booking-button {
+  width: 100%;
+  padding: 13px;
+  border: 0;
+  border-radius: 9px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.confirm-booking-button {
+  background: var(--lime);
+  color: var(--deep);
+}
+
+.confirm-booking-button:hover {
+  background: #b4e33e;
+}
+
+.cancel-booking-button {
+  margin-top: 9px;
+  background: #fce8e7;
+  color: #b42318;
+}
+
+.booking-status-message {
+  margin: 10px 0 0;
+  color: var(--muted);
+  text-align: center;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+/* =========================================
+   PENAWARAN DRIVER MASUK
+========================================= */
+
+.incoming-offers-card {
+  padding: 22px 20px;
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 2px 8px #163d2008;
+}
+
+.incoming-offers-card[hidden],
+.selected-driver[hidden] {
+  display: none !important;
+}
+
+.offers-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.offers-heading strong {
+  color: var(--ink);
+  font-size: 16px;
+}
+
+.offers-heading p {
+  margin: 5px 0 0;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.offers-status {
+  padding: 5px 10px;
+  border-radius: 20px;
+  background: var(--mint);
+  color: var(--deep);
+  font-size: 10px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.driver-offers-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.driver-offer-item {
+  padding: 13px;
+  background: #f1f5ec;
+  border: 1px solid #e6ecdf;
+  border-radius: 12px;
+}
+
+.driver-offer-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.driver-profile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.driver-avatar {
+  width: 42px;
+  height: 42px;
+  min-width: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--forest);
+  color: white;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.driver-details {
+  min-width: 0;
+}
+
+.driver-details strong {
+  display: block;
+  color: var(--ink);
+  font-size: 13px;
+}
+
+.driver-details p {
+  margin: 4px 0;
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.driver-rating {
+  color: #647168;
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.driver-fare {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.driver-fare small {
+  display: block;
+  color: var(--muted);
+  font-size: 9px;
+  font-weight: 700;
+}
+
+.driver-fare strong {
+  color: var(--deep);
+  font-size: 18px;
+}
+
+.driver-arrival {
+  margin: 9px 0;
+  color: #536159;
+  font-size: 10px;
+}
+
+.choose-offer-button,
+.reject-offer-button {
+  width: 100%;
+  padding: 9px;
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.choose-offer-button {
+  background: var(--forest);
+  color: white;
+}
+
+.choose-offer-button:hover {
+  background: var(--deep);
+}
+
+.reject-offer-button {
+  margin-top: 6px;
+  background: #fce8e7;
+  color: #b42318;
+}
+
+.choose-offer-button:disabled,
+.reject-offer-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.no-offers-message {
+  padding: 18px;
+  border-radius: 10px;
+  background: #f1f5ec;
+  color: var(--muted);
+  text-align: center;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* DRIVER TERPILIH */
+
+.selected-driver {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid #e6ecdf;
+}
+
+.selected-driver-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.selected-driver-heading strong {
+  font-size: 13px;
+  color: var(--ink);
+}
+
+.selected-driver-heading span {
+  padding: 5px 9px;
+  border-radius: 20px;
+  background: var(--lime);
+  color: var(--deep);
+  font-size: 9px;
+  font-weight: 800;
+}
+
+.selected-driver-info {
+  padding: 13px;
+  border-radius: 10px;
+  background: #f1f5ec;
+}
+
+.payment-information {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 13px 0;
+  padding: 13px;
+  border-radius: 10px;
+  background: #e8ece5;
+}
+
+.payment-icon {
+  width: 35px;
+  height: 35px;
+  min-width: 35px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--deep);
+  color: var(--lime);
+}
+
+.payment-information strong {
+  color: var(--ink);
+  font-size: 11px;
+}
+
+.payment-information p {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.confirm-booking-button,
+.cancel-booking-button {
+  width: 100%;
+  padding: 13px;
+  border: 0;
+  border-radius: 9px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.confirm-booking-button {
+  background: var(--lime);
+  color: var(--deep);
+}
+
+.confirm-booking-button:hover {
+  background: #b4e33e;
+}
+
+.cancel-booking-button {
+  margin-top: 9px;
+  background: #fce8e7;
+  color: #b42318;
+}
+
+.booking-status-message {
+  margin: 10px 0 0;
+  color: var(--muted);
+  text-align: center;
+  font-size: 11px;
+  line-height: 1.5;
 }
