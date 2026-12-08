@@ -462,8 +462,9 @@ document.addEventListener("DOMContentLoaded", function () {
     return Math.max(MINIMUM_FARE, Math.ceil(calculatedFare / 1000) * 1000);
   }
 
-  decreaseFareButton.addEventListener("click", function () {
-    if (searchingDriver || bookingConfirmed) return;
+  // HAPUS MARKER DAN RUTE
+  function clearMapRoute() {
+    if (!map) return;
 
     if (pickupMarker) {
       map.removeLayer(pickupMarker);
@@ -483,6 +484,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
   // RESET INFORMASI RUTE
   function resetRoute() {
+    lastRoute = null;
     requestNumber++;
 
     routeCalculated = false;
@@ -510,6 +512,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
   // TOMBOL KURANG HARGA
   decreaseFareButton.addEventListener("click", function () {
+    if (searchingDriver || bookingConfirmed) return;
+
     if (routeCalculated) {
       currentFare = Math.max(minimumFare, currentFare - FARE_STEP);
     } else {
@@ -520,12 +524,311 @@ document.addEventListener("DOMContentLoaded", function () {
     updateRecommendationStatus();
   });
 
-  // TOMBOL TAMBAH HARGA
   increaseFareButton.addEventListener("click", function () {
+    if (searchingDriver || bookingConfirmed) return;
+
     currentFare += FARE_STEP;
 
     updateFareDisplay();
     updateRecommendationStatus();
+  });
+
+  updateFareDisplay();
+
+  // =========================================================
+  // 8. PANEL PENCARIAN DRIVER
+  // =========================================================
+
+  function stopSearchTimers() {
+    clearInterval(searchInterval);
+    clearTimeout(offerTimeout);
+
+    searchInterval = null;
+    offerTimeout = null;
+  }
+
+  function resetDriverPanel() {
+    stopSearchTimers();
+
+    searchingDriver = false;
+    selectedDriver = null;
+    bookingConfirmed = false;
+    searchSeconds = 0;
+
+    driverSearchCard.hidden = true;
+
+    driverSearchTitle.textContent = "Mencari Driver EV...";
+
+    driverSearchDescription.textContent =
+      "Menghubungi mitra pengemudi terdekat";
+
+    searchTimer.textContent = "(00:00)";
+
+    driverSearchMessage.textContent =
+      "Sedang mencari driver di sekitar lokasi jemput...";
+
+    driverOfferList.innerHTML = "";
+    driverBookingAction.hidden = true;
+
+    confirmDriverButton.textContent = "Konfirmasi & Tunggu Driver";
+
+    searchButton.disabled = false;
+    searchButton.textContent = "CARI TAWARAN";
+  }
+
+  function startDriverSearch() {
+    if (searchingDriver || bookingConfirmed) return;
+
+    searchingDriver = true;
+    selectedDriver = null;
+
+    searchSeconds = 0;
+
+    driverSearchCard.hidden = false;
+    driverOfferList.innerHTML = "";
+    driverBookingAction.hidden = true;
+
+    driverSearchTitle.textContent = "Mencari Driver EV...";
+
+    driverSearchDescription.textContent =
+      "Menghubungi mitra pengemudi terdekat";
+
+    driverSearchMessage.textContent =
+      "Sedang mencari driver di sekitar lokasi jemput...";
+
+    searchTimer.textContent = "(00:00)";
+
+    searchButton.disabled = true;
+    searchButton.textContent = "PENCARIAN BERLANGSUNG";
+
+    routeStatus.textContent =
+      "Pencarian driver sedang berlangsung untuk perjalananmu.";
+
+    searchInterval = setInterval(function () {
+      searchSeconds++;
+      searchTimer.textContent = formatSearchTime(searchSeconds);
+    }, 1000);
+
+    // Simulasi tawaran masuk setelah beberapa detik.
+    offerTimeout = setTimeout(function () {
+      if (!searchingDriver) return;
+
+      showDriverOffers();
+    }, DRIVER_SEARCH_DELAY);
+
+    driverSearchCard.scrollIntoView({
+      behavior: "smooth",
+      block: "nearest",
+    });
+  }
+
+  // =========================================================
+  // 9. MENAMPILKAN TAWARAN DRIVER
+  // =========================================================
+
+  function showDriverOffers() {
+    if (!searchingDriver) return;
+
+    driverSearchTitle.textContent = "3 Penawaran Driver Masuk";
+
+    driverSearchDescription.textContent =
+      "Pilih salah satu penawaran dari mitra pengemudi";
+
+    driverSearchMessage.textContent =
+      "Driver di sekitar lokasi jemput telah mengirimkan penawaran harga. Pilih driver yang kamu inginkan.";
+
+    driverOfferList.innerHTML = "";
+
+    availableDrivers.forEach(function (driver) {
+      const offerCard = document.createElement("div");
+
+      offerCard.className = "driver-offer-item";
+      offerCard.dataset.driverId = driver.id;
+
+      const top = document.createElement("div");
+      top.className = "driver-offer-top";
+
+      const information = document.createElement("div");
+
+      const name = document.createElement("div");
+      name.className = "driver-offer-name";
+      name.textContent = driver.photo + " " + driver.name;
+
+      const rating = document.createElement("div");
+      rating.className = "driver-offer-rating";
+      rating.textContent =
+        "★ " + driver.rating + " (" + driver.reviews + " ulasan)";
+
+      information.appendChild(name);
+      information.appendChild(rating);
+
+      const price = document.createElement("div");
+      price.className = "driver-offer-price";
+      price.textContent = formatRupiah(driver.price);
+
+      top.appendChild(information);
+      top.appendChild(price);
+
+      const details = document.createElement("div");
+      details.className = "driver-offer-info";
+      details.textContent =
+        "🚙 " +
+        driver.vehicle +
+        " • " +
+        driver.plate +
+        " | " +
+        driver.arrival +
+        " (" +
+        driver.distance +
+        ")";
+
+      const chooseButton = document.createElement("button");
+      chooseButton.type = "button";
+      chooseButton.className = "driver-offer-button";
+      chooseButton.dataset.driverId = driver.id;
+      chooseButton.textContent = "Pilih Penawaran";
+
+      offerCard.appendChild(top);
+      offerCard.appendChild(details);
+      offerCard.appendChild(chooseButton);
+
+      driverOfferList.appendChild(offerCard);
+    });
+
+    routeStatus.textContent =
+      "Tawaran dari 3 driver telah masuk. Silakan pilih salah satu.";
+
+    // Event klik untuk memilih penawaran.
+    driverOfferList
+      .querySelectorAll(".driver-offer-button")
+      .forEach(function (button) {
+        button.addEventListener("click", function () {
+          const driverId = Number(button.dataset.driverId);
+          selectDriverOffer(driverId);
+        });
+      });
+  }
+
+  // =========================================================
+  // 10. MEMILIH TAWARAN DRIVER
+  // =========================================================
+
+  function selectDriverOffer(driverId) {
+    if (!searchingDriver) return;
+
+    const driver = availableDrivers.find(function (item) {
+      return item.id === driverId;
+    });
+
+    if (!driver) return;
+
+    selectedDriver = driver;
+
+    // Hentikan timer pencarian.
+    stopSearchTimers();
+
+    searchingDriver = false;
+
+    // Tandai penawaran yang dipilih.
+    driverOfferList
+      .querySelectorAll(".driver-offer-item")
+      .forEach(function (card) {
+        const isSelected = Number(card.dataset.driverId) === driverId;
+
+        card.classList.toggle("selected", isSelected);
+
+        const button = card.querySelector(".driver-offer-button");
+
+        if (isSelected) {
+          button.textContent = "Penawaran Dipilih";
+        } else {
+          button.textContent = "Tidak Dipilih";
+          button.disabled = true;
+        }
+      });
+
+    driverSearchTitle.textContent = "Driver Berhasil Dipilih";
+
+    driverSearchDescription.textContent =
+      driver.name + " siap menerima perjalananmu";
+
+    driverSearchMessage.textContent =
+      driver.name +
+      " menawarkan harga " +
+      formatRupiah(driver.price) +
+      ". Tekan tombol konfirmasi untuk melanjutkan pemesanan.";
+
+    driverBookingAction.hidden = false;
+
+    searchButton.disabled = true;
+    searchButton.textContent = "DRIVER DIPILIH";
+
+    routeStatus.textContent =
+      "Kamu memilih " +
+      driver.name +
+      " dengan penawaran " +
+      formatRupiah(driver.price) +
+      ".";
+
+    driverBookingAction.scrollIntoView({
+      behavior: "smooth",
+      block: "nearest",
+    });
+  }
+
+  // =========================================================
+  // 11. KONFIRMASI DRIVER
+  // =========================================================
+
+  confirmDriverButton.addEventListener("click", function () {
+    if (!selectedDriver || bookingConfirmed) return;
+
+    bookingConfirmed = true;
+
+    const driver = selectedDriver;
+
+    driverSearchTitle.textContent = "Pesanan Berhasil Dikonfirmasi";
+
+    driverSearchDescription.textContent =
+      driver.name + " sedang menuju titik jemput";
+
+    driverSearchMessage.textContent =
+      "Driver " +
+      driver.name +
+      " telah dipilih. Kendaraan " +
+      driver.vehicle +
+      " dengan nomor " +
+      driver.plate +
+      " diperkirakan tiba dalam " +
+      driver.arrival +
+      ".";
+
+    confirmDriverButton.disabled = true;
+    confirmDriverButton.textContent = "Driver Menuju Lokasi";
+
+    driverOfferList
+      .querySelectorAll(".driver-offer-button")
+      .forEach(function (button) {
+        button.disabled = true;
+      });
+
+    searchButton.disabled = true;
+    searchButton.textContent = "PESANAN DIKONFIRMASI";
+
+    routeStatus.textContent =
+      "Pesanan dikonfirmasi. " + driver.name + " sedang menuju lokasi jemput.";
+
+    console.log("Pemesanan dikonfirmasi:", {
+      driver: driver.name,
+      vehicle: driver.vehicle,
+      plate: driver.plate,
+      driverFare: driver.price,
+      pickup: pickupInput.value.trim(),
+      destination: destinationInput.value.trim(),
+      distance: distanceDisplay.textContent,
+      duration: durationDisplay.textContent,
+      paymentMethod: "TUNAI",
+    });
   });
 
   // =========================================================
@@ -828,7 +1131,11 @@ document.addEventListener("DOMContentLoaded", function () {
       routeStatus.textContent = "Menghitung jarak dan estimasi perjalanan...";
 
       const route = await calculateRoute(pickup, destination);
-            lastRoute = { pickup: pickup, destination: destination, distanceKm: route.distance / 1000 };
+      lastRoute = {
+        pickup: pickup,
+        destination: destination,
+        distanceKm: route.distance / 1000,
+      };
 
       if (currentRequest !== requestNumber) return;
 
@@ -1000,7 +1307,11 @@ document.addEventListener("DOMContentLoaded", function () {
 
   async function apiCall(route, body) {
     const options = body
-      ? { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) }
+      ? {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(body),
+        }
       : {};
     const response = await fetch(API + "?r=" + route, options);
     const json = await response.json();
@@ -1051,7 +1362,8 @@ document.addEventListener("DOMContentLoaded", function () {
         const status = data.order.status;
 
         if (status === "menawar") {
-          routeStatus.textContent = data.offers.length + " driver mengirim tawaran.";
+          routeStatus.textContent =
+            data.offers.length + " driver mengirim tawaran.";
           // TODO tim frontend: tampilkan data.offers sebagai kartu, tombol pilih memanggil
           // apiCall("order/choose-offer", { id_pesanan: idPesanan, id_penawaran: ... })
         }
@@ -1067,6 +1379,7 @@ document.addEventListener("DOMContentLoaded", function () {
     }, 4000);
   }
 
+  // TOMBOL CARI TAWARAN: UNTUK MENCARI DRIVER
   // =========================================================
   // 20. TOMBOL CARI TAWARAN
   // =========================================================
@@ -1096,27 +1409,14 @@ document.addEventListener("DOMContentLoaded", function () {
       return;
     }
 
+    submitOrder(pickup, destination, price);
     if (price < minimumFare) {
       routeStatus.textContent =
         "Nominal penawaran tidak boleh di bawah tarif minimum.";
       return;
     }
 
-    /*
-     * BAGIAN PENCARIAN DRIVER
-     *
-     * Hubungkan bagian ini dengan controller pencarian driver
-     * ketika endpoint/backend pencarian driver sudah tersedia.
-     */
-
-    routeStatus.textContent =
-      "Mencari driver untuk perjalanan " +
-      pickup +
-      " menuju " +
-      destination +
-      " dengan tawaran " +
-      formatRupiah(price) +
-      ".";
+    startDriverSearch();
 
     console.log("Data pencarian driver:", {
       pickup: pickup,
@@ -1124,6 +1424,7 @@ document.addEventListener("DOMContentLoaded", function () {
       distance: distanceDisplay.textContent,
       duration: durationDisplay.textContent,
       fare: price,
+      paymentMethod: "TUNAI",
     });
   });
 
