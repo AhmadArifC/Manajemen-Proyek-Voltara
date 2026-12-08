@@ -795,13 +795,13 @@ function initialsColor($index) {
 
                                     <div class="actions">
 
-                                        <button type="button"
-                                                class="btn-muted review-btn">
+                                        <a href="detail-verifikasi-driver.php?id=<?= urlencode($d[0]) ?>"
+   class="btn-muted detail-btn">
 
-                                            <i class="fa-regular fa-eye"></i>
-                                            Tinjau
+    <i class="fa-regular fa-eye"></i>
+    Detail
 
-                                        </button>
+</a>
 
                                         <?php if ($d[9] !== 'approved' && $d[9] !== 'rejected'): ?>
 

@@ -509,83 +509,35 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     }
 
-
     // ================================================
-    // MODAL TINJAU DRIVER
-    // ================================================
+// DETAIL DRIVER
+// ================================================
 
-    const modal = document.getElementById('reviewModal');
+document.addEventListener('click', function (event) {
 
-    const modalName = document.getElementById('modalDriverName');
+    const button = event.target.closest('.review-btn');
 
-    const modalContent = document.getElementById('modalDriverContent');
+    if (!button) return;
 
-    let currentReviewRow = null;
+    const row = button.closest('tr');
 
+    if (!row) return;
 
-    function closeModal() {
+    // Ambil nomor antrean
+    const queueNumber =
+        row.querySelector('.queue-number')?.textContent.trim();
 
-        if (modal) {
-            modal.classList.remove('show');
-        }
-
-        currentReviewRow = null;
+    if (!queueNumber) {
+        showToast('ID antrean driver tidak ditemukan.');
+        return;
     }
 
+    // Arahkan ke halaman detail
+    window.location.href =
+        'detail-verifikasi-driver.php?id=' +
+        encodeURIComponent(queueNumber);
 
-    document.addEventListener('click', function (event) {
-
-        const button = event.target.closest('.review-btn');
-
-        if (!button) return;
-
-        const row = button.closest('tr');
-
-        if (!row) return;
-
-        currentReviewRow = row;
-
-        const name =
-            row.querySelector('.driver-details strong')?.textContent ||
-            'Driver';
-
-        if (modalName) {
-            modalName.textContent = name;
-        }
-
-        if (modalContent) {
-
-            modalContent.textContent =
-                'Informasi pengajuan: ' + row.textContent.trim();
-        }
-
-        if (modal) {
-            modal.classList.add('show');
-        } else {
-            showToast('Modal review belum ditambahkan pada HTML.');
-        }
-
-    });
-
-
-    document.querySelectorAll('.modal-close').forEach(function (button) {
-
-        button.addEventListener('click', closeModal);
-
-    });
-
-
-    if (modal) {
-
-        modal.addEventListener('click', function (event) {
-
-            if (event.target === modal) {
-                closeModal();
-            }
-
-        });
-    }
-
+});
 
     // ================================================
     // EXPORT CSV

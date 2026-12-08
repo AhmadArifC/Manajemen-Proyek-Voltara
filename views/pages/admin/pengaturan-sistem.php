@@ -182,7 +182,7 @@ function e($value) {
 
         <nav class="side-nav">
 
-            <a href="dashboard.php" class="nav-link">
+            <a href="beranda.php" class="nav-link">
                 <i class="fa-solid fa-border-all"></i>
                 Ringkasan
             </a>
