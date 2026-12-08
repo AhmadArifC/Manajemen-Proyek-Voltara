@@ -63,6 +63,16 @@ $drivers = [
         ["KTP", "SIM A", "STNK '27"]
     ]
 ];
+// Menghubungkan ID mitra dengan ID antrean verifikasi
+$verificationIds = [
+    'VLT-3882' => '04/18',
+    'VLT-1092' => '05/18',
+    'VLT-2104' => '06/18',
+    'VLT-0419' => '07/18',
+    'VLT-0871' => '08/18',
+    'VLT-1980' => '09/18',
+    'VLT-4510' => '10/18'
+];
 
 $totalDrivers = 342;
 $online = 198;
@@ -393,7 +403,9 @@ $statusLabels = [
 
                         <?php foreach ($drivers as $index => $d): ?>
 
-                            <tr data-status="<?= e($d[7]) ?>">
+                            <tr data-status="<?= e($d[7]) ?>"
+                                data-detail-id="<?= e($verificationIds[$d[2]] ?? '') ?>"
+>
 
                                 <td class="check-column">
                                     <input type="checkbox" class="row-check">
@@ -536,32 +548,6 @@ $statusLabels = [
         </footer>
 
     </main>
-
-</div>
-
-<!-- MODAL DETAIL -->
-<div class="modal-overlay" id="detailModal">
-
-    <div class="modal-box">
-
-        <div class="modal-header">
-            <div>
-                <h3>Detail Driver</h3>
-                <p id="detailSubtitle">Informasi mitra VOLTARA</p>
-            </div>
-
-            <button class="modal-close" type="button">
-                <i class="fa-solid fa-xmark"></i>
-            </button>
-        </div>
-
-        <div class="modal-content" id="detailContent"></div>
-
-        <div class="modal-footer">
-            <button class="btn btn-outline modal-close" type="button">Tutup</button>
-        </div>
-
-    </div>
 
 </div>
 

@@ -199,8 +199,8 @@ function initialsColor($index) {
 
 
             <!-- PENGATURAN -->
-            <a class="nav-link <?= basename($_SERVER['PHP_SELF']) == 'pengaturan.php' ? 'active' : '' ?>"
-               href="pengaturan.php">
+            <a class="nav-link <?= basename($_SERVER['PHP_SELF']) == 'pengaturan-sistem.php' ? 'active' : '' ?>"
+               href="pengaturan-sistem.php">
 
                 <i class="fa-solid fa-sliders"></i>
                 Pengaturan Sistem

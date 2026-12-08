@@ -225,114 +225,79 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     });
 
-    // DETAIL MODAL
-    function closeModal() {
-        detailModal?.classList.remove("show");
+
+   
+tbody?.addEventListener("click", function (event) {
+
+    const detailButton = event.target.closest(".detail-btn");
+    const messageButton = event.target.closest(".message-btn");
+    const moreButton = event.target.closest(".more-btn");
+
+    const row = event.target.closest("tr");
+
+    if (!row) return;
+
+    // =================================
+    // TOMBOL DETAIL
+    // =================================
+
+    if (detailButton) {
+
+        const verificationId = row.dataset.detailId;
+
+        if (!verificationId) {
+            showToast(
+                "Data verifikasi driver ini belum tersedia."
+            );
+            return;
+        }
+
+        window.location.href =
+            "detail-profile.php?id=" +
+            encodeURIComponent(verificationId);
+
+        return;
     }
 
-    function openDetail(row) {
-        const cells = row.querySelectorAll("td");
+    // =================================
+    // TOMBOL WHATSAPP
+    // =================================
 
-        if (!cells.length) return;
+    if (messageButton) {
 
-        const driverName =
-            cells[1]?.querySelector(".driver-details strong")?.textContent.trim() || "-";
+        const phone = row.querySelector(
+            ".contact-info strong"
+        )?.textContent.trim();
 
-        const driverID =
-            cells[1]?.querySelector(".driver-id")?.textContent.trim() || "-";
+        if (phone) {
 
-        const phone =
-            cells[2]?.querySelector("strong")?.textContent.trim() || "-";
+            const cleanPhone = phone.replace(/\D/g, "");
 
-        const location =
-            cells[2]?.innerText.trim() || "-";
+            const whatsappNumber = cleanPhone.startsWith("0")
+                ? "62" + cleanPhone.substring(1)
+                : cleanPhone;
 
-        const vehicle =
-            cells[3]?.querySelector("strong")?.textContent.trim() || "-";
+            window.open(
+                "https://wa.me/" + whatsappNumber,
+                "_blank",
+                "noopener"
+            );
+        }
 
-        const plate =
-            cells[3]?.querySelector(".plate")?.textContent.trim() || "-";
-
-        const status =
-            cells[4]?.innerText.trim() || "-";
-
-        const rating =
-            cells[5]?.innerText.trim() || "-";
-
-        detailSubtitle.textContent = driverName;
-
-        detailContent.innerHTML = `
-            <p><strong>Nama Driver:</strong> ${escapeHTML(driverName)}</p>
-            <p><strong>ID Mitra:</strong> ${escapeHTML(driverID)}</p>
-            <p><strong>Nomor WhatsApp:</strong> ${escapeHTML(phone)}</p>
-            <p><strong>Pangkalan:</strong> ${escapeHTML(location)}</p>
-            <p><strong>Armada:</strong> ${escapeHTML(vehicle)}</p>
-            <p><strong>Nomor Plat:</strong> ${escapeHTML(plate)}</p>
-            <p><strong>Status Operasional:</strong> ${escapeHTML(status)}</p>
-            <p><strong>Rating:</strong> ${escapeHTML(rating)}</p>
-        `;
-
-        detailModal.classList.add("show");
+        return;
     }
 
-    function escapeHTML(value) {
-        return String(value).replace(/[&<>"']/g, function (char) {
-            return {
-                "&": "&amp;",
-                "<": "&lt;",
-                ">": "&gt;",
-                '"': "&quot;",
-                "'": "&#039;"
-            }[char];
-        });
+    // =================================
+    // TOMBOL LAINNYA
+    // =================================
+
+    if (moreButton) {
+        showToast(
+            "Menu tambahan driver belum dikonfigurasi."
+        );
     }
 
-    tbody?.addEventListener("click", function (event) {
-
-        const detailButton = event.target.closest(".detail-btn");
-        const messageButton = event.target.closest(".message-btn");
-        const moreButton = event.target.closest(".more-btn");
-
-        const row = event.target.closest("tr");
-
-        if (!row) return;
-
-        if (detailButton) {
-            openDetail(row);
-        }
-
-        if (messageButton) {
-            const phone = row.querySelector(".contact-info strong")
-                ?.textContent.trim();
-
-            if (phone) {
-                const cleanPhone = phone.replace(/\D/g, "");
-                const whatsappNumber = cleanPhone.startsWith("0")
-                    ? "62" + cleanPhone.substring(1)
-                    : cleanPhone;
-
-                window.open(
-                    "https://wa.me/" + whatsappNumber,
-                    "_blank",
-                    "noopener"
-                );
-            }
-        }
-
-        if (moreButton) {
-            showToast("Menu tambahan driver belum dikonfigurasi.");
-        }
-    });
-
-    document.querySelectorAll(".modal-close").forEach(button => {
-        button.addEventListener("click", closeModal);
-    });
-
-    detailModal?.addEventListener("click", function (event) {
-        if (event.target === detailModal) {
-            closeModal();
-        }
-    });
+});
 
     // EXPORT CSV
     document.getElementById("exportBtn")?.addEventListener("click", function () {
@@ -359,19 +324,25 @@ document.addEventListener("DOMContentLoaded", function () {
         const csvRows = [header];
 
         rows.forEach(row => {
-            const cells = row.querySelectorAll("td");
+    const cells = row.querySelectorAll("td");
 
-            csvRows.push([
-                cells[1]?.querySelector(".driver-details strong")?.textContent.trim(),
-                cells[1]?.querySelector(".driver-id")?.textContent.trim(),
-                cells[2]?.querySelector("strong")?.textContent.trim(),
-                cells[2]?.innerText.trim(),
-                cells[3]?.querySelector("strong")?.textContent.trim(),
-                cells[3]?.querySelector(".plate")?.textContent.trim(),
-                cells[4]?.innerText.trim(),
-                cells[5]?.innerText.trim()
-            ]);
-        });
+    const rating = cells[5]?.querySelector(".rating strong")?.textContent.trim() || "";
+
+    const totalTrip = cells[5]?.querySelector(".rating small")
+        ?.textContent.replace(/[^\d]/g, "") || "";
+
+    csvRows.push([
+        cells[1]?.querySelector(".driver-details strong")?.textContent.trim() || "",
+        cells[1]?.querySelector(".driver-id")?.textContent.trim() || "",
+        cells[2]?.querySelector("strong")?.textContent.trim() || "",
+        cells[2]?.querySelector(".contact-info small")?.textContent.trim() || "",
+        cells[3]?.querySelector("strong")?.textContent.trim() || "",
+        cells[3]?.querySelector(".plate")?.textContent.trim() || "",
+        cells[4]?.querySelector(".operational-status")?.textContent.trim() || "",
+        rating,
+        totalTrip
+    ]);
+});
 
         const csv = "\uFEFF" + csvRows.map(row =>
             row.map(value => {
@@ -388,7 +359,7 @@ document.addEventListener("DOMContentLoaded", function () {
         const link = document.createElement("a");
 
         link.href = url;
-        link.download = "daftar-driver-volt ara.csv".replace(" ", "");
+        link.download = "daftar-driver-voltara.csv";
 
         document.body.appendChild(link);
         link.click();
