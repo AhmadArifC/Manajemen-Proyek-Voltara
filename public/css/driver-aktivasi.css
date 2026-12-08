@@ -1,0 +1,855 @@
+/* =========================================
+   DRIVER AKTIVASI - HASIL PENGIRIMAN BERKAS
+========================================= */
+
+.activation-page {
+  width: 100%;
+  padding: 34px 4% 68px;
+  background: #f2faf2;
+  color: #063d2d;
+  box-sizing: border-box;
+}
+
+.activation-page * {
+  box-sizing: border-box;
+}
+
+/* PROGRESS */
+
+.activation-progress {
+  max-width: 1450px;
+  margin: 0 auto 52px;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 10px;
+}
+
+.activation-progress-step {
+  min-height: 54px;
+  padding: 9px 13px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #ffffff;
+  border-radius: 13px;
+  box-shadow: 0 2px 8px rgba(0, 50, 35, 0.04);
+}
+
+.activation-progress-step.active {
+  background: #003d2b;
+  color: #ffffff;
+}
+
+.activation-step-icon {
+  width: 31px;
+  height: 31px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #003d2b;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+}
+
+.activation-progress-step.active .activation-step-icon {
+  background: #d6f45c;
+  color: #003d2b;
+}
+
+.activation-step-text {
+  min-width: 0;
+  flex: 1;
+}
+
+.activation-step-text strong {
+  display: block;
+  font-size: 10px;
+  color: #7b8580;
+  letter-spacing: 0.5px;
+}
+
+.activation-progress-step.active .activation-step-text strong {
+  color: #b5d7c8;
+}
+
+.activation-step-text p {
+  margin: 2px 0 0;
+  font-size: 12px;
+  font-weight: 750;
+}
+
+.activation-step-badge {
+  padding: 4px 9px;
+  border-radius: 20px;
+  background: #c9f0dc;
+  color: #064b35;
+  font-size: 10px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.activation-step-badge.active-badge {
+  background: #d8f34f;
+  color: #173c20;
+}
+
+/* MAIN GRID */
+
+.activation-grid {
+  max-width: 1450px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(300px, 0.82fr) minmax(0, 1.18fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.activation-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* ESTIMATE */
+
+.activation-estimate-card {
+  padding: 17px;
+  border-radius: 13px;
+  background: #e8f3e8;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.activation-estimate-icon {
+  width: 39px;
+  height: 39px;
+  flex-shrink: 0;
+  border-radius: 12px;
+  background: #d7f35c;
+  color: #123f2b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 25px;
+  font-weight: 800;
+}
+
+.activation-estimate-card strong {
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.activation-estimate-label {
+  display: inline-block;
+  margin-left: 5px;
+  padding: 3px 7px;
+  background: #dce5dc;
+  border-radius: 5px;
+  color: #5b655f;
+  font-size: 9px;
+  font-weight: 800;
+}
+
+.activation-estimate-card p {
+  margin: 5px 0 0;
+  color: #596760;
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+/* CAR IMAGE */
+
+.activation-car-card {
+  overflow: hidden;
+  position: relative;
+  border-radius: 13px;
+  background: #003d2b;
+  color: #ffffff;
+}
+
+.activation-car-card img {
+  display: block;
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+}
+
+.activation-car-overlay {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 58px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.activation-car-overlay span {
+  padding: 5px 8px;
+  border-radius: 20px;
+  background: #d9f35a;
+  color: #173b21;
+  font-size: 10px;
+  font-weight: 900;
+}
+
+.activation-car-overlay strong {
+  font-size: 10px;
+  text-shadow: 0 1px 4px #000;
+}
+
+.activation-car-card p {
+  margin: 0;
+  padding: 11px 14px 14px;
+  background: linear-gradient(90deg, #003d2b, #12553e);
+  color: #b6cfc2;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+/* PREPARATION */
+
+.activation-preparation-card {
+  padding: 20px;
+  border-radius: 14px;
+  background: #ffffff;
+  box-shadow: 0 3px 15px rgba(0, 50, 35, 0.04);
+}
+
+.activation-card-heading {
+  margin-bottom: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.activation-card-heading h2 {
+  margin: 0;
+  font-size: 19px;
+}
+
+.activation-card-heading > span {
+  padding: 4px 8px;
+  border-radius: 5px;
+  background: #d9f16b;
+  color: #4b651d;
+  font-size: 9px;
+  font-weight: 900;
+}
+
+.activation-preparation-item {
+  margin-top: 9px;
+  padding: 11px;
+  border-radius: 9px;
+  background: #edf5ed;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.preparation-icon {
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+  border-radius: 8px;
+  background: #c4efdc;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+}
+
+.activation-preparation-item strong {
+  display: block;
+  font-size: 11px;
+}
+
+.activation-preparation-item p {
+  margin: 4px 0 0;
+  color: #596760;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+/* HELP */
+
+.activation-help-card {
+  padding: 15px;
+  border-radius: 12px;
+  background: #e2eae2;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.activation-help-icon {
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #00412e;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.activation-help-card > div {
+  flex: 1;
+  min-width: 0;
+}
+
+.activation-help-card small {
+  display: block;
+  color: #68736b;
+  font-size: 9px;
+  font-weight: 800;
+}
+
+.activation-help-card strong {
+  display: block;
+  margin-top: 3px;
+  font-size: 11px;
+}
+
+.activation-help-card a {
+  padding: 9px 12px;
+  border-radius: 9px;
+  background: #ffffff;
+  color: #06432f;
+  font-size: 10px;
+  font-weight: 800;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+/* RIGHT MAIN CARD */
+
+.activation-main-card {
+  padding: 22px;
+  border-radius: 15px;
+  background: #ffffff;
+  box-shadow: 0 3px 16px rgba(0, 50, 35, 0.045);
+}
+
+/* SUCCESS BANNER */
+
+.activation-success-banner {
+  min-height: 47px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #d8f16b;
+  color: #173c20;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 12px;
+}
+
+.activation-success-banner span {
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  background: #173c20;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 900;
+}
+
+/* SUBMISSION INFO */
+
+.activation-submission-row {
+  margin: 14px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.activation-submission-badge {
+  padding: 5px 11px;
+  border-radius: 20px;
+  background: #d8f16b;
+  color: #304d1b;
+  font-size: 10px;
+  font-weight: 900;
+}
+
+.activation-registration-id {
+  color: #7a817c;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.activation-registration-id strong {
+  color: #06412f;
+  font-family: monospace;
+  font-size: 12px;
+}
+
+/* DRIVER PROFILE */
+
+.activation-driver-profile {
+  padding: 15px;
+  border-radius: 13px;
+  background: #edf6ed;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.activation-avatar {
+  width: 53px;
+  height: 53px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #07543c;
+  color: #d9f1e3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.activation-driver-info {
+  min-width: 0;
+  flex: 1;
+}
+
+.activation-driver-info h2 {
+  margin: 0 0 5px;
+  font-size: 19px;
+}
+
+.activation-driver-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  color: #52645a;
+  font-size: 11px;
+}
+
+.activation-driver-meta strong {
+  padding: 3px 6px;
+  border-radius: 4px;
+  background: #dfe9df;
+  color: #174533;
+  font-family: monospace;
+}
+
+.activation-vehicle-badge {
+  padding: 7px 10px;
+  border-radius: 20px;
+  background: #c7f0dc;
+  color: #07513b;
+  font-size: 10px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+/* DOCUMENT HEADING */
+
+.activation-document-heading {
+  margin: 19px 0 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.activation-document-heading h3 {
+  margin: 0;
+  font-size: 14px;
+}
+
+.activation-document-heading > span {
+  color: #89918c;
+  font-size: 9px;
+  font-weight: 700;
+}
+
+/* DOCUMENT LIST */
+
+.activation-document-list {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.activation-document-item {
+  min-height: 56px;
+  padding: 9px 11px;
+  border-radius: 10px;
+  background: #edf5ed;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.activation-document-icon {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  border-radius: 8px;
+  background: #dce9df;
+  color: #07513b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.activation-document-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.activation-document-info strong {
+  display: block;
+  font-size: 11px;
+}
+
+.activation-document-info p {
+  margin: 4px 0 0;
+  color: #69756d;
+  font-size: 10px;
+}
+
+.activation-document-status {
+  padding: 6px 10px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 800;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.doc-status-done {
+  background: #c7f0dc;
+  color: #07513b;
+}
+
+.doc-status-pending {
+  background: #f1edc5;
+  color: #72621c;
+}
+
+/* INCOMPLETE DOCUMENT NOTICE */
+
+.activation-incomplete-notice {
+  margin-top: 13px;
+  padding: 12px 14px;
+  border: 1px solid #e8dfaa;
+  border-radius: 10px;
+  background: #fffbea;
+}
+
+.activation-incomplete-notice strong {
+  color: #6d5c13;
+  font-size: 11px;
+}
+
+.activation-incomplete-notice p {
+  margin: 5px 0 8px;
+  color: #6b6753;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.activation-incomplete-notice a {
+  color: #07513b;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+/* TRANSPARENCY */
+
+.activation-transparency-card {
+  margin-top: 17px;
+  padding: 18px;
+  border-radius: 13px;
+  background: #003d2b;
+  color: #ffffff;
+}
+
+.activation-transparency-card h2 {
+  margin: 0 0 14px;
+  color: #d8f16b;
+  font-size: 17px;
+}
+
+.activation-transparency-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 17px;
+}
+
+.activation-transparency-grid strong {
+  display: block;
+  color: #d8f16b;
+  font-size: 11px;
+}
+
+.activation-transparency-grid p {
+  margin: 5px 0 0;
+  color: #a7c3b5;
+  font-size: 11px;
+  line-height: 1.55;
+}
+
+/* ACTIONS */
+
+.activation-actions {
+  margin-top: 22px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.activation-back-button,
+.activation-enter-button {
+  min-height: 44px;
+  padding: 0 23px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 800;
+  transition: 0.2s ease;
+}
+
+.activation-back-button {
+  min-width: 150px;
+  background: #e7ece7;
+  color: #536057;
+}
+
+.activation-back-button:hover {
+  background: #dce5dc;
+}
+
+.activation-enter-button {
+  min-width: 180px;
+  background: #003d2b;
+  color: #ffffff;
+  box-shadow: 0 4px 10px rgba(0, 61, 43, 0.13);
+}
+
+.activation-enter-button:hover {
+  background: #075b40;
+  transform: translateY(-2px);
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1000px) {
+  .activation-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .activation-sidebar {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+
+  .activation-help-card {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 650px) {
+  .activation-page {
+    padding: 22px 14px 40px;
+  }
+
+  .activation-progress {
+    margin-bottom: 25px;
+    grid-template-columns: 1fr;
+    gap: 7px;
+  }
+
+  .activation-progress-step {
+    min-height: 52px;
+  }
+
+  .activation-sidebar {
+    display: flex;
+  }
+
+  .activation-main-card {
+    padding: 15px;
+  }
+
+  .activation-driver-profile {
+    flex-wrap: wrap;
+  }
+
+  .activation-vehicle-badge {
+    margin-left: 64px;
+  }
+
+  .activation-document-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .activation-document-item {
+    flex-wrap: wrap;
+  }
+
+  .activation-document-status {
+    margin-left: 44px;
+  }
+
+  .activation-transparency-grid {
+    grid-template-columns: 1fr;
+    gap: 13px;
+  }
+
+  .activation-actions {
+    flex-direction: column-reverse;
+  }
+
+  .activation-back-button,
+  .activation-enter-button {
+    width: 100%;
+  }
+
+  .activation-help-card {
+    flex-wrap: wrap;
+  }
+
+  .activation-help-card a {
+    margin-left: 48px;
+  }
+}
+
+/* HASIL YANG MUNCUL SETELAH DELAY */
+
+.activation-waiting-button {
+  min-width: 210px;
+  min-height: 44px;
+  padding: 0 20px;
+  border: none;
+  border-radius: 12px;
+  background: #e5eee7;
+  color: #63736a;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: not-allowed;
+}
+
+.waiting-spinner {
+  width: 14px;
+  height: 14px;
+  border: 2px solid #bdcfc3;
+  border-top-color: #07513b;
+  border-radius: 50%;
+  animation: waitingSpin 0.8s linear infinite;
+}
+
+.activation-enter-button {
+  animation: activationFadeIn 0.5s ease forwards;
+}
+
+@keyframes waitingSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes activationFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* STATUS PENGIRIMAN TETAP TAMPIL */
+.activation-submission-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 14px 0;
+}
+
+/* =====================================
+   KONTROL TAMPILAN AWAL DAN SETELAH DELAY
+===================================== */
+
+/* NOTIFIKASI SELAMAT TERSEMBUNYI SAAT AWAL */
+#activationSuccessMessage[hidden] {
+  display: none !important;
+}
+
+/* NOTIFIKASI SELAMAT MUNCUL SETELAH 3 DETIK */
+#activationSuccessMessage:not([hidden]) {
+  display: flex;
+  animation: activationFadeIn 0.5s ease forwards;
+}
+
+/* TOMBOL MENUNGGU TERSEMBUNYI SETELAH DELAY */
+#waitingButton[hidden] {
+  display: none !important;
+}
+
+/* TOMBOL MASUK DRIVER TERSEMBUNYI SAAT AWAL */
+#enterDriverButton[hidden] {
+  display: none !important;
+}
+
+/* ANIMASI LOADING */
+.waiting-spinner {
+  width: 14px;
+  height: 14px;
+  border: 2px solid #bdcfc3;
+  border-top-color: #07513b;
+  border-radius: 50%;
+  animation: waitingSpin 0.8s linear infinite;
+}
+
+/* ANIMASI NOTIFIKASI */
+@keyframes waitingSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes activationFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
