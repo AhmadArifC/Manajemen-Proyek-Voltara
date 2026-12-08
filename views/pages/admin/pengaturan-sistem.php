@@ -174,9 +174,9 @@ function e($value) {
 
     <aside class="sidebar">
 
-        <a href="dashboard.php" class="brand">
+        <a href="beranda.php" class="brand">
             <span class="brand-mark">V</span>
-            VOLTARA
+            OLTARA
             <small>Admin Panel</small>
         </a>
 

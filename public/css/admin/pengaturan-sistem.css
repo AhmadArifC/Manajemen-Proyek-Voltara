@@ -258,14 +258,11 @@ button {
 /* PAGE */
 
 .page-content {
-    padding: 22px 30px 35px;
+    padding: 22px 20px 0;
     max-width: 1500px;
     width: 100%;
     margin: 0 auto;
 }
-
-/* BREADCRUMB */
-
 /* BREADCRUMB */
 .breadcrumb{
     font-size:9px;
