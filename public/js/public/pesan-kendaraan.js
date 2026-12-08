@@ -24,6 +24,30 @@ document.addEventListener("DOMContentLoaded", function () {
   const decreaseFareButton = document.getElementById("decreaseFare");
   const increaseFareButton = document.getElementById("increaseFare");
 
+  const driverArrivalView = document.getElementById("driverArrivalView");
+
+  const arrivalDriverPhoto = document.getElementById("arrivalDriverPhoto");
+  const arrivalDriverName = document.getElementById("arrivalDriverName");
+  const arrivalDriverRating = document.getElementById("arrivalDriverRating");
+  const arrivalDriverVehicle = document.getElementById("arrivalDriverVehicle");
+  const arrivalDriverPlate = document.getElementById("arrivalDriverPlate");
+
+  const arrivalPickup = document.getElementById("arrivalPickup");
+  const arrivalDestination = document.getElementById("arrivalDestination");
+
+  const arrivalETA = document.getElementById("arrivalETA");
+  const arrivalSpeed = document.getElementById("arrivalSpeed");
+
+  const arrivalWhatsapp = document.getElementById("arrivalWhatsapp");
+  const arrivalPhone = document.getElementById("arrivalPhone");
+
+  const arrivalStatusTitle =
+    document.getElementById("arrivalStatusTitle");
+
+
+  const arrivalCancelButton = document.getElementById("arrivalCancelButton");
+
+
   const requiredElements = [
     pickupInput,
     destinationInput,
@@ -40,7 +64,23 @@ document.addEventListener("DOMContentLoaded", function () {
     recommendedFare,
     decreaseFareButton,
     increaseFareButton,
+    driverArrivalView,
+    arrivalDriverPhoto,
+    arrivalDriverName,
+    arrivalDriverRating,
+    arrivalDriverVehicle,
+    arrivalDriverPlate,
+    arrivalPickup,
+    arrivalDestination,
+    arrivalETA,
+    arrivalSpeed,
+    arrivalWhatsapp,
+    arrivalPhone,
+    arrivalCancelButton
   ];
+
+  let arrivedDriverData = null;
+  let arrivedWaitingInterval = null;
 
   if (requiredElements.some((element) => !element)) {
     console.error("Ada elemen HTML yang tidak ditemukan. Periksa ID pada PHP.");
@@ -354,6 +394,9 @@ document.addEventListener("DOMContentLoaded", function () {
   let selectedDriver = null;
   let bookingConfirmed = false;
 
+  let driverMarker = null;
+  let driverRouteLayer = null;
+  let driverMovementTimer = null;
   // =========================================================
   // 5. DATA SIMULASI DRIVER
   // =========================================================
@@ -776,6 +819,449 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
+
+
+// =========================================================
+// TAMPILAN DRIVER MENUJU LOKASI PENUMPANG
+// =========================================================
+
+function showDriverArrivalView(driver) {
+
+    const bookingPage = document.querySelector(".booking-page");
+
+    if (!bookingPage || !driverArrivalView) return;
+
+    // Tampilkan halaman perjalanan
+    bookingPage.classList.add("driver-arriving");
+    driverArrivalView.hidden = false;
+
+    // Informasi driver
+    arrivalDriverPhoto.textContent = driver.photo;
+    arrivalDriverName.textContent = driver.name;
+    arrivedDriverData = driver;
+    arrivalDriverRating.textContent =
+        "★ " + driver.rating + " · " + driver.reviews + " trip sukses";
+
+    arrivalDriverVehicle.textContent =
+        "Toyota " + driver.vehicle + " Putih";
+
+    arrivalDriverPlate.textContent = driver.plate;
+
+    // Informasi perjalanan
+    arrivalPickup.textContent = pickupInput.value.trim();
+    arrivalDestination.textContent = destinationInput.value.trim();
+
+    // Status
+    document.getElementById("arrivalStatusTitle").textContent =
+        "Driver menuju lokasi kamu";
+
+    arrivalSpeed.textContent = "52 km/h";
+
+    // Informasi kontak
+    const phone = (driver.phone || "").replace(/\D/g, "");
+
+    if (phone) {
+        const whatsappNumber = phone.startsWith("0")
+            ? "62" + phone.substring(1)
+            : phone;
+
+        arrivalWhatsapp.href =
+            "https://wa.me/" + whatsappNumber;
+
+        arrivalPhone.href = "tel:+" + whatsappNumber;
+
+        arrivalWhatsapp.removeAttribute("aria-disabled");
+        arrivalPhone.removeAttribute("aria-disabled");
+
+    } else {
+        arrivalWhatsapp.href = "#";
+        arrivalPhone.href = "#";
+
+        arrivalWhatsapp.setAttribute("aria-disabled", "true");
+        arrivalPhone.setAttribute("aria-disabled", "true");
+    }
+
+    // Ubah informasi peta
+    mapStatus.textContent = "Driver menuju titik jemput";
+
+    // Mulai pergerakan marker
+    startDriverMovement();
+
+    // Pindahkan tampilan ke bagian atas
+    driverArrivalView.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
+}
+
+// =========================================================
+// TAMPILAN DRIVER SUDAH SAMPAI
+// =========================================================
+
+function startArrivedWaitingTimer(totalSeconds = 300) {
+    if (arrivedWaitingInterval) {
+        clearInterval(arrivedWaitingInterval);
+        arrivedWaitingInterval = null;
+    }
+
+    const timerEl = document.getElementById("arrivalWaitingTimer");
+    let remaining = Math.max(0, Number(totalSeconds) || 300);
+
+    function renderTimer() {
+        if (!timerEl) return;
+        const mins = String(Math.floor(remaining / 60)).padStart(2, "0");
+        const secs = String(remaining % 60).padStart(2, "0");
+        timerEl.textContent = mins + ":" + secs;
+    }
+
+    renderTimer();
+
+    arrivedWaitingInterval = setInterval(function () {
+        if (remaining <= 0) {
+            clearInterval(arrivedWaitingInterval);
+            arrivedWaitingInterval = null;
+            showPassengerOnboardView(arrivedDriverData);
+            return;
+        }
+        remaining--;
+        renderTimer();
+    }, 1000);
+}
+
+// =========================================================
+// TAMPILAN PENUMPANG SUDAH NAIK MOBIL
+// =========================================================
+
+function showPassengerOnboardView(driver) {
+    const data = driver || arrivedDriverData || selectedDriver || {};
+    const bookingPage = document.querySelector(".booking-page");
+    const arrivedView = document.getElementById("driverArrivedView");
+    const onboardView = document.getElementById("passengerOnboardView");
+
+    if (!onboardView) return;
+
+    if (bookingPage) {
+        bookingPage.classList.remove("driver-arriving", "driver-arrived");
+        bookingPage.classList.add("passenger-onboard");
+    }
+
+    if (driverArrivalView) {
+        driverArrivalView.hidden = true;
+    }
+
+    if (arrivedView) {
+        arrivedView.hidden = true;
+    }
+
+    onboardView.hidden = false;
+
+    const photoEl = document.getElementById("onboardDriverPhoto");
+    const nameEl = document.getElementById("onboardDriverName");
+    const ratingEl = document.getElementById("onboardDriverRating");
+    const vehicleEl = document.getElementById("onboardDriverVehicle");
+    const plateEl = document.getElementById("onboardDriverPlate");
+    const pickupEl = document.getElementById("onboardPickup");
+    const pickupDetailEl = document.getElementById("onboardPickupDetail");
+    const destEl = document.getElementById("onboardDestination");
+    const destDetailEl = document.getElementById("onboardDestinationDetail");
+    const etaEl = document.getElementById("onboardETA");
+    const speedEl = document.getElementById("onboardSpeed");
+    const waEl = document.getElementById("onboardWhatsapp");
+    const phoneEl = document.getElementById("onboardPhone");
+    const agreedPriceEl = document.getElementById("onboardAgreedPrice");
+    const recFareEl = document.getElementById("onboardRecommendedFare");
+
+    if (photoEl) photoEl.textContent = data.photo || "👨🏻";
+    if (nameEl) nameEl.textContent = data.name || "Pak Hendra";
+    if (ratingEl) {
+        ratingEl.textContent =
+            "★ " + (data.rating || "4.9") + " · " + (data.reviews || "1.240") + " trip sukses";
+    }
+    if (vehicleEl) {
+        vehicleEl.textContent = data.vehicle
+            ? "Toyota " + data.vehicle + " Putih"
+            : "Toyota Innova Zenix EV Putih";
+    }
+    if (plateEl) plateEl.textContent = data.plate || "B 3552 EV";
+
+    const pickupVal = pickupInput.value.trim() || "Lokasi Penjemputan";
+    const destVal = destinationInput.value.trim() || "Tujuan Perjalanan";
+
+    if (pickupEl) pickupEl.textContent = pickupVal;
+    if (pickupDetailEl) pickupDetailEl.textContent = pickupVal;
+    if (destEl) destEl.textContent = destVal;
+    if (destDetailEl) destDetailEl.textContent = destVal;
+
+    if (etaEl && durationDisplay && durationDisplay.textContent !== "--") {
+        etaEl.textContent = durationDisplay.textContent;
+    }
+    if (speedEl) {
+        speedEl.textContent = "52 km/h";
+    }
+
+    const cleanPhone = (data.phone || "").replace(/\D/g, "");
+    if (waEl && phoneEl) {
+        if (cleanPhone) {
+            const waNum = cleanPhone.startsWith("0")
+                ? "62" + cleanPhone.substring(1)
+                : cleanPhone;
+            waEl.href = "https://wa.me/" + waNum;
+            phoneEl.href = "tel:+" + waNum;
+            waEl.removeAttribute("aria-disabled");
+            phoneEl.removeAttribute("aria-disabled");
+        } else {
+            waEl.href = "#";
+            phoneEl.href = "#";
+            waEl.setAttribute("aria-disabled", "true");
+            phoneEl.setAttribute("aria-disabled", "true");
+        }
+    }
+
+    const finalPrice = Number(data.price || currentFare || 38000);
+    if (agreedPriceEl) {
+        agreedPriceEl.textContent = formatRupiah(finalPrice);
+    }
+    if (recFareEl && recommendedFareValue > 0) {
+        recFareEl.textContent = "Saran: " + formatRupiah(recommendedFareValue);
+    }
+
+    const sosBtn = document.getElementById("onboardSosButton");
+    if (sosBtn && !sosBtn.dataset.bound) {
+        sosBtn.dataset.bound = "true";
+        sosBtn.addEventListener("click", function () {
+            alert("Bantuan SOS VOLTARA aktif. Hubungi darurat 112 jika membutuhkan bantuan segera.");
+        });
+    }
+
+    const shareBtn = document.getElementById("onboardShareButton");
+    if (shareBtn && !shareBtn.dataset.bound) {
+        shareBtn.dataset.bound = "true";
+        shareBtn.addEventListener("click", function () {
+            const shareText =
+                "Perjalanan VOLTARA aktif dari " + pickupVal + " ke " + destVal +
+                " bersama " + (data.name || "Driver") + " (" + (data.plate || "B 3552 EV") + ").";
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(shareText).catch(function () {});
+            }
+            alert("Info rute perjalanan disalin:\n" + shareText);
+        });
+    }
+
+    if (mapStatus) {
+        mapStatus.textContent = "Perjalanan menuju tujuan berlangsung";
+    }
+
+    onboardView.scrollIntoView({
+        behavior: "smooth",
+        block: "start",
+    });
+}
+
+function completeOrderAndRedirect() {
+  const now = new Date();
+  const hh = String(now.getHours()).padStart(2, "0");
+  const mm = String(now.getMinutes()).padStart(2, "0");
+  const finishClock = hh + ":" + mm + " WIB";
+
+  const driverObj = arrivedDriverData || selectedDriver || {};
+  const agreedPrice = Number(driverObj.price || currentFare || 38000);
+
+  const completedOrder = {
+    receiptNumber: "VOL-" + now.getFullYear() +
+      String(now.getMonth() + 1).padStart(2, "0") +
+      String(now.getDate()).padStart(2, "0") + "-" +
+      String(Math.floor(100 + Math.random() * 900)),
+    dateLabel: now.toLocaleDateString("id-ID", {
+      day: "2-digit",
+      month: "short",
+      year: "numeric"
+    }),
+    pickupTime: "10:30 WIB",
+    finishTime: finishClock,
+    vehicle: driverObj.vehicle
+      ? "Toyota " + driverObj.vehicle
+      : "Toyota Innova Zenix EV",
+    vehicleShort: "VOLTARA Car",
+    plate: driverObj.plate || "B 3552 EV",
+    pickupTitle: (pickupInput && pickupInput.value.trim()) || "Kopi Kenangan Merr",
+    pickupAddress: (pickupInput && pickupInput.value.trim()) || "Titik Penjemputan",
+    destTitle: (destinationInput && destinationInput.value.trim()) || "UPN Veteran Jawa Timur",
+    destAddress: (destinationInput && destinationInput.value.trim()) || "Tujuan Perjalanan",
+    distance: (distanceDisplay && distanceDisplay.textContent !== "-- km")
+      ? distanceDisplay.textContent
+      : "72.4 km",
+    duration: (durationDisplay && durationDisplay.textContent !== "--")
+      ? durationDisplay.textContent
+      : "1j 15m",
+    driverName: driverObj.name || "Pak Hendra",
+    price: agreedPrice,
+    statusLabel: "SELESAI (TUNAI)"
+  };
+
+  try {
+    sessionStorage.setItem("voltara_completed_order", JSON.stringify(completedOrder));
+    localStorage.setItem("voltara_completed_order", JSON.stringify(completedOrder));
+  } catch (e) {}
+
+  window.location.href = "pemesanan-selesai.php";
+}
+
+// =========================================================
+// PERGERAKAN DRIVER PADA PETA
+// =========================================================
+
+async function startDriverMovement() {
+
+    if (!map || !lastRoute) return;
+
+    clearInterval(driverMovementTimer);
+
+    if (driverMarker) {
+        map.removeLayer(driverMarker);
+        driverMarker = null;
+    }
+
+    if (driverRouteLayer) {
+        map.removeLayer(driverRouteLayer);
+        driverRouteLayer = null;
+    }
+
+    const pickup = lastRoute.pickup;
+
+    /*
+       POSISI AWAL DRIVER SIMULASI
+
+       Posisi ini hanya untuk demonstrasi.
+       Nantinya diganti dengan koordinat GPS driver
+       yang dikirim melalui API.
+    */
+
+    const driverStart = {
+        lat: pickup.lat + 0.012,
+        lon: pickup.lon - 0.012
+    };
+
+    let coordinates = [];
+
+    try {
+
+        // Cari rute dari driver menuju titik jemput
+        const route = await calculateRoute(driverStart, pickup);
+
+        coordinates = route.geometry.coordinates;
+
+        const estimatedMinutes = Math.max(
+            1,
+            Math.ceil(route.duration / 60)
+        );
+
+        arrivalETA.textContent = estimatedMinutes + " mnt";
+
+    } catch (error) {
+
+        console.warn("Rute driver tidak tersedia:", error);
+
+        // Garis lurus sebagai alternatif demonstrasi
+        coordinates = [
+            [driverStart.lon, driverStart.lat],
+            [pickup.lon, pickup.lat]
+        ];
+
+        arrivalETA.textContent = "-- mnt";
+    }
+
+    if (!coordinates.length) return;
+
+    // Gambar jalur driver menuju titik jemput
+    const latLngs = coordinates.map(function(point) {
+        return [point[1], point[0]];
+    });
+
+    driverRouteLayer = L.polyline(latLngs, {
+        color: "#164e3b",
+        weight: 5,
+        opacity: 0.8,
+        dashArray: "9, 7"
+    }).addTo(map);
+
+    // Buat ikon kendaraan driver
+    const driverIcon = L.divIcon({
+        className: "leaflet-div-icon",
+        html: '<div class="custom-map-marker driver">🚙</div>',
+        iconSize: [38, 38],
+        iconAnchor: [19, 19]
+    });
+
+    // Posisi awal marker
+    driverMarker = L.marker(latLngs[0], {
+        icon: driverIcon,
+        zIndexOffset: 1000
+    }).addTo(map);
+
+    driverMarker.bindPopup(
+        "<strong>" + arrivalDriverName.textContent +
+        "</strong><br>Driver menuju titik jemput"
+    );
+
+    // Sesuaikan tampilan peta
+    const bounds = L.latLngBounds([
+        ...latLngs,
+        [pickup.lat, pickup.lon]
+    ]);
+
+    map.fitBounds(bounds, {
+        padding: [55, 55]
+    });
+
+    /*
+       SIMULASI PERGERAKAN DRIVER
+
+       Marker bergerak mengikuti koordinat rute.
+       Durasi demonstrasi: 60 detik.
+    */
+
+    let currentIndex = 0;
+
+    const totalPoints = latLngs.length;
+    const movementDuration = 60000;
+
+    const intervalDuration = Math.max(
+        250,
+        movementDuration / Math.max(totalPoints - 1, 1)
+    );
+
+    
+driverMovementTimer = setInterval(function() {
+
+    if (currentIndex >= totalPoints - 1) {
+
+        clearInterval(driverMovementTimer);
+
+        arrivalStatusTitle.textContent =
+            "Driver telah tiba di lokasi penjemputan";
+
+        arrivalETA.textContent = "0 mnt";
+
+        mapStatus.textContent = "Driver tiba di titik jemput";
+
+        // Tampilkan halaman DRIVER SUDAH SAMPAI
+        showDriverArrivedView(arrivedDriverData);
+
+        return;
+    }
+
+    currentIndex++;
+
+    driverMarker.setLatLng(latLngs[currentIndex]);
+
+    map.panTo(latLngs[currentIndex], {
+        animate: true,
+        duration: 0.5
+    });
+
+}, intervalDuration);
+}
+
   // =========================================================
   // 11. KONFIRMASI DRIVER
   // =========================================================
@@ -786,6 +1272,8 @@ document.addEventListener("DOMContentLoaded", function () {
     bookingConfirmed = true;
 
     const driver = selectedDriver;
+    // Tampilkan halaman driver menuju penumpang
+    showDriverArrivalView(driver);
 
     driverSearchTitle.textContent = "Pesanan Berhasil Dikonfirmasi";
 
@@ -835,18 +1323,78 @@ document.addEventListener("DOMContentLoaded", function () {
   // 12. MEMBATALKAN PESANAN
   // =========================================================
 
-  function cancelDriverBooking() {
+  
+function cancelDriverBooking() {
     resetDriverPanel();
 
     routeStatus.textContent =
-      "Pencarian atau pemesanan driver telah dibatalkan.";
+        "Pencarian atau pemesanan driver telah dibatalkan.";
 
     console.log("Pemesanan driver dibatalkan.");
-  }
+
+    // Kembalikan tampilan pemesanan awal
+    const bookingPage = document.querySelector(".booking-page");
+
+    if (bookingPage) {
+        bookingPage.classList.remove("driver-arriving");
+        bookingPage.classList.remove("driver-arrived");
+    }
+
+    if (driverArrivalView) {
+        driverArrivalView.hidden = true;
+    }
+
+    // Hentikan pergerakan driver
+    clearInterval(driverMovementTimer);
+
+    // Hapus marker driver
+    if (driverMarker && map) {
+        map.removeLayer(driverMarker);
+        driverMarker = null;
+    }
+
+    // Hapus garis rute driver
+    if (driverRouteLayer && map) {
+        map.removeLayer(driverRouteLayer);
+        driverRouteLayer = null;
+    }
+
+    // Hentikan timer tunggu gratis
+    if (arrivedWaitingInterval) {
+        clearInterval(arrivedWaitingInterval);
+        arrivedWaitingInterval = null;
+    }
+
+    // Sembunyikan tampilan driver sudah sampai
+    const arrivedView = document.getElementById("driverArrivedView");
+
+    if (arrivedView) {
+        arrivedView.hidden = true;
+    }
+
+    // Reset tombol penumpang
+    const readyButton = document.getElementById("passengerReadyButton");
+
+    if (readyButton) {
+        readyButton.disabled = false;
+
+        readyButton.innerHTML =
+            '<i class="fa-solid fa-person-walking"></i> Saya Menuju Lokasi';
+
+        readyButton.style.background = "";
+    }
+
+    // Reset data driver
+    arrivedDriverData = null;
+}
+
 
   cancelBookingButton.addEventListener("click", function () {
     cancelDriverBooking();
-  });
+});
+  arrivalCancelButton.addEventListener("click", function () {
+    cancelDriverBooking();
+});
 
   // =========================================================
   // 13. PETA LEAFLET
@@ -1448,4 +1996,232 @@ document.addEventListener("DOMContentLoaded", function () {
       routeStatus.textContent =
         error.message || "Gagal memuat peta. Periksa koneksi internet.";
     });
+
+/* ==========================================
+   DRIVER SUDAH SAMPAI DI TITIK JEMPUT
+========================================== */
+
+function showDriverArrivedView(driver) {
+    const arrivingView = document.getElementById('driverArrivalView');
+    const arrivedView = document.getElementById('driverArrivedView');
+
+    if (!arrivedView) return;
+
+    // Simpan data driver
+    arrivedDriverData = driver || arrivedDriverData || {};
+
+    // Sembunyikan tampilan driver menuju lokasi
+    if (arrivingView) {
+        arrivingView.hidden = true;
+    }
+
+    // Tampilkan tampilan driver sudah sampai
+    arrivedView.hidden = false;
+
+    // Tetap pertahankan status halaman
+    const bookingPage = document.querySelector('.booking-page');
+    if (bookingPage) {
+        bookingPage.classList.add('driver-arriving');
+        bookingPage.classList.add('driver-arrived');
+    }
+
+    const selectedDriver = arrivedDriverData;
+
+    // Isi informasi driver
+    const photo = document.getElementById('arrivedDriverPhoto');
+    const name = document.getElementById('arrivedDriverName');
+    const rating = document.getElementById('arrivedDriverRating');
+    const trips = document.getElementById('arrivedDriverTrips');
+    const vehicle = document.getElementById('arrivedDriverVehicle');
+    const plate = document.getElementById('arrivedDriverPlate');
+
+    if (photo) {
+    photo.removeAttribute("src");
+    photo.alt = selectedDriver.name || "Foto pengemudi";
+    photo.style.display = "none";
+
+    const avatar = photo.parentElement;
+
+    if (avatar) {
+        avatar.textContent = selectedDriver.photo || "👨🏻";
+    }
+}
+
+    if (name) {
+        name.textContent = selectedDriver.name || 'Pengemudi VOLTARA';
+    }
+
+    if (rating) {
+        rating.textContent = selectedDriver.rating || '5.0';
+    }
+
+    if (trips) {
+        trips.textContent = selectedDriver.reviews
+            ? `• ${selectedDriver.reviews} ulasan`
+            : '• Mitra VOLTARA';
+    }
+
+    if (vehicle) {
+        vehicle.textContent = selectedDriver.vehicle || 'Kendaraan VOLTARA';
+    }
+
+    if (plate) {
+        plate.textContent = selectedDriver.plate || 'Nomor polisi belum tersedia';
+    }
+
+    // Isi informasi lokasi perjalanan
+    const pickupValue =
+        document.getElementById('pickup')?.value || '-';
+
+    const destinationValue =
+        document.getElementById('destination')?.value || '-';
+
+    const pickupLocation =
+        document.getElementById('arrivedPickupLocation');
+
+    const pickupAddress =
+        document.getElementById('arrivedPickupAddress');
+
+    const destinationLocation =
+        document.getElementById('arrivedDestinationLocation');
+
+    const destinationAddress =
+        document.getElementById('arrivedDestinationAddress');
+
+    if (pickupLocation) pickupLocation.textContent = pickupValue;
+    if (pickupAddress) pickupAddress.textContent = pickupValue;
+    if (destinationLocation) destinationLocation.textContent = destinationValue;
+    if (destinationAddress) destinationAddress.textContent = destinationValue;
+
+    // Tombol WhatsApp dan telepon
+    const phoneNumber = String(selectedDriver.phone || '')
+        .replace(/\D/g, '');
+
+    const whatsappButton =
+        document.getElementById('arrivedWhatsappButton');
+
+    const phoneButton =
+        document.getElementById('arrivedPhoneButton');
+
+    if (whatsappButton) {
+        whatsappButton.href = phoneNumber
+            ? `https://wa.me/${phoneNumber}`
+            : '#';
+
+        whatsappButton.style.opacity = phoneNumber ? '1' : '.5';
+        whatsappButton.onclick = phoneNumber
+            ? null
+            : function (event) {
+                event.preventDefault();
+                alert('Nomor WhatsApp driver belum tersedia.');
+            };
+    }
+
+    if (phoneButton) {
+        phoneButton.href = phoneNumber
+            ? `tel:${phoneNumber}`
+            : '#';
+
+        phoneButton.style.opacity = phoneNumber ? '1' : '.5';
+        phoneButton.onclick = phoneNumber
+            ? null
+            : function (event) {
+                event.preventDefault();
+                alert('Nomor telepon driver belum tersedia.');
+            };
+    }
+
+    // Catat waktu driver sampai
+    const arrivedTimeText =
+        document.getElementById('arrivedTimeText');
+
+    if (arrivedTimeText) {
+        arrivedTimeText.textContent =
+            'Pengemudi sudah sampai di titik jemput';
+    }
+
+    // Mulai timer tunggu gratis 5 menit
+    startArrivedWaitingTimer();
+
+    
+// Tombol "Saya Menuju Lokasi"
+const readyButton =
+    document.getElementById('passengerReadyButton');
+
+if (readyButton) {
+    readyButton.onclick = function () {
+
+        // Cegah klik berulang
+        readyButton.disabled = true;
+
+        // Hentikan timer tunggu gratis
+        if (arrivedWaitingInterval) {
+            clearInterval(arrivedWaitingInterval);
+            arrivedWaitingInterval = null;
+        }
+
+        // Tampilkan halaman penumpang seperti screenshot
+        showPassengerOnboardView(
+            arrivedDriverData || selectedDriver || driver
+        );
+
+    };
+}
+
+}
+
+
+/* ==========================================
+   TIMER TUNGGU GRATIS 5 MENIT
+========================================== */
+
+function startArrivedWaitingTimer() {
+    const timerElement =
+        document.getElementById('arrivalWaitingTimer');
+
+    if (!timerElement) return;
+
+    // Hentikan timer sebelumnya jika ada
+    if (arrivedWaitingInterval) {
+        clearInterval(arrivedWaitingInterval);
+    }
+
+    let remainingSeconds = 5 * 60;
+
+    function updateTimer() {
+        const minutes = Math.floor(remainingSeconds / 60);
+        const seconds = remainingSeconds % 60;
+
+        timerElement.textContent =
+            `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+
+        if (remainingSeconds <= 0) {
+            clearInterval(arrivedWaitingInterval);
+            arrivedWaitingInterval = null;
+
+            timerElement.textContent = '00:00';
+
+            const waitingInfo =
+                timerElement.closest('.waiting-info');
+
+            if (waitingInfo) {
+                const description = waitingInfo.querySelector('p');
+
+                if (description) {
+                    description.textContent =
+                        'Waktu tunggu gratis telah berakhir. Silakan hubungi pengemudi.';
+                }
+            }
+
+            return;
+        }
+
+        remainingSeconds--;
+    }
+
+    updateTimer();
+
+    arrivedWaitingInterval = setInterval(updateTimer, 1000);
+}
+
 });

@@ -13,7 +13,7 @@ if (session_status() === PHP_SESSION_NONE) {
 // KONFIGURASI DASAR
 // ========================================
 
-$base       = '/voltara-app';
+$base = '';
 
 $pageTitle  = $pageTitle  ?? 'VOLTARA';
 $pageCss    = $pageCss    ?? 'landing.css';

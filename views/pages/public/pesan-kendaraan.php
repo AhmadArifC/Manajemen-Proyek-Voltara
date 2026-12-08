@@ -13,8 +13,6 @@ $showHeader = true;
 $showFooter = true;
 $includeMap = true;
 
-$base = '/voltara-app';
-
 $user = $_SESSION['user'] ?? null;
 
 $passengerName = htmlspecialchars(
@@ -373,6 +371,479 @@ ob_start();
 
         </div>
 
+
+<!-- =========================================
+     TAMPILAN DRIVER MENUJU LOKASI PENUMPANG
+========================================= -->
+
+<div class="driver-arrival-view" id="driverArrivalView" hidden>
+
+    <!-- INFORMASI DRIVER -->
+    <div class="arrival-driver-card">
+
+        <div class="arrival-driver-profile">
+
+            <div class="arrival-driver-photo" id="arrivalDriverPhoto">
+                👨🏻
+            </div>
+
+            <div class="arrival-driver-identity">
+                <h2 id="arrivalDriverName">Nama Driver</h2>
+                <span class="official-driver-badge">
+                    Mitra Resmi EV
+                </span>
+
+                <p id="arrivalDriverRating">★ 4.9 · 1.240 trip sukses</p>
+                <p id="arrivalDriverVehicle">Toyota Innova Zenix EV Putih</p>
+            </div>
+
+            <div class="arrival-plate">
+                <strong id="arrivalDriverPlate">B 3552 EV</strong>
+                <small>VOLTARA</small>
+            </div>
+
+        </div>
+
+        <!-- KONTAK DRIVER -->
+        <div class="arrival-contact">
+
+            <a
+                href="#"
+                id="arrivalWhatsapp"
+                class="arrival-contact-button"
+                target="_blank"
+                rel="noopener"
+            >
+                ☏ Hubungi WhatsApp
+            </a>
+
+            <a
+                href="#"
+                id="arrivalPhone"
+                class="arrival-contact-button"
+            >
+                ☎ Telepon Driver
+            </a>
+
+        </div>
+
+        <!-- DETAIL PERJALANAN -->
+        <div class="arrival-trip-details">
+
+            <h3>Detail Perjalanan</h3>
+
+            <div class="arrival-status-box">
+
+                <div class="arrival-status-symbol">♧</div>
+
+                <div class="arrival-status-text">
+                    <strong id="arrivalStatusTitle">
+                        Driver menuju lokasi kamu
+                    </strong>
+
+                    <p>Perjalanan Eco-Ride Aktif</p>
+                </div>
+
+                <div class="arrival-speed">
+                    <strong id="arrivalSpeed">52 km/h</strong>
+                    <small>Kecepatan</small>
+                </div>
+
+                <div class="arrival-eta">
+                    <strong id="arrivalETA">-- mnt</strong>
+                    <small>Estimasi Sisa</small>
+                </div>
+
+            </div>
+
+            <!-- TITIK JEMPUT -->
+            <div class="arrival-location">
+
+                <span class="arrival-location-dot pickup-dot"></span>
+
+                <div>
+                    <small>TITIK JEMPUT</small>
+                    <strong id="arrivalPickup">Lokasi Penumpang</strong>
+                    <p id="arrivalPickupDetail">Lokasi penjemputan</p>
+                </div>
+
+            </div>
+
+            <!-- TUJUAN -->
+            <div class="arrival-location">
+
+                <span class="arrival-location-dot destination-dot">◆</span>
+
+                <div>
+                    <small>TUJUAN AKHIR</small>
+                    <strong id="arrivalDestination">Tujuan Perjalanan</strong>
+                    <p id="arrivalDestinationDetail">Lokasi tujuan</p>
+                </div>
+
+            </div>
+
+            <!-- INFORMASI PENUMPANG DAN ARMADA -->
+            <div class="arrival-extra-info">
+
+                <div>
+                    <small>♙ PENUMPANG</small>
+                    <strong id="arrivalPassenger">Dimas (1 Orang)</strong>
+                </div>
+
+                <div>
+                    <small>▣ ARMADA</small>
+                    <strong>VOLTARA CAR EV</strong>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- BATALKAN -->
+        <button
+            type="button"
+            class="arrival-cancel-button"
+            id="arrivalCancelButton"
+        >
+            ⊗ Batalkan Pesanan
+        </button>
+
+        <p class="arrival-cancel-note">
+            Driver sedang menuju lokasi penjemputan.
+        </p>
+
+    </div>
+
+</div>
+
+
+<!-- ==========================================
+     TAMPILAN DRIVER SUDAH SAMPAI
+========================================== -->
+<div class="driver-arrived-view" id="driverArrivedView" hidden>
+
+    <!-- KOTAK ATAS: STATUS SAMPAI, WAKTU TUNGGU & TOMBOL SAYA MENUJU LOKASI -->
+    <div class="arrived-top-card">
+
+        <div class="arrived-header">
+            <div class="arrived-icon">
+            <img
+            src="public/images/notification.png"
+            alt=""
+            class="arrived-header-logo"
+            >
+            </div>
+            <div class="arrived-header-text">
+                <h2>Pengemudi Sudah Sampai!</h2>
+                <p>Mohon segera temui driver di titik penjemputan dalam kurun waktu 5 menit.</p>
+            </div>
+            <span class="arrived-badge">SIAP DIJEMPUT</span>
+        </div>
+
+        <div class="waiting-card">
+            <div class="waiting-top-row">
+                <div class="waiting-left">
+                    <i class="fa-regular fa-clock" aria-hidden="true"></i>
+                    <span>WAKTU TUNGGU BEBAS BIAYA:</span>
+                </div>
+                <div class="waiting-timer-row">
+                    <strong id="arrivalWaitingTimer">04:11</strong>
+                    <small>tersisa</small>
+                </div>
+            </div>
+        </div>
+
+        <button type="button" class="passenger-ready-button" id="passengerReadyButton">
+            <i class="fa-solid fa-person-walking" aria-hidden="true"></i>
+            Saya Menuju Lokasi
+        </button>
+
+    </div>
+
+    <!-- KOTAK LUAR BAWAH: MEMUAT 2 KOTAK BERBEDA DI DALAMNYA -->
+    <div class="arrived-outer-box">
+
+       <!-- INFORMASI DRIVER -->
+    <div class="arrival-driver-card">
+
+        <div class="arrival-driver-profile">
+
+            <div class="arrival-driver-photo" id="arrivalDriverPhoto">
+                👨🏻
+            </div>
+
+            <div class="arrival-driver-identity">
+                <h2 id="arrivalDriverName">Nama Driver</h2>
+                <span class="official-driver-badge">
+                    Mitra Resmi EV
+                </span>
+
+                <p id="arrivalDriverRating">★ 4.9 · 1.240 trip sukses</p>
+                <p id="arrivalDriverVehicle">Toyota Innova Zenix EV Putih</p>
+            </div>
+
+            <div class="arrival-plate">
+                <strong id="arrivalDriverPlate">B 3552 EV</strong>
+                <small>VOLTARA</small>
+            </div>
+
+        </div>
+
+        <!-- KONTAK DRIVER -->
+        <div class="arrival-contact">
+
+            <a
+                href="#"
+                id="arrivalWhatsapp"
+                class="arrival-contact-button"
+                target="_blank"
+                rel="noopener"
+            >
+                ☏ Hubungi WhatsApp
+            </a>
+
+            <a
+                href="#"
+                id="arrivalPhone"
+                class="arrival-contact-button"
+            >
+                ☎ Telepon Driver
+            </a>
+
+        </div>
+
+        <!-- DETAIL PERJALANAN -->
+        <div class="arrival-trip-details">
+
+            <h3>Detail Perjalanan</h3>
+
+            <div class="arrival-status-box">
+
+                <div class="arrival-status-symbol">♧</div>
+
+                <div class="arrival-status-text">
+                    <strong id="arrivalStatusTitle">
+                        Driver sampai di titik jemput
+                    </strong>
+
+                    <p>Perjalanan Eco-Ride Aktif</p>
+                </div>
+
+            </div>
+
+            <!-- TITIK JEMPUT -->
+            <div class="arrival-location">
+
+                <span class="arrival-location-dot pickup-dot"></span>
+
+                <div>
+                    <small>TITIK JEMPUT</small>
+                    <strong id="arrivalPickup">Lokasi Penumpang</strong>
+                    <p id="arrivalPickupDetail">Lokasi penjemputan</p>
+                </div>
+
+            </div>
+
+            <!-- TUJUAN -->
+            <div class="arrival-location">
+
+                <span class="arrival-location-dot destination-dot">◆</span>
+
+                <div>
+                    <small>TUJUAN AKHIR</small>
+                    <strong id="arrivalDestination">Tujuan Perjalanan</strong>
+                    <p id="arrivalDestinationDetail">Lokasi tujuan</p>
+                </div>
+
+            </div>
+
+            <!-- INFORMASI PENUMPANG DAN ARMADA -->
+            <div class="arrival-extra-info">
+
+                <div>
+                    <small>♙ PENUMPANG</small>
+                    <strong id="arrivalPassenger">Dimas (1 Orang)</strong>
+                </div>
+
+                <div>
+                    <small>▣ ARMADA</small>
+                    <strong>VOLTARA CAR EV</strong>
+                </div>
+
+            </div>
+
+        
+
+        </div>
+
+        <div class="arrived-history">
+                <div class="arrived-history-left">
+                    <span class="history-check"><i class="fa-solid fa-check"></i></span>
+                    <div>
+                        <h3>Riwayat Pergerakan Driver</h3>
+                        <p id="arrivedTimeText">Pak Hendra melaju dari Jl. Hayam Wuruk • Tiba tepat waktu</p>
+                    </div>
+                </div>
+                <div class="arrived-history-right">
+                    <span class="history-status">ARRIVED</span>
+                    <small id="arrivedClockText">11:24</small>
+                </div>
+            </div>
+
+    </div>
+
+</div>
+
+<!-- ==========================================
+     TAMPILAN PENUMPANG SUDAH NAIK MOBIL
+========================================== -->
+<div class="passenger-onboard-view" id="passengerOnboardView" hidden>
+
+    <!-- BAGIAN ATAS: MENGIKUTI TAMPILAN DRIVER MENUJU LOKASI -->
+    <div class="onboard-top-card">
+
+        <div class="arrival-driver-profile">
+            <div class="arrival-driver-photo" id="onboardDriverPhoto">👨🏻</div>
+
+            <div class="arrival-driver-identity">
+                <h2 id="onboardDriverName">Pak Hendra</h2>
+                <span class="official-driver-badge">Mitra Resmi EV</span>
+                <p id="onboardDriverRating">★ 4.9 · 1.240 trip sukses</p>
+                <p id="onboardDriverVehicle">Toyota Innova Zenix EV Putih</p>
+            </div>
+
+            <div class="arrival-plate">
+                <strong id="onboardDriverPlate">B 3552 EV</strong>
+                <div class="onboard-plate-sub">
+                    <span>09•28</span>
+                    <small>VOLTARA</small>
+                </div>
+            </div>
+        </div>
+
+        <div class="arrival-contact">
+            <a
+                href="#"
+                id="onboardWhatsapp"
+                class="arrival-contact-button"
+                target="_blank"
+                rel="noopener"
+            >
+                <i class="fa-brands fa-whatsapp"></i>
+                Hubungi WhatsApp
+            </a>
+
+            <a
+                href="#"
+                id="onboardPhone"
+                class="arrival-contact-button"
+            >
+                <i class="fa-solid fa-phone"></i>
+                Telepon Driver
+            </a>
+        </div>
+
+        <div class="arrival-trip-details">
+            <h3>Detail Perjalanan</h3>
+
+            <div class="arrival-status-box onboard-status-box">
+                <div class="arrival-status-symbol">🚙</div>
+
+                <div class="arrival-status-text">
+                    <strong id="onboardStatusTitle">Status Naik Mobil</strong>
+                    <p>Perjalanan Eco-Ride Aktif</p>
+                </div>
+
+                <div class="arrival-speed">
+                    <strong id="onboardSpeed">52 km/h</strong>
+                    <small>Kecepatan Rerata</small>
+                </div>
+
+                <div class="arrival-eta">
+                    <strong id="onboardETA">58 mnt</strong>
+                    <small>Estimasi Sisa</small>
+                </div>
+            </div>
+
+            <div class="arrival-location">
+                <span class="arrival-location-dot pickup-dot"></span>
+                <div>
+                    <small>TITIK JEMPUT</small>
+                    <strong id="onboardPickup">Kopi Kenangan Merr</strong>
+                    <p id="onboardPickupDetail">Depan Parkiran</p>
+                </div>
+            </div>
+
+            <div class="arrival-location">
+                <span class="arrival-location-dot destination-dot">◆</span>
+                <div>
+                    <small>TUJUAN AKHIR</small>
+                    <strong id="onboardDestination">UPN Veteran Jawa Timur</strong>
+                    <p id="onboardDestinationDetail">Pintu Gerbang Utama Rungkut Madya, Surabaya</p>
+                </div>
+            </div>
+
+            <div class="arrival-extra-info">
+                <div>
+                    <small>♙ PENUMPANG</small>
+                    <strong id="onboardPassenger"><?= $passengerName ?> (1 Orang)</strong>
+                </div>
+
+                <div>
+                    <small>▣ ARMADA</small>
+                    <strong>VOLTARA CAR EV</strong>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- BAGIAN BAWAH BARU: KESEPAKATAN TARIF, METODE TUNAI & AKSI PERJALANAN -->
+    <div class="onboard-bottom-card">
+
+        <div class="onboard-fare-header">
+            <div class="onboard-fare-title">
+                <strong>Kesepakatan Tarif</strong>
+                <span class="deal-locked-badge">DEAL TERKUNCI</span>
+            </div>
+            <span class="onboard-recommended-fare" id="onboardRecommendedFare">
+                Saran: Rp45.000
+            </span>
+        </div>
+
+        <div class="onboard-fare-box">
+            <div class="onboard-fare-note">
+                <strong>Tawaran Disepakati:</strong>
+                <span>Tanpa Komisi Tambahan</span>
+            </div>
+            <strong class="onboard-agreed-price" id="onboardAgreedPrice">
+                Rp38.000
+            </strong>
+        </div>
+
+        <div class="onboard-payment-strip">
+            <div class="onboard-payment-left">
+                <i class="fa-solid fa-money-bill-wave" aria-hidden="true"></i>
+                <span>Metode: <strong>Tunai ke Driver</strong></span>
+            </div>
+            <span class="cash-only-badge">CASH ONLY</span>
+        </div>
+
+        <div class="onboard-action-buttons">
+            <button type="button" class="onboard-sos-button" id="onboardSosButton">
+                <i class="fa-regular fa-heart" aria-hidden="true"></i>
+                Bantuan SOS
+            </button>
+
+            <button type="button" class="onboard-share-button" id="onboardShareButton">
+                <i class="fa-regular fa-compass" aria-hidden="true"></i>
+                Bagikan Rute
+            </button>
+        </div>
+
+    </div>
+
+</div>
 
 <!-- PENAWARAN DRIVER MASUK -->
 <div class="incoming-offers-card" id="incomingOffersSection" hidden>
