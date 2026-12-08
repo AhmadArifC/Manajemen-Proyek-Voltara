@@ -68,7 +68,8 @@ $drivers = [
     ]
 ];
 
-$totalDrivers = count($drivers);
+$totalDrivers = 18;
+$totalDataTersedia = count($drivers);
 
 $counts = [
     "pending" => 0,
@@ -309,9 +310,7 @@ function initialsColor($index) {
                     <div class="title-with-badge">
 
                         <h1>
-                            Antrean Verifikasi
-                            <br>
-                            Driver
+                            Antrean Verifikasi Driver
                         </h1>
 
                         <span class="ev-badge">
@@ -615,7 +614,7 @@ function initialsColor($index) {
                                            id="selectAll">
                                 </th>
 
-                                <th># ANTREAN</th>
+                                <th>ANTREAN</th>
 
                                 <th>NAMA & KONTAK DRIVER</th>
 
@@ -655,7 +654,7 @@ function initialsColor($index) {
                                 <td>
 
                                     <strong class="queue-number">
-                                        #<?= e($d[0]) ?>
+                                        <?= e($d[0]) ?>
                                     </strong>
 
                                 </td>

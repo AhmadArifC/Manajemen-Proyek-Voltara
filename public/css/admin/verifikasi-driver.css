@@ -1,3 +1,4 @@
+
 :root {
     --green: #003f2e;
     --green-2: #07523d;
@@ -234,10 +235,7 @@ body {
     display: none;
 }
 
-
-/* =====================================================
-   KONTEN HALAMAN
-   ===================================================== */
+/* PAGE */
 
 .page-content {
     padding: 22px 20px 0;
@@ -246,37 +244,45 @@ body {
     margin: 0 auto;
 }
 
-
-.breadcrumb {
-    display: flex;
-    align-items: center;
-    gap: 9px;
-    font-size: 10px;
-    font-weight: 800;
-    color: #64716a;
-    margin-bottom: 12px;
+/* BREADCRUMB */
+.breadcrumb{
+    font-size:9px;
+    margin-bottom:20px;
+    font-weight:700;
 }
-
-.breadcrumb span:first-child {
-    color: var(--green);
-}
-
-.breadcrumb .current {
+.breadcrumb-active {
     background: #d5f36b;
     color: #52641d;
     border-radius: 20px;
     padding: 4px 10px;
+    font-size:9px;
+    font-weight:700;
 }
 
-.page-heading {
+/* =====================================================
+   PAGE HEADING
+   ===================================================== */
+
+.welcome-row {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 20px;
-    margin-bottom: 18px;
+    margin-bottom: 20px;
+}
+
+.page-title {
+    min-width: 0;
+}
+
+.title-with-badge {
+    display: flex;
+    align-items: center;
+    gap: 12px;
 }
 
 .page-title h1 {
+    margin: 0;
     color: var(--green);
     font-size: clamp(25px, 3vw, 34px);
     line-height: 1.15;
@@ -286,10 +292,10 @@ body {
 
 .page-title p {
     max-width: 530px;
-    margin-top: 7px;
-    line-height: 1.6;
+    margin: 7px 0 0;
     color: #59635d;
     font-size: 12px;
+    line-height: 1.6;
 }
 
 .ev-badge {
@@ -302,20 +308,20 @@ body {
     padding: 7px 12px;
     font-size: 10px;
     font-weight: 800;
-    margin-left: 10px;
+    white-space: nowrap;
 }
 
-.heading-actions {
+.header-controls {
     display: flex;
     align-items: center;
     gap: 10px;
     flex-wrap: wrap;
 }
 
-.btn {
+.export-btn,
+.batch-btn {
     min-height: 36px;
     padding: 0 14px;
-    border: 0;
     border-radius: 10px;
     display: inline-flex;
     align-items: center;
@@ -326,28 +332,29 @@ body {
     transition: .2s;
 }
 
-.btn-outline {
-    color: var(--green);
+.export-btn {
     background: white;
+    color: var(--green);
     border: 1px solid #e7eee8;
 }
 
-.btn-outline:hover {
+.export-btn:hover {
     background: #eaf6ec;
 }
 
-.btn-primary {
+.batch-btn {
     background: var(--green);
     color: white;
+    border: none;
 }
 
-.btn-primary:hover {
+.batch-btn:hover {
     background: #075b40;
     transform: translateY(-1px);
 }
 
 /* =====================================================
-   KARTU STATISTIK
+   STATISTIC CARDS
    ===================================================== */
 
 .stats-grid {
@@ -358,11 +365,12 @@ body {
 }
 
 .stat-card {
+    min-width: 0;
     min-height: 164px;
+    padding: 15px 13px 12px;
     background: white;
     border: 1px solid #edf1ed;
     border-radius: 14px;
-    padding: 15px 13px 12px;
     box-shadow: var(--shadow);
     display: flex;
     flex-direction: column;
@@ -376,14 +384,14 @@ body {
     min-height: 38px;
 }
 
-.stat-title {
+.stat-top > span:first-child {
     font-size: 10px;
     font-weight: 700;
     line-height: 1.4;
     color: #535e57;
 }
 
-.stat-tag {
+.card-badge {
     padding: 5px 8px;
     border-radius: 20px;
     font-size: 9px;
@@ -391,27 +399,27 @@ body {
     white-space: nowrap;
 }
 
-.tag-red {
-    background: var(--red-soft);
+.red-badge {
+    background: #ffe0e0;
     color: #ae242a;
 }
 
-.tag-green {
+.green-badge {
     background: #c6f1dc;
     color: var(--green);
 }
 
-.tag-lime {
+.lime-badge {
     background: #e9f66c;
     color: #586500;
 }
 
-.tag-dark {
+.dark-badge {
     background: #d8eee3;
     color: var(--green);
 }
 
-.stat-number {
+.stat-value {
     margin-top: 9px;
     color: var(--green);
     font-size: 30px;
@@ -420,21 +428,30 @@ body {
     line-height: 1.2;
 }
 
-.stat-number small {
+.stat-value small {
     color: #303b34;
     font-size: 14px;
     font-weight: 600;
     letter-spacing: 0;
 }
 
-.stat-description {
+.stat-foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 5px;
+    margin-top: 4px;
     color: #69736c;
     font-size: 10px;
     line-height: 1.5;
-    margin-top: 4px;
 }
 
-.stat-progress {
+.stat-foot strong {
+    color: #303b34;
+    white-space: nowrap;
+}
+
+.progress {
     width: 100%;
     height: 5px;
     margin-top: auto;
@@ -443,9 +460,9 @@ body {
     overflow: hidden;
 }
 
-.stat-progress span {
-    height: 100%;
+.progress span {
     display: block;
+    height: 100%;
     border-radius: 20px;
 }
 
@@ -461,15 +478,15 @@ body {
     background: #647500;
 }
 
-.progress-green {
+.progress-dark {
     background: var(--green);
 }
 
 /* =====================================================
-   SEARCH DAN FILTER ANTREAN
+   FILTER PANEL
    ===================================================== */
 
-.queue-toolbar {
+.filter-panel {
     padding: 13px;
     background: white;
     border-radius: 14px;
@@ -477,7 +494,7 @@ body {
     box-shadow: var(--shadow);
 }
 
-.queue-search {
+.verification-search {
     width: 100%;
     height: 36px;
     background: #edf6ee;
@@ -488,16 +505,18 @@ body {
     padding: 0 12px;
 }
 
-.queue-search i {
+.verification-search i {
     color: #728078;
 }
 
-.queue-search input {
+.verification-search input {
+    width: 100%;
     border: none;
     outline: none;
-    width: 100%;
     background: transparent;
+    font-family: inherit;
     font-size: 11px;
+    color: var(--text);
 }
 
 .filter-tabs {
@@ -544,10 +563,11 @@ body {
 }
 
 /* =====================================================
-   TABEL VERIFIKASI
+   TABLE PANEL
    ===================================================== */
 
-.verification-table-wrap {
+.table-panel {
+    width: 100%;
     background: white;
     border-radius: 14px;
     overflow: hidden;
@@ -559,18 +579,19 @@ body {
     overflow-x: auto;
 }
 
-.verification-table {
+#verificationTable {
     width: 100%;
     min-width: 950px;
     border-collapse: collapse;
     text-align: left;
 }
 
-.verification-table thead {
+#verificationTable thead {
     background: #eaf2e9;
+    
 }
 
-.verification-table th {
+#verificationTable th {
     height: 45px;
     padding: 9px 11px;
     color: #56615a;
@@ -578,35 +599,28 @@ body {
     font-weight: 800;
     text-transform: uppercase;
     line-height: 1.4;
-    white-space: normal;
 }
 
-.verification-table td {
+#verificationTable td {
     padding: 12px 11px;
     border-bottom: 1px solid #f0f3f0;
     font-size: 10px;
     vertical-align: middle;
 }
 
-.verification-table tbody tr {
+#verificationTable tbody tr {
     transition: background .2s;
 }
 
-.verification-table tbody tr:hover {
+#verificationTable tbody tr:hover {
     background: #f7fbf7;
 }
 
-.verification-table tbody tr:last-child td {
+#verificationTable tbody tr:last-child td {
     border-bottom: none;
 }
 
-.check-column {
-    width: 38px;
-    text-align: center;
-}
-
-.row-check,
-#selectAll {
+#verificationTable input[type="checkbox"] {
     width: 14px;
     height: 14px;
     accent-color: var(--green);
@@ -619,14 +633,16 @@ body {
     white-space: nowrap;
 }
 
-.driver-info {
+/* DRIVER */
+
+.driver-cell {
     display: flex;
     align-items: center;
     gap: 9px;
-    min-width: 130px;
+    min-width: 150px;
 }
 
-.driver-avatar {
+.initials {
     width: 32px;
     min-width: 32px;
     height: 32px;
@@ -639,16 +655,23 @@ body {
     font-weight: 800;
 }
 
-.driver-avatar.lime {
-    background: #d9f46c;
+.initials.green,
+.initials.mint {
+    background: #bdebd8;
+    color: var(--green);
 }
 
-.driver-avatar.pink {
+.initials.lime {
+    background: #d9f46c;
+    color: var(--green);
+}
+
+.initials.pink {
     background: #ffdddd;
     color: #6e2828;
 }
 
-.driver-avatar.dark {
+.initials.dark {
     background: #07503a;
     color: white;
 }
@@ -668,25 +691,25 @@ body {
     line-height: 1.4;
 }
 
-.driver-details .phone {
-    color: #657000;
-}
-
-.driver-details .submitted {
+.driver-details .submitted-time {
     color: #89918b;
     font-size: 9px;
     margin-top: 2px;
 }
 
+/* VEHICLE */
+
 .vehicle-info strong {
     display: block;
-    max-width: 90px;
+    max-width: 110px;
     font-size: 10px;
     line-height: 1.4;
 }
 
 .plate {
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
     background: #273630;
     color: white;
     border-right: 5px solid #20c5d5;
@@ -695,7 +718,10 @@ body {
     font-size: 9px;
     font-weight: 800;
     margin-top: 5px;
+    white-space: nowrap;
 }
+
+/* DOCUMENT */
 
 .document-list {
     display: flex;
@@ -704,64 +730,63 @@ body {
     gap: 4px;
 }
 
-.document {
+.doc-tag {
     display: inline-flex;
     align-items: center;
     gap: 4px;
     border-radius: 20px;
     padding: 3px 7px;
-    background: #e8f2e9;
-    color: #285a3c;
     font-size: 9px;
     font-weight: 700;
     white-space: nowrap;
 }
 
-.document.warning {
+.doc-ok {
+    background: #e8f2e9;
+    color: #285a3c;
+}
+
+.doc-warning {
     background: #fff0d3;
     color: #9c6b00;
 }
 
-.document.danger {
+.doc-danger {
     background: #ffe0e0;
     color: #bd2929;
 }
 
-.document.revision {
-    background: #e4f36c;
-    color: #566100;
-}
+/* OCR SCORE */
 
-.document i {
-    font-size: 9px;
-}
-
-.ai-score {
+.ocr-score {
     display: inline-flex;
     align-items: center;
     gap: 5px;
     border-radius: 20px;
     padding: 5px 9px;
-    background: #e3f36c;
-    color: #526000;
     font-size: 10px;
     font-weight: 800;
     white-space: nowrap;
 }
 
-.ai-score.medium {
+.score-good {
+    background: #e3f36c;
+    color: #526000;
+}
+
+.score-medium {
     background: #edf0e9;
     color: #53604e;
 }
 
-.ai-score.low {
+.score-low {
     background: #ffe0e0;
     color: #b51f29;
 }
 
-.ai-note {
+.ocr-description {
     display: block;
-    max-width: 100px;
+    max-width: 105px;
     margin-top: 4px;
     color: #61702b;
     font-size: 9px;
@@ -769,9 +794,7 @@ body {
     line-height: 1.4;
 }
 
-.ai-note.danger-text {
-    color: #b5242a;
-}
+/* STATUS */
 
 .status-pill {
     display: inline-flex;
@@ -787,46 +810,43 @@ body {
     line-height: 1.3;
 }
 
-.status-pill::before {
-    content: "";
-    width: 6px;
-    min-width: 6px;
-    height: 6px;
-    background: #829600;
-    border-radius: 50%;
+.status-pill i {
+    font-size: 7px;
 }
 
-.status-pill.danger {
+.status-pill.pending {
+    background: #e8eee8;
+    color: #34483a;
+}
+
+.status-pill.revision {
     background: #ffe0e0;
     color: #b6232b;
 }
 
-.status-pill.danger::before {
-    background: #bd242b;
-}
-
-.status-pill.success {
+.status-pill.approved {
     background: #c9f0db;
     color: var(--green);
 }
 
-.status-pill.success::before {
-    background: var(--green);
+.status-pill.rejected {
+    background: #ffe0e0;
+    color: #b6232b;
 }
 
-.status-pill.revision {
-    background: #e3f36c;
-    color: #596500;
-}
+/* ACTION BUTTONS */
 
-.action-buttons {
+.actions {
     display: flex;
     align-items: center;
     gap: 5px;
     white-space: nowrap;
 }
 
-.action-btn {
+.btn-muted,
+.btn-dark,
+.revision-btn,
+.reject-btn {
     min-height: 30px;
     padding: 0 10px;
     border: none;
@@ -834,40 +854,42 @@ body {
     font-size: 9px;
     font-weight: 800;
     white-space: nowrap;
+    transition: .2s;
 }
 
-.action-review {
+.btn-muted {
     color: var(--green);
     background: #e9f2e9;
 }
 
-.action-review:hover {
+.btn-muted:hover {
     background: #d6ebd8;
 }
 
-.action-approve {
+.btn-dark {
     color: white;
     background: var(--green);
 }
 
-.action-approve:hover {
+.btn-dark:hover {
     background: #086244;
 }
 
-.action-revision {
-    color: #3e4a3f;
-    background: #e7ece7;
+.revision-btn {
+    color: #526000;
+    background: #e9f36c;
 }
 
-.action-revision:hover {
-    background: #dce8dd;
+.reject-btn {
+    color: #b6232b;
+    background: #ffe0e0;
 }
 
 /* =====================================================
-   FOOTER TABEL DAN PAGINATION
+   TABLE FOOTER & PAGINATION
    ===================================================== */
 
-.table-bottom {
+.table-footer {
     min-height: 49px;
     display: flex;
     align-items: center;
@@ -877,7 +899,7 @@ body {
     background: #eff7ef;
 }
 
-.table-info {
+#tableInfo {
     font-size: 10px;
     color: #647067;
 }
@@ -906,13 +928,83 @@ body {
     border-color: var(--green);
 }
 
-.page-btn:disabled {
-    opacity: .45;
-    cursor: not-allowed;
+/* =====================================================
+   REVIEW MODAL
+   ===================================================== */
+
+.review-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 500;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(0, 35, 24, .5);
+}
+
+.review-modal.show {
+    display: flex;
+}
+
+.review-modal .modal-content {
+    width: 100%;
+    max-width: 480px;
+    max-height: 85vh;
+    overflow-y: auto;
+    padding: 23px;
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 15px 50px rgba(0,0,0,.15);
+}
+
+.modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+.modal-header h2 {
+    color: var(--green);
+    font-size: 17px;
+}
+
+.modal-header p {
+    color: #69736c;
+    font-size: 11px;
+}
+
+.modal-close {
+    border: none;
+    background: #edf4ed;
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+}
+
+.modal-body {
+    color: #59665e;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.modal-note {
+    padding: 10px;
+    background: #edf6ee;
+    border-radius: 8px;
+    margin-top: 15px;
+}
+
+.modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 20px;
 }
 
 /* =====================================================
-   FOOTER UTAMA
+   FOOTER
    ===================================================== */
 
 .footer {
@@ -960,137 +1052,25 @@ body {
 }
 
 /* =====================================================
-   TOAST NOTIFICATION
-   ===================================================== */
-
-.toast {
-    position: fixed;
-    right: 22px;
-    bottom: 22px;
-    z-index: 999;
-    background: var(--green);
-    color: white;
-    padding: 13px 18px;
-    border-radius: 10px;
-    font-size: 12px;
-    font-weight: 600;
-    box-shadow: 0 5px 20px rgba(0,0,0,.15);
-    opacity: 0;
-    visibility: hidden;
-    transform: translateY(15px);
-    transition: .25s;
-    max-width: calc(100% - 30px);
-}
-
-.toast.show {
-    opacity: 1;
-    visibility: visible;
-    transform: translateY(0);
-}
-
-/* =====================================================
-   MODAL
-   ===================================================== */
-
-.modal-overlay {
-    position: fixed;
-    inset: 0;
-    z-index: 500;
-    display: none;
-    align-items: center;
-    justify-content: center;
-    padding: 20px;
-    background: rgba(0, 35, 24, .5);
-}
-
-.modal-overlay.show {
-    display: flex;
-}
-
-.modal-box {
-    width: 100%;
-    max-width: 480px;
-    max-height: 85vh;
-    overflow-y: auto;
-    padding: 23px;
-    background: white;
-    border-radius: 16px;
-    box-shadow: 0 15px 50px rgba(0,0,0,.15);
-}
-
-.modal-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 18px;
-}
-
-.modal-header h3 {
-    color: var(--green);
-    font-size: 17px;
-}
-
-.modal-close {
-    border: none;
-    background: #edf4ed;
-    border-radius: 50%;
-    width: 30px;
-    height: 30px;
-}
-
-.modal-content {
-    color: #59665e;
-    font-size: 12px;
-    line-height: 1.7;
-}
-
-.modal-content label {
-    display: block;
-    margin: 12px 0 5px;
-    font-weight: 700;
-    color: var(--text);
-}
-
-.modal-content input {
-    width: 100%;
-    padding: 10px;
-    border: 1px solid #dce7dd;
-    border-radius: 8px;
-    outline-color: var(--green);
-}
-
-.modal-footer {
-    display: flex;
-    justify-content: flex-end;
-    gap: 8px;
-    margin-top: 20px;
-}
-
-/* =====================================================
    RESPONSIVE TABLET
    ===================================================== */
 
 @media (max-width: 1100px) {
-
     .stats-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    .page-heading {
+    .welcome-row {
         align-items: flex-start;
         flex-direction: column;
     }
 
-    .heading-actions {
+    .header-controls {
         width: 100%;
     }
 
     .filter-tabs {
         justify-content: flex-start;
-    }
-
-    .footer {
-        padding: 25px 20px;
     }
 }
 
@@ -1099,54 +1079,25 @@ body {
    ===================================================== */
 
 @media (max-width: 760px) {
-
-    .sidebar {
-        transform: translateX(-100%);
-        transition: transform .3s ease;
-        box-shadow: 5px 0 20px rgba(0,0,0,.08);
+    .welcome-row {
+        gap: 15px;
     }
 
-    .sidebar.open {
-        transform: translateX(0);
-    }
-
-    .main-content {
-        width: 100%;
-        margin-left: 0;
-    }
-
-    .topbar {
-        padding: 0 12px;
-        gap: 12px;
-    }
-
-    .mobile-menu {
-        display: block;
-    }
-
-    .search-box {
-        width: 100%;
-        flex: 1;
-    }
-
-    .profile {
-        padding-left: 9px;
-    }
-
-    .profile strong {
-        font-size: 9px;
-    }
-
-    .profile small {
-        font-size: 9px;
-    }
-
-    .page-content {
-        padding: 15px 11px;
+    .title-with-badge {
+        flex-wrap: wrap;
     }
 
     .page-title h1 {
         font-size: 27px;
+    }
+
+    .header-controls {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .header-controls button {
+        width: 100%;
     }
 
     .stats-grid {
@@ -1159,25 +1110,16 @@ body {
         min-height: 155px;
     }
 
-    .stat-tag {
+    .stat-value {
+        font-size: 25px;
+    }
+
+    .card-badge {
         font-size: 8px;
         white-space: normal;
     }
 
-    .stat-number {
-        font-size: 25px;
-    }
-
-    .heading-actions {
-        flex-direction: column;
-        align-items: stretch;
-    }
-
-    .heading-actions .btn {
-        width: 100%;
-    }
-
-    .table-bottom {
+    .table-footer {
         align-items: flex-start;
         flex-direction: column;
     }
@@ -1193,27 +1135,15 @@ body {
         padding: 23px 17px;
     }
 
-    .footer-promise {
-        text-align: left;
-    }
-
+    .footer-promise,
     .copyright {
         text-align: left;
     }
 }
 
 @media (max-width: 390px) {
-
     .stats-grid {
         grid-template-columns: 1fr;
-    }
-
-    .top-actions {
-        gap: 8px;
-    }
-
-    .profile {
-        gap: 5px;
     }
 
     .page-title h1 {
