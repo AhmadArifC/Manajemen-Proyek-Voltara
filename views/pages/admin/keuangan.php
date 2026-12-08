@@ -562,7 +562,7 @@ $totalCommission = 0;
 </div>
 
 
-<script src="public/js/admin/keuangan.js"></script>
+<script src="/public/js/admin/keuangan.js"></script>
 
 </body>
 </html>

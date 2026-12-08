@@ -1,175 +1,219 @@
 
 document.addEventListener('DOMContentLoaded', function () {
 
-    // ELEMENT
-    const searchInput = document.getElementById('searchInput');
-    const dateFilter = document.getElementById('dateFilter');
+    // ==========================================
+    // ELEMENT HTML SESUAI keuangan.php
+    // ==========================================
+
+    const tabButtons = document.querySelectorAll('.tab-button');
 
     const rows = Array.from(
-        document.querySelectorAll('.transaction-row')
+        document.querySelectorAll('#transactionTable tr[data-status]')
     );
 
-    const emptyState = document.getElementById('emptyState');
+    const transactionSearch = document.getElementById('transactionSearch');
+    const globalSearch = document.getElementById('globalSearch');
 
-    const allTab = document.getElementById('allTab');
-    const paidTab = document.getElementById('paidTab');
+    const dateFilter = document.getElementById('dateFilter');
+    const emptyRow = document.getElementById('emptyRow');
+    const transactionCount = document.getElementById('transactionCount');
 
-    const downloadBtn = document.getElementById('downloadBtn');
-
-    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
     const sidebar = document.getElementById('sidebar');
 
-    let activeStatus = 'all';
+    // Status awal: semua transaksi
+    let activeStatus = 'semua';
 
+
+    // ==========================================
     // FORMAT TANGGAL
-    function formatDate(date) {
-        const year = date.getFullYear();
-        const month = String(date.getMonth() + 1).padStart(2, '0');
-        const day = String(date.getDate()).padStart(2, '0');
+    // ==========================================
+
+    function getTodayDate() {
+        const today = new Date();
+
+        const year = today.getFullYear();
+        const month = String(today.getMonth() + 1).padStart(2, '0');
+        const day = String(today.getDate()).padStart(2, '0');
 
         return `${year}-${month}-${day}`;
     }
 
+
+    // ==========================================
     // FILTER TRANSAKSI
+    // ==========================================
+
     function filterTransactions() {
 
-        const keyword = searchInput.value.trim().toLowerCase();
-        const selectedDate = dateFilter.value;
+        const transactionKeyword = transactionSearch
+            ? transactionSearch.value.trim().toLowerCase()
+            : '';
 
-        const now = new Date();
+        const globalKeyword = globalSearch
+            ? globalSearch.value.trim().toLowerCase()
+            : '';
 
-        const today = new Date(
-            now.getFullYear(),
-            now.getMonth(),
-            now.getDate()
-        );
+        const selectedDate = dateFilter
+            ? dateFilter.value
+            : 'semua';
+
+        // Gabungkan pencarian dari topbar dan tabel
+        const keyword = [
+            transactionKeyword,
+            globalKeyword
+        ].filter(Boolean);
 
         let visibleCount = 0;
 
         rows.forEach(function (row) {
 
-            const id = (row.dataset.id || '').toLowerCase();
-            const driver = (row.dataset.driver || '').toLowerCase();
-            const plate = (row.dataset.plate || '').toLowerCase();
-            const passenger = (row.dataset.passenger || '').toLowerCase();
+            const rowText = row.textContent.toLowerCase();
 
-            const status = row.dataset.status || '';
+            const status = (row.dataset.status || '')
+                .toLowerCase()
+                .trim();
+
             const transactionDate = row.dataset.date || '';
 
-            // PENCARIAN
-            const matchesSearch =
-                id.includes(keyword) ||
-                driver.includes(keyword) ||
-                plate.includes(keyword) ||
-                passenger.includes(keyword);
+            // FILTER PENCARIAN
+            const matchesSearch = keyword.every(function (word) {
+                return rowText.includes(word);
+            });
 
             // FILTER STATUS
             const matchesStatus =
-                activeStatus === 'all' ||
-                status === 'Lunas Tunai';
+                activeStatus === 'semua' ||
+                status === activeStatus;
 
             // FILTER TANGGAL
-            const rowDate = new Date(transactionDate + 'T00:00:00');
-
             let matchesDate = true;
 
-            if (selectedDate === 'today') {
-                matchesDate = transactionDate === formatDate(today);
+            if (selectedDate === 'hari-ini') {
+                matchesDate = transactionDate === getTodayDate();
             }
 
-            if (selectedDate === '7days') {
-
-                const sevenDaysAgo = new Date(today);
-                sevenDaysAgo.setDate(today.getDate() - 6);
-
-                matchesDate =
-                    rowDate >= sevenDaysAgo &&
-                    rowDate <= today;
-            }
-
-            if (selectedDate === 'month') {
-                matchesDate =
-                    rowDate.getMonth() === today.getMonth() &&
-                    rowDate.getFullYear() === today.getFullYear();
-            }
-
-            const visible =
+            // HASIL AKHIR FILTER
+            const isVisible =
                 matchesSearch &&
                 matchesStatus &&
                 matchesDate;
 
-            row.style.display = visible ? '' : 'none';
+            row.style.display = isVisible ? '' : 'none';
 
-            if (visible) {
+            if (isVisible) {
                 visibleCount++;
             }
 
         });
 
-        emptyState.style.display =
-            visibleCount === 0 ? 'block' : 'none';
-    }
 
-    // TAB SEMUA TRANSAKSI
-    allTab.addEventListener('click', function () {
-
-        activeStatus = 'all';
-
-        allTab.classList.add('active');
-        paidTab.classList.remove('active');
-
-        filterTransactions();
-    });
-
-    // TAB LUNAS TUNAI
-    paidTab.addEventListener('click', function () {
-
-        activeStatus = 'paid';
-
-        paidTab.classList.add('active');
-        allTab.classList.remove('active');
-
-        filterTransactions();
-    });
-
-    // PENCARIAN
-    searchInput.addEventListener('input', filterTransactions);
-
-    // FILTER TANGGAL
-    dateFilter.addEventListener('change', filterTransactions);
-
-    // DOWNLOAD CSV
-    downloadBtn.addEventListener('click', function () {
-
-        const params = new URLSearchParams({
-            export: 'csv',
-            search: searchInput.value.trim(),
-            status: activeStatus,
-            date: dateFilter.value
-        });
-
-        window.location.href =
-            window.location.pathname + '?' + params.toString();
-    });
-
-    // MOBILE SIDEBAR
-    mobileMenuBtn.addEventListener('click', function () {
-        sidebar.classList.toggle('show');
-    });
-
-    document.addEventListener('click', function (event) {
-
-        if (
-            window.innerWidth <= 700 &&
-            !sidebar.contains(event.target) &&
-            !mobileMenuBtn.contains(event.target)
-        ) {
-            sidebar.classList.remove('show');
+        // TAMPILKAN PESAN JIKA DATA KOSONG
+        if (emptyRow) {
+            emptyRow.style.display =
+                visibleCount === 0 ? '' : 'none';
         }
 
+
+        // UPDATE JUMLAH TRANSAKSI
+        if (transactionCount) {
+            transactionCount.textContent =
+                `Menampilkan ${visibleCount} transaksi`;
+        }
+
+    }
+
+
+    // ==========================================
+    // TAB SEMUA TRANSAKSI DAN LUNAS TUNAI
+    // ==========================================
+
+    tabButtons.forEach(function (button) {
+
+        button.addEventListener('click', function () {
+
+            // Ambil status dari tombol yang diklik
+            activeStatus = this.dataset.filter;
+
+            // Hilangkan active dari semua tombol
+            tabButtons.forEach(function (tab) {
+                tab.classList.remove('active');
+            });
+
+            // Aktifkan tombol yang diklik
+            this.classList.add('active');
+
+            // Jalankan filter
+            filterTransactions();
+
+        });
+
     });
 
-    // JALANKAN FILTER AWAL
+
+    // ==========================================
+    // PENCARIAN TRANSAKSI
+    // ==========================================
+
+    if (transactionSearch) {
+        transactionSearch.addEventListener(
+            'input',
+            filterTransactions
+        );
+    }
+
+    if (globalSearch) {
+        globalSearch.addEventListener(
+            'input',
+            filterTransactions
+        );
+    }
+
+
+    // ==========================================
+    // FILTER TANGGAL
+    // ==========================================
+
+    if (dateFilter) {
+        dateFilter.addEventListener(
+            'change',
+            filterTransactions
+        );
+    }
+
+
+    // ==========================================
+    // MOBILE SIDEBAR
+    // ==========================================
+
+    if (mobileMenu && sidebar) {
+
+        mobileMenu.addEventListener('click', function (event) {
+
+            event.stopPropagation();
+            sidebar.classList.toggle('show');
+
+        });
+
+        document.addEventListener('click', function (event) {
+
+            if (
+                window.innerWidth <= 700 &&
+                !sidebar.contains(event.target) &&
+                !mobileMenu.contains(event.target)
+            ) {
+                sidebar.classList.remove('show');
+            }
+
+        });
+
+    }
+
+
+    // ==========================================
+    // FILTER AWAL SAAT HALAMAN DIBUKA
+    // ==========================================
+
     filterTransactions();
 
 });
