@@ -2,20 +2,27 @@
 <?php
 
 require_once __DIR__ . '/../../../bootstrap.php';
-
-if (session_status() === PHP_SESSION_NONE) {
-    session_start();
-}
+require_once BASE_PATH . '/controllers/driver_controller.php';
 
 $base = BASE_URL;
 
-// HALAMAN INI HANYA UNTUK DRIVER YANG SUDAH OTP
-if (
-    empty($_SESSION['user']) ||
-    ($_SESSION['user']['role'] ?? '') !== 'driver'
-) {
-    header('Location: ' . $base . '/views/pages/driver/driver-daftar.php');
+// Opsi 1: setiap pengguna yang sudah login (penumpang maupun calon driver) bisa melengkapi berkas driver.
+$user = requirePageLogin('/views/pages/driver/driver.php');
+
+$driver = driverRow($user['id']);
+if ($driver && $driver['status_verifikasi'] === 'disetujui') {
+    setActiveMode('driver');
+    header('Location: ' . $base . '/views/pages/driver/driver-dashboard.php');
     exit;
+}
+
+$existingDocs = [];
+if ($driver) {
+    $s = db()->prepare('SELECT * FROM driver_dokumen WHERE id_drivers = ?');
+    $s->execute([$driver['id_drivers']]);
+    foreach ($s->fetchAll() as $doc) {
+        $existingDocs[$doc['jenis_dokumen']] = $doc;
+    }
 }
 
 $error = $_SESSION['driver_document_error'] ?? '';
@@ -26,174 +33,110 @@ unset(
     $_SESSION['driver_document_success']
 );
 
-$documents = $_SESSION['driver_documents'] ?? [];
-
-// FUNGSI PROSES UPLOAD
-function uploadDriverDocument($fieldName, $label, $required = false)
-{
-    global $documents;
-
-    if (
-        !isset($_FILES[$fieldName]) ||
-        $_FILES[$fieldName]['error'] === UPLOAD_ERR_NO_FILE
-    ) {
-        if ($required && empty($documents[$fieldName])) {
-            throw new RuntimeException($label . ' wajib diunggah.');
-        }
-
-        return $documents[$fieldName] ?? null;
-    }
-
-    $file = $_FILES[$fieldName];
-
-    if ($file['error'] !== UPLOAD_ERR_OK) {
-        throw new RuntimeException('Gagal mengunggah ' . $label . '.');
-    }
-
-    if ($file['size'] > 10 * 1024 * 1024) {
-        throw new RuntimeException($label . ' maksimal berukuran 10 MB.');
-    }
-
-    $allowedTypes = [
-        'image/jpeg' => 'jpg',
-        'image/png'  => 'png',
-        'application/pdf' => 'pdf'
-    ];
-
-    $finfo = finfo_open(FILEINFO_MIME_TYPE);
-    $mime = finfo_file($finfo, $file['tmp_name']);
-    finfo_close($finfo);
-
-    if (!isset($allowedTypes[$mime])) {
-        throw new RuntimeException(
-            $label . ' harus berupa JPG, PNG, atau PDF.'
-        );
-    }
-
-    // FOLDER PENYIMPANAN FILE
-    $uploadDirectory = __DIR__ . '/../../../public/uploads/driver/';
-
-    if (!is_dir($uploadDirectory)) {
-        if (!mkdir($uploadDirectory, 0755, true)) {
-            throw new RuntimeException('Folder penyimpanan dokumen gagal dibuat.');
-        }
-    }
-
-    // NAMA FILE ACAK AGAR TIDAK BENTROK
-    $newFileName = $fieldName . '_' . bin2hex(random_bytes(8))
-        . '.' . $allowedTypes[$mime];
-
-    $destination = $uploadDirectory . $newFileName;
-
-    if (!move_uploaded_file($file['tmp_name'], $destination)) {
-        throw new RuntimeException('Dokumen ' . $label . ' gagal disimpan.');
-    }
-
-    return [
-        'name' => $file['name'],
-        'file' => $newFileName,
-        'type' => $mime
-    ];
-}
-
-
- // PROSES SIMPAN DOKUMEN
+// PROSES SIMPAN KENDARAAN & UNGGAH DOKUMEN KE DATABASE
 if (
     $_SERVER['REQUEST_METHOD'] === 'POST' &&
     ($_POST['action'] ?? '') === 'save_documents'
 ) {
     try {
-
-        $nik = preg_replace('/\D/', '', $_POST['nik'] ?? '');
-        $ktpName = trim($_POST['ktp_name'] ?? '');
-        $simNumber = trim($_POST['sim_number'] ?? '');
-        $simExpiry = trim($_POST['sim_expiry'] ?? '');
-        $plateNumber = strtoupper(trim($_POST['plate_number'] ?? ''));
+        $nik          = preg_replace('/\D/', '', $_POST['nik'] ?? '');
+        $ktpName      = trim($_POST['ktp_name'] ?? '');
+        $simNumber    = trim($_POST['sim_number'] ?? '');
+        $simExpiry    = trim($_POST['sim_expiry'] ?? '');
+        $plateNumber  = strtoupper(preg_replace('/\s+/', ' ', trim($_POST['plate_number'] ?? '')));
         $vehicleModel = trim($_POST['vehicle_model'] ?? '');
 
         if (!preg_match('/^[0-9]{16}$/', $nik)) {
-            throw new RuntimeException('NIK harus terdiri dari 16 digit angka.');
+            throw new ApiException('NIK harus terdiri dari 16 digit angka.', 422);
         }
-
         if ($ktpName === '') {
-            throw new RuntimeException('Nama sesuai KTP wajib diisi.');
+            throw new ApiException('Nama sesuai KTP wajib diisi.', 422);
         }
-
         if ($simNumber === '') {
-            throw new RuntimeException('Nomor registrasi SIM wajib diisi.');
+            throw new ApiException('Nomor registrasi SIM wajib diisi.', 422);
         }
-
         if ($simExpiry === '') {
-            throw new RuntimeException('Masa berlaku SIM wajib diisi.');
+            throw new ApiException('Masa berlaku SIM wajib diisi.', 422);
         }
-
         if ($plateNumber === '') {
-            throw new RuntimeException('Nomor plat mobil wajib diisi.');
+            throw new ApiException('Nomor plat mobil wajib diisi.', 422);
         }
-
         if ($vehicleModel === '') {
-            throw new RuntimeException('Model mobil listrik wajib dipilih.');
+            throw new ApiException('Model mobil listrik wajib dipilih.', 422);
         }
 
-        // WAJIB: KTP, SIM, DAN STNK
-        // OPSIONAL SEMENTARA: KTP, SIM, DAN STNK
-$documents['ktp'] = uploadDriverDocument('ktp_file', 'KTP', false);
-$documents['sim'] = uploadDriverDocument('sim_file', 'SIM', false);
-$documents['stnk'] = uploadDriverDocument('stnk_file', 'STNK', false);
+        driverRegister([
+            'merek_tipe' => $vehicleModel,
+            'plat_nomor' => $plateNumber,
+        ]);
 
-        // OPSIONAL: PASFOTO DAN SKCK
-        $documents['photo'] = uploadDriverDocument('photo_file', 'Pasfoto', false);
-        $documents['skck'] = uploadDriverDocument('skck_file', 'SKCK', false);
-
-        // SIMPAN DATA DOKUMEN KE SESSION
-        $_SESSION['driver_documents'] = $documents;
-
-        $_SESSION['driver_document_data'] = [
-            'nik' => $nik,
-            'ktp_name' => $ktpName,
-            'sim_number' => $simNumber,
-            'sim_expiry' => $simExpiry,
-            'plate_number' => $plateNumber,
-            'vehicle_model' => $vehicleModel
+        $docMap = [
+            'ktp_file'   => ['jenis' => 'ktp',         'label' => 'KTP',      'nomor' => $nik,         'expiry' => '',         'required' => true],
+            'sim_file'   => ['jenis' => 'sim',         'label' => 'SIM',      'nomor' => $simNumber,   'expiry' => $simExpiry, 'required' => true],
+            'stnk_file'  => ['jenis' => 'stnk',        'label' => 'STNK',     'nomor' => $plateNumber, 'expiry' => '',         'required' => true],
+            'photo_file' => ['jenis' => 'foto_selfie', 'label' => 'Pasfoto',  'nomor' => '',           'expiry' => '',         'required' => false],
         ];
 
-        // SIMPAN STATUS PENGIRIMAN BERKAS
-        $_SESSION['driver_documents_submitted'] = true;
+        foreach ($docMap as $field => $meta) {
+            $hasUpload = isset($_FILES[$field]) && ($_FILES[$field]['error'] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_NO_FILE;
+            $alreadyInDb = !empty($existingDocs[$meta['jenis']]);
 
-        // SIMPAN DATA KENDARAAN
-        $_SESSION['driver_vehicle_name'] = $vehicleModel;
-        $_SESSION['driver_plate'] = $plateNumber;
+            if (!$hasUpload) {
+                if ($meta['required'] && !$alreadyInDb) {
+                    throw new ApiException('Foto ' . $meta['label'] . ' wajib diunggah (JPG, PNG, atau WEBP, maks. 2MB).', 422);
+                }
+                continue;
+            }
 
-        // GENERATE ID REGISTRASI
-        if (empty($_SESSION['driver_registration_id'])) {
-            $_SESSION['driver_registration_id'] =
-                'VLT-DRV-' . date('Y') . '-' . random_int(1000, 9999);
+            $_FILES['file'] = $_FILES[$field];
+            driverUploadDocument([
+                'jenis_dokumen' => $meta['jenis'],
+                'nomor_dokumen' => $meta['nomor'],
+                'masa_berlaku'  => $meta['expiry'],
+            ]);
         }
 
-        // PINDAH KE LANGKAH 3
-        header(
-            'Location: ' . $base . '/views/pages/driver/driver-aktivasi.php'
-        );
+        $_SESSION['driver_document_data'] = [
+            'nik'           => $nik,
+            'ktp_name'      => $ktpName,
+            'sim_number'    => $simNumber,
+            'sim_expiry'    => $simExpiry,
+            'plate_number'  => $plateNumber,
+            'vehicle_model' => $vehicleModel,
+        ];
+
+        refreshCurrentUser();
+        header('Location: ' . $base . '/views/pages/driver/driver-aktivasi.php');
         exit;
-
-    } catch (RuntimeException $exception) {
-
-        // JIKA UPLOAD ATAU VALIDASI GAGAL
+    } catch (Throwable $exception) {
         $_SESSION['driver_document_error'] = $exception->getMessage();
-
-        header(
-            'Location: ' . $base . '/views/pages/driver/driver-berkas.php'
-        );
+        $_SESSION['driver_document_data'] = [
+            'nik'           => $_POST['nik'] ?? '',
+            'ktp_name'      => $_POST['ktp_name'] ?? '',
+            'sim_number'    => $_POST['sim_number'] ?? '',
+            'sim_expiry'    => $_POST['sim_expiry'] ?? '',
+            'plate_number'  => $_POST['plate_number'] ?? '',
+            'vehicle_model' => $_POST['vehicle_model'] ?? '',
+        ];
+        header('Location: ' . $base . '/views/pages/driver/driver-berkas.php');
         exit;
     }
 }
 
-// DATA FORM
-$formData = $_SESSION['driver_document_data'] ?? [];
+// DATA FORM (gabungkan session input terakhir dengan data dari DB)
+$sessionForm = $_SESSION['driver_document_data'] ?? [];
+$formData = [
+    'nik'           => $sessionForm['nik'] ?? ($existingDocs['ktp']['nomor_dokumen'] ?? ''),
+    'ktp_name'      => $sessionForm['ktp_name'] ?? ($user['name'] ?: ($_SESSION['driver_name'] ?? '')),
+    'sim_number'    => $sessionForm['sim_number'] ?? ($existingDocs['sim']['nomor_dokumen'] ?? ''),
+    'sim_expiry'    => $sessionForm['sim_expiry'] ?? ($existingDocs['sim']['masa_berlaku'] ?? ''),
+    'plate_number'  => $sessionForm['plate_number'] ?? ($driver['plat_nomor'] ?? ''),
+    'vehicle_model' => $sessionForm['vehicle_model'] ?? ($driver['merek_tipe'] ?? ''),
+];
 
 $pageTitle = 'VOLTARA - Unggah Dokumen Kemitraan';
 $pageCss = 'driver-berkas.css';
-$pageJs = 'public/driver-berkas.js';
+$pageJs = 'driver/driver-berkas.js';
 $activePage = '';
 
 $isLoginPage = false;
@@ -387,11 +330,11 @@ ob_start();
 
                         <span class="upload-info">
                             <strong id="ktpFileName">
-                                <?= !empty($documents['ktp']['name'])
-                                    ? htmlspecialchars($documents['ktp']['name'])
+                                <?= !empty($existingDocs['ktp'])
+                                    ? 'Sudah diunggah (' . htmlspecialchars($existingDocs['ktp']['status']) . ')'
                                     : 'Klik untuk Unggah Foto KTP' ?>
                             </strong>
-                            <small>JPG, PNG atau PDF (Maks. 10MB)</small>
+                            <small>JPG, PNG atau WEBP (Maks. 2MB)</small>
                         </span>
 
                         <span class="upload-action">Pilih Berkas</span>
@@ -400,7 +343,7 @@ ob_start();
     type="file"
     id="ktpFile"
     name="ktp_file"
-    accept=".jpg,.jpeg,.png,.pdf"
+    accept=".jpg,.jpeg,.png,.webp"
 >
 
                     </label>
@@ -450,16 +393,18 @@ ob_start();
                         <span class="dropzone-icon">☁</span>
 
                         <strong id="simFileName">
-                            Klik untuk Unggah atau Tarik Berkas SIM
+                            <?= !empty($existingDocs['sim'])
+                                ? 'Sudah diunggah (' . htmlspecialchars($existingDocs['sim']['status']) . ')'
+                                : 'Klik untuk Unggah atau Tarik Berkas SIM' ?>
                         </strong>
 
-                        <small>Format JPG, PNG atau PDF (Maks. 10MB)</small>
+                        <small>Format JPG, PNG atau WEBP (Maks. 2MB)</small>
 
                         <input
     type="file"
     id="simFile"
     name="sim_file"
-    accept=".jpg,.jpeg,.png,.pdf"
+    accept=".jpg,.jpeg,.png,.webp"
 >
 
                     </label>
@@ -555,17 +500,19 @@ ob_start();
                         <span class="dropzone-icon">▤</span>
 
                         <strong id="stnkFileName">
-                            Unggah Foto STNK Sisi Lembar Pajak Aktif
+                            <?= !empty($existingDocs['stnk'])
+                                ? 'Sudah diunggah (' . htmlspecialchars($existingDocs['stnk']['status']) . ')'
+                                : 'Unggah Foto STNK Sisi Lembar Pajak Aktif' ?>
                         </strong>
 
                         <small>
-                            Pastikan nominal pajak tertera & nomor rangka cocok
+                            Pastikan nominal pajak tertera & nomor rangka cocok (JPG/PNG/WEBP, Maks. 2MB)
                         </small>
 <input
     type="file"
     id="stnkFile"
     name="stnk_file"
-    accept=".jpg,.jpeg,.png,.pdf"
+    accept=".jpg,.jpeg,.png,.webp"
 >
 
                     </label>
@@ -599,7 +546,7 @@ ob_start();
                                 type="file"
                                 id="photoFile"
                                 name="photo_file"
-                                accept=".jpg,.jpeg,.png,.pdf"
+                                accept=".jpg,.jpeg,.png,.webp"
                             >
 
                         </div>
@@ -635,7 +582,7 @@ ob_start();
                 <div class="doc-form-actions">
 
                     <a
-                        href="<?= $base ?>/views/pages/driver/driver-daftar.php"
+                        href="<?= $base ?>/views/pages/landing.php"
                         class="doc-back-button"
                     >
                         Kembali

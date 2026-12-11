@@ -133,13 +133,28 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   // MULAI COUNTDOWN
+  const API = (window.VOLTARA_BASE || "") + "/api/index.php";
+
+  async function resendOtp(method) {
+    try {
+      const response = await fetch(API + "?r=auth/resend-otp", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ otp_method: method }),
+      });
+      const json = await response.json();
+      if (!json.ok) throw new Error(json.message);
+      startCountdown(json.data.cooldown || 48);
+    } catch (error) {
+      alert(error.message || "Gagal mengirim ulang OTP.");
+    }
+  }
+
   if (countdown && resendButton) {
     startCountdown(48);
 
-    // SIMULASI KIRIM ULANG TANPA DATABASE
     resendButton.addEventListener("click", function () {
-      startCountdown(48);
-      alert("Simulasi OTP Driver: waktu kirim ulang telah diperbarui.");
+      resendOtp(otpMethod ? otpMethod.value : "whatsapp");
     });
   }
 
@@ -147,6 +162,7 @@ document.addEventListener("DOMContentLoaded", function () {
   if (smsFallback && otpMethod) {
     smsFallback.addEventListener("click", function () {
       otpMethod.value = "sms";
+      resendOtp("sms");
       this.textContent = "Metode pengiriman dipilih: SMS";
     });
   }

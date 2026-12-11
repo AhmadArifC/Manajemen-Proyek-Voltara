@@ -53,7 +53,7 @@ if (!$user) {
         ],
         'riwayat' => [
             'Riwayat Pemesanan',
-            $base . '/views/pages/public/riwayat.php'
+            $base . '/views/pages/public/riwayat-pemesanan.php'
         ],
     ];
 }
@@ -108,13 +108,22 @@ if ($user) {
         <?php endforeach; ?>
 
 
-        <?php if ($user && !$isDriverPage): ?>
+        <?php if ($user && !$isDriverPage && ($user['role'] ?? '') !== 'admin'): ?>
 
             <a
                 href="<?= $base ?>/views/pages/driver/driver.php"
                 class="driver-mode"
             >
                 Mode Pengemudi
+            </a>
+
+        <?php elseif ($user && ($user['role'] ?? '') === 'admin'): ?>
+
+            <a
+                href="<?= $base ?>/views/pages/admin/beranda.php"
+                class="driver-mode"
+            >
+                Panel Admin
             </a>
 
         <?php endif; ?>
@@ -128,7 +137,7 @@ if ($user) {
         <?php if (!$user): ?>
 
             <a
-                href="<?= $base ?>/views/pages/public/login.php"
+                href="<?= $base ?>/views/pages/public/register-verifikasi.php"
                 class="nav-register"
             >
                 Daftar
@@ -214,6 +223,13 @@ if ($user) {
 
 
                 <div class="profile-menu" id="profileMenu">
+
+                    <?php if (($user['role'] ?? '') !== 'admin'): ?>
+                        <a href="<?= $base ?>/views/pages/public/profil.php">
+                            <span>♙</span>
+                            Profil Saya
+                        </a>
+                    <?php endif; ?>
 
                     <a href="<?= $base ?>/views/pages/landing.php?logout=1">
                         <span>↪</span>

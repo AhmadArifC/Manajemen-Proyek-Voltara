@@ -1,11 +1,45 @@
 
 <?php
+require_once __DIR__ . '/../../../bootstrap.php';
+require_once BASE_PATH . '/controllers/auth_controller.php';
 
-if (session_status() === PHP_SESSION_NONE) {
-    session_start();
+$base = BASE_URL;
+
+// Opsi 1: jika user sudah login, arahkan sesuai status profil drivernya
+if ($loggedUser = refreshCurrentUser()) {
+    if (($loggedUser['role'] ?? '') === 'admin') {
+        header('Location: ' . $base . '/views/pages/admin/beranda.php');
+        exit;
+    }
+    if (!$loggedUser['is_driver']) {
+        header('Location: ' . $base . '/views/pages/driver/driver-berkas.php');
+        exit;
+    }
+    if ($loggedUser['driver_status'] !== 'disetujui') {
+        header('Location: ' . $base . '/views/pages/driver/driver-aktivasi.php');
+        exit;
+    }
+    setActiveMode('driver');
+    header('Location: ' . $base . '/views/pages/driver/driver-dashboard.php');
+    exit;
 }
 
-$base = '/voltara-app';
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'request_otp') {
+    try {
+        authRequestOtp([
+            'mode'         => 'login',
+            'origin'       => 'driver_login',
+            'country_code' => '+62',
+            'phone'        => $_POST['phone'] ?? '',
+            'otp_method'   => $_POST['otp_method'] ?? 'whatsapp',
+        ]);
+        header('Location: ' . $base . '/views/pages/driver/driver-verifikasi.php');
+    } catch (ApiException $e) {
+        $_SESSION['driver_error'] = $e->getMessage();
+        header('Location: ' . $base . '/views/pages/driver/driver.php');
+    }
+    exit;
+}
 
 $pageTitle = 'VOLTARA - Mode Pengemudi';
 $pageCss = 'driver.css';
@@ -227,11 +261,11 @@ ob_start();
                 <!-- SWITCH ROLE -->
              <div class="driver-role-switch">
 
-    <button type="button" class="switch-option" disabled>
+    <a href="<?= $base ?>/views/pages/public/login.php" class="switch-option" style="text-decoration:none;text-align:center;">
         Penumpang
-    </button>
+    </a>
 
-    <button type="button" class="switch-option active" disabled>
+    <button type="button" class="switch-option active">
         Driver
     </button>
 
@@ -257,9 +291,8 @@ ob_start();
 
                 <form
                     method="POST"
-                    action="<?= $base ?>/views/pages/driver/driver-verifikasi.php"
+                    action="<?= $base ?>/views/pages/driver/driver.php"
                     class="driver-login-form"
-                    
                 >
                 <input type="hidden" name="action" value="request_otp">
 
@@ -348,7 +381,7 @@ ob_start();
                 <!-- DAFTAR / MASUK -->
                 <div class="driver-register-login">
                     <strong>Belum punya akun?</strong>
-                    <a href="<?= $base ?>/views/pages/driver/driver-register.php">
+                    <a href="<?= $base ?>/views/pages/driver/driver-daftar.php">
                         Daftar
                     </a>
                     sekarang.

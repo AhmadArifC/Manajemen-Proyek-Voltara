@@ -9,6 +9,8 @@
 // SESSION
 // ========================================
 
+require_once __DIR__ . '/../../bootstrap.php';
+
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
@@ -17,7 +19,7 @@ if (session_status() === PHP_SESSION_NONE) {
 // KONFIGURASI DASAR
 // ========================================
 
-$base       = '';
+$base       = BASE_URL;
 
 $pageTitle = $pageTitle ?? 'VOLTARA';
 
@@ -145,6 +147,10 @@ $showFooter = $showFooter ?? true;
 <!-- ========================================
      JAVASCRIPT GLOBAL
 ========================================= -->
+
+<script>
+    window.VOLTARA_BASE = <?= json_encode($base, JSON_UNESCAPED_SLASHES) ?>;
+</script>
 
 <script src="<?= htmlspecialchars($base, ENT_QUOTES, 'UTF-8') ?>/public/js/profile-menu.js"></script>
 

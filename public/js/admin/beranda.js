@@ -358,7 +358,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
             if (confirm('Apakah kamu yakin ingin keluar dari sistem?')) {
 
-                notify('Fitur logout belum terhubung ke autentikasi.');
+                window.location.href = 'logout.php';
 
             }
         });

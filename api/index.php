@@ -16,6 +16,7 @@ $routes = [
     'auth/resend-otp'        => ['POST', 'authResendOtp'],
     'auth/verify-otp'        => ['POST', 'authVerifyOtp'],
     'auth/save-profile'      => ['POST', 'authSaveProfile'],
+    'auth/update-profile'    => ['POST', 'authUpdateProfile'],
     'auth/admin-login'       => ['POST', 'authAdminLogin'],
     'auth/logout'            => ['POST', 'authLogout'],
     'auth/me'                => ['GET',  'authMe'],
@@ -41,6 +42,7 @@ $routes = [
     // Admin
     'admin/pending-drivers'  => ['GET',  'adminPendingDrivers'],
     'admin/review-document'  => ['POST', 'adminReviewDocument'],
+    'admin/review-driver'    => ['POST', 'adminReviewDriver'],
     'admin/document-file'    => ['GET',  'adminDocumentFile'],
 ];
 

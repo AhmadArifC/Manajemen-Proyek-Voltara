@@ -75,11 +75,11 @@ ob_start();
             <!-- PILIHAN ROLE -->
             <div class="role-tabs">
 
-    <button type="button" class="role-tab selected" disabled>
+    <button type="button" class="role-tab <?= $selectedRole === 'penumpang' ? 'selected' : '' ?>" data-role="penumpang">
         User
     </button>
 
-    <button type="button" class="role-tab" disabled>
+    <button type="button" class="role-tab <?= $selectedRole === 'driver' ? 'selected' : '' ?>" data-role="driver">
         Driver
     </button>
 

@@ -21,35 +21,43 @@
 
     // AMBIL ELEMEN HALAMAN
     const successMessage = document.getElementById("activationSuccessMessage");
-
     const waitingButton = document.getElementById("waitingButton");
-
     const enterDriverButton = document.getElementById("enterDriverButton");
 
-    // PASTIKAN ELEMEN DITEMUKAN
     if (!successMessage || !waitingButton || !enterDriverButton) {
-      console.error(
-        "Elemen aktivasi driver tidak ditemukan. Periksa ID pada PHP.",
-      );
       return;
     }
 
-    // KONDISI AWAL
-    successMessage.hidden = true;
-    waitingButton.hidden = false;
-    enterDriverButton.hidden = true;
+    // Jika sudah disetujui saat halaman dimuat, tidak perlu polling
+    if (!enterDriverButton.hidden) {
+      return;
+    }
 
-    // SIMULASI PROSES SELAMA 3 DETIK
-    setTimeout(function () {
-      // TAMPILKAN NOTIFIKASI SELAMAT
-      successMessage.hidden = false;
+    // Cek berkala ke backend apakah admin sudah menyetujui akun driver
+    const API = (window.VOLTARA_BASE || "") + "/api/index.php";
 
-      // HILANGKAN TOMBOL LOADING
-      waitingButton.hidden = true;
+    async function checkApprovalStatus() {
+      try {
+        const res = await fetch(API + "?r=driver/status");
+        const json = await res.json();
+        if (json.ok && json.data && json.data.driver && json.data.driver.status_verifikasi === "disetujui") {
+          successMessage.hidden = false;
+          waitingButton.hidden = true;
+          enterDriverButton.hidden = false;
+          return true;
+        }
+      } catch (e) {
+        // Abaikan error jaringan sementara
+      }
+      return false;
+    }
 
-      // TAMPILKAN TOMBOL MASUK DRIVER
-      enterDriverButton.hidden = false;
-    }, 3000);
+    const poll = setInterval(async function () {
+      const done = await checkApprovalStatus();
+      if (done) {
+        clearInterval(poll);
+      }
+    }, 5000);
   }
 
   // PASTIKAN SCRIPT TETAP BERJALAN

@@ -6,30 +6,14 @@
 
 require_once __DIR__ . '/../../../bootstrap.php';
 
-if (session_status() === PHP_SESSION_NONE) {
-    session_start();
-}
-
 $base = BASE_URL;
 
-// HALAMAN KHUSUS DRIVER
-if (
-    empty($_SESSION['user']) ||
-    ($_SESSION['user']['role'] ?? '') !== 'driver'
-) {
-    header('Location: ' . $base . '/views/pages/driver/driver-daftar.php');
-    exit;
-}
+// HALAMAN KHUSUS DRIVER TERVERIFIKASI
+$user = requireDriverPage(true);
 
-$user = $_SESSION['user'];
-
-$driverName = $user['name'] ?? 'Pak Hendra Gunawan';
-
-$vehicleName = $_SESSION['driver_vehicle_name']
-    ?? ($user['vehicle_name'] ?? 'Innova Zenix EV');
-
-$vehiclePlate = $_SESSION['driver_plate']
-    ?? ($user['vehicle_plate'] ?? 'B 1928 EV');
+$driverName = $user['name'] ?: 'Mitra Driver';
+$vehicleName = $user['vehicle_name'] ?: 'EV';
+$vehiclePlate = $user['vehicle_plate'] ?: '-';
 
 $initials = 'HG';
 $nameParts = preg_split('/\s+/', trim($driverName));
@@ -119,8 +103,8 @@ $pageCss = 'driver-pendapatan.css';
 $pageJs = 'driver/driver-pendapatan.js';
 
 // HEADER DRIVER BERSAMA
-$headerCss = 'driver-header.css';
-$headerJs = 'driver/driver-header.js';
+$headerCss = 'driver-dashboard.css';
+$headerJs = '';
 
 $activePage = '';
 $isLoginPage = false;
@@ -156,7 +140,7 @@ ob_start();
                 <span>Pendapatan & Tunai</span>
             </a>
 
-            <a href="#bantuan" class="dp-side-link">
+            <a href="<?= htmlspecialchars($base) ?>/views/pages/driver/driver-bantuan.php" class="dp-side-link">
                 <span class="dp-side-icon">◉</span>
                 <span>Bantuan Mitra</span>
             </a>

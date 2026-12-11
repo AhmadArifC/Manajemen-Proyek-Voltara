@@ -46,18 +46,18 @@ document.addEventListener("DOMContentLoaded", function () {
         return;
       }
 
-      if (file.size > 10 * 1024 * 1024) {
-        alert("Ukuran file maksimal 10 MB.");
+      if (file.size > 2 * 1024 * 1024) {
+        alert("Ukuran file maksimal 2 MB.");
         this.value = "";
         label.textContent = item.defaultText;
         return;
       }
 
-      const allowedExtensions = ["jpg", "jpeg", "png", "pdf"];
+      const allowedExtensions = ["jpg", "jpeg", "png", "webp"];
       const extension = file.name.split(".").pop().toLowerCase();
 
       if (!allowedExtensions.includes(extension)) {
-        alert("Format file harus JPG, PNG, atau PDF.");
+        alert("Format file harus JPG, PNG, atau WEBP.");
         this.value = "";
         label.textContent = item.defaultText;
         return;

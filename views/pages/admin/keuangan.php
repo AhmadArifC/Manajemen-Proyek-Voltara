@@ -1,6 +1,8 @@
 
 <?php
-session_start();
+require_once __DIR__ . '/../../../bootstrap.php';
+$adminUser = requireAdminPage();
+$base = BASE_URL;
 
 /*
 |--------------------------------------------------------------------------
@@ -137,7 +139,7 @@ $totalCommission = 0;
 
     <title>Keuangan & Kas Tunai - VOLTARA Admin</title>
 
-    <link rel="stylesheet" href="/public/css/admin/keuangan.css">
+    <link rel="stylesheet" href="<?= htmlspecialchars($base) ?>/public/css/admin/keuangan.css">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -156,7 +158,7 @@ $totalCommission = 0;
 
     <aside class="sidebar" id="sidebar">
 
-        <a href="dashboard.php" class="brand">
+        <a href="beranda.php" class="brand">
             <span class="brand-mark">V</span>
             OLTARA
             <small>Admin Panel</small>
@@ -562,7 +564,7 @@ $totalCommission = 0;
 </div>
 
 
-<script src="/public/js/admin/keuangan.js"></script>
+<script src="<?= htmlspecialchars($base) ?>/public/js/admin/keuangan.js"></script>
 
 </body>
 </html>

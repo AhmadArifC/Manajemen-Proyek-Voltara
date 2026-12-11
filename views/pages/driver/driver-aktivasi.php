@@ -2,82 +2,76 @@
 <?php
 
 require_once __DIR__ . '/../../../bootstrap.php';
-
-if (session_status() === PHP_SESSION_NONE) {
-    session_start();
-}
+require_once BASE_PATH . '/controllers/driver_controller.php';
 
 $base = BASE_URL;
 
-// HALAMAN INI HANYA UNTUK DRIVER
-if (
-    empty($_SESSION['user']) ||
-    ($_SESSION['user']['role'] ?? '') !== 'driver'
-) {
-    header('Location: ' . $base . '/views/pages/driver/driver-daftar.php');
-    exit;
+// HALAMAN INI UNTUK USER YANG SUDAH LOGIN & SUDAH MENGISI DATA KENDARAAN
+$user = requireDriverPage(false);
+$driver = driverRow($user['id']);
+
+$driverName = $user['name'] ?: 'Driver';
+$driverCity = $_SESSION['driver_city'] ?? 'Surabaya & Sekitarnya';
+
+$vehicleName = $driver['merek_tipe'] ?? 'Belum dipilih';
+$vehiclePlate = $driver['plat_nomor'] ?? 'Belum diisi';
+$registrationId = 'VLT-DRV-' . str_pad((string) $driver['id_drivers'], 4, '0', STR_PAD_LEFT);
+
+$docsByType = [];
+$stmt = db()->prepare('SELECT * FROM driver_dokumen WHERE id_drivers = ?');
+$stmt->execute([$driver['id_drivers']]);
+foreach ($stmt->fetchAll() as $row) {
+    $docsByType[$row['jenis_dokumen']] = $row;
 }
 
-$user = $_SESSION['user'];
-
-$driverName = $user['name'] ?? 'Driver';
-$driverCity = $user['city'] ?? 'Surabaya & Sekitarnya';
-
-$formData = $_SESSION['driver_document_data'] ?? [];
-$documents = $_SESSION['driver_documents'] ?? [];
-
-$vehicleName = $_SESSION['driver_vehicle_name']
-    ?? ($formData['vehicle_model'] ?? 'Belum dipilih');
-
-$vehiclePlate = $_SESSION['driver_plate']
-    ?? ($formData['plate_number'] ?? 'Belum diisi');
-
-// BUAT ID REGISTRASI JIKA BELUM ADA
-if (empty($_SESSION['driver_registration_id'])) {
-    $_SESSION['driver_registration_id'] =
-        'VLT-DRV-' . date('Y') . '-' . random_int(1000, 9999);
-}
-
-$registrationId = $_SESSION['driver_registration_id'];
-
-// CEK DOKUMEN YANG SUDAH DIUNGGAH
-$ktpUploaded = !empty($documents['ktp']['file']);
-$simUploaded = !empty($documents['sim']['file']);
-$stnkUploaded = !empty($documents['stnk']['file']);
-$skckUploaded = !empty($documents['skck']['file']);
-$photoUploaded = !empty($documents['photo']['file']);
-
+$isApproved = $driver['status_verifikasi'] === 'disetujui';
 $requiredDocumentsComplete = (
-    $ktpUploaded &&
-    $simUploaded &&
-    $stnkUploaded
+    !empty($docsByType['ktp']) &&
+    !empty($docsByType['sim']) &&
+    !empty($docsByType['stnk'])
 );
 
-function driverDocumentStatus($uploaded)
+function driverDocumentStatus(?array $doc)
 {
-    if ($uploaded) {
+    if (!$doc) {
+        return [
+            'class' => 'doc-status-pending',
+            'icon'  => '!',
+            'text'  => 'Belum Diunggah',
+        ];
+    }
+
+    if ($doc['status'] === 'disetujui') {
         return [
             'class' => 'doc-status-done',
-            'icon' => '✓',
-            'text' => 'Berhasil Diunggah'
+            'icon'  => '✓',
+            'text'  => 'Disetujui Admin',
+        ];
+    }
+
+    if ($doc['status'] === 'ditolak') {
+        return [
+            'class' => 'doc-status-pending',
+            'icon'  => '✕',
+            'text'  => 'Ditolak: ' . ($doc['catatan_admin'] ?: 'Unggah ulang'),
         ];
     }
 
     return [
-        'class' => 'doc-status-pending',
-        'icon' => '!',
-        'text' => 'Belum Diunggah'
+        'class' => 'doc-status-done',
+        'icon'  => '◷',
+        'text'  => 'Menunggu Verifikasi',
     ];
 }
 
-$ktpStatus = driverDocumentStatus($ktpUploaded);
-$simStatus = driverDocumentStatus($simUploaded);
-$stnkStatus = driverDocumentStatus($stnkUploaded);
-$skckStatus = driverDocumentStatus($skckUploaded && $photoUploaded);
+$ktpStatus   = driverDocumentStatus($docsByType['ktp'] ?? null);
+$simStatus   = driverDocumentStatus($docsByType['sim'] ?? null);
+$stnkStatus  = driverDocumentStatus($docsByType['stnk'] ?? null);
+$photoStatus = driverDocumentStatus($docsByType['foto_selfie'] ?? null);
 
 $pageTitle = 'VOLTARA - Verifikasi & Aktivasi Driver';
 $pageCss = 'driver-aktivasi.css';
-$pageJs = 'public/driver-aktivasi.js';
+$pageJs = 'driver/driver-aktivasi.js';
 
 $activePage = '';
 $isLoginPage = false;
@@ -233,22 +227,26 @@ ob_start();
         <!-- KOLOM KANAN -->
         <section class="activation-main-card">
 
-            <!-- NOTIFIKASI SELAMAT: MUNCUL SETELAH 3 DETIK -->
+            <!-- NOTIFIKASI SELAMAT: MUNCUL JIKA SUDAH DISETUJUI ADMIN -->
 <div
     class="activation-success-banner"
     id="activationSuccessMessage"
-    hidden
+    <?= $isApproved ? '' : 'hidden' ?>
 >
     <span>✓</span>
     <strong>
-        Selamat! Pendaftaran kemitraan Anda berhasil dikirim.
+        Selamat! Akun mitra pengemudi Anda sudah disetujui dan aktif.
     </strong>
 </div>
 
 <!-- STATUS PENGIRIMAN: LANGSUNG TAMPIL -->
 <div class="activation-submission-row">
     <span class="activation-submission-badge">
-        ● BERKAS BERHASIL TERKIRIM
+        <?= $isApproved
+            ? '● AKUN DRIVER DISETUJUI'
+            : ($driver['status_verifikasi'] === 'ditolak'
+                ? '● BERKAS PERLU PERBAIKAN'
+                : '● BERKAS BERHASIL TERKIRIM') ?>
     </span>
 
     <div class="activation-registration-id">
@@ -338,30 +336,27 @@ ob_start();
                     <div class="activation-document-icon">♧</div>
 
                     <div class="activation-document-info">
-                        <strong>SKCK & Pasfoto Profil Mitra</strong>
+                        <strong>Pasfoto Profil Mitra</strong>
                         <p>Dokumen pendukung profil mitra berkendara</p>
                     </div>
 
-                    <span class="activation-document-status <?= $skckStatus['class'] ?>">
-                        <?= $skckStatus['icon'] ?>
-                        <?= ($skckUploaded && $photoUploaded)
-                            ? 'Berhasil Diunggah'
-                            : 'Belum Lengkap' ?>
+                    <span class="activation-document-status <?= $photoStatus['class'] ?>">
+                        <?= $photoStatus['icon'] ?>
+                        <?= htmlspecialchars($photoStatus['text']) ?>
                     </span>
                 </div>
 
             </div>
 
-            <?php if (!$requiredDocumentsComplete): ?>
+            <?php if (!$requiredDocumentsComplete || $driver['status_verifikasi'] === 'ditolak'): ?>
                 <div class="activation-incomplete-notice">
-                    <strong>ℹ Dokumen wajib belum lengkap</strong>
+                    <strong><?= $driver['status_verifikasi'] === 'ditolak' ? '✕ Ada berkas yang ditolak admin' : 'ℹ Dokumen wajib belum lengkap' ?></strong>
                     <p>
-                        Anda tetap dapat masuk ke halaman driver.
-                        Namun, lengkapi KTP, SIM, dan STNK agar proses
-                        verifikasi kemitraan dapat dilanjutkan.
+                        Lengkapi atau unggah ulang KTP, SIM, dan STNK agar proses
+                        verifikasi kemitraan oleh admin dapat dilanjutkan.
                     </p>
                     <a href="<?= htmlspecialchars($base) ?>/views/pages/driver/driver-berkas.php">
-                        Lengkapi Dokumen
+                        Perbarui Dokumen
                     </a>
                 </div>
             <?php endif; ?>
@@ -415,17 +410,18 @@ ob_start();
                     type="button"
                     class="activation-waiting-button"
                     id="waitingButton"
+                    <?= $isApproved ? 'hidden' : '' ?>
                     disabled
                 >
                     <span class="waiting-spinner"></span>
-                    Menunggu Proses Verifikasi
+                    Menunggu Verifikasi Admin
                 </button>
 
                <a
     href="<?= htmlspecialchars($base) ?>/views/pages/driver/driver-dashboard.php"
     class="activation-enter-button"
     id="enterDriverButton"
-    hidden
+    <?= $isApproved ? '' : 'hidden' ?>
 >
     Masuk sebagai Driver
 </a>

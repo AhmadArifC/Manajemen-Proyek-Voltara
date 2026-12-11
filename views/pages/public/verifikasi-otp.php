@@ -2,67 +2,34 @@
 <?php
 
 require_once __DIR__ . '/../../../bootstrap.php';
-
-if (session_status() === PHP_SESSION_NONE) {
-    session_start();
-}
+require_once BASE_PATH . '/controllers/auth_controller.php';
 
 $base = BASE_URL;
 
-// Pastikan nomor HP tersedia
-if (empty($_SESSION['pending_phone'])) {
+// Pastikan sesi verifikasi OTP tersedia
+if (empty($_SESSION['pending_user_id']) || empty($_SESSION['pending_phone'])) {
     $_SESSION['error'] = 'Silakan masukkan nomor HP terlebih dahulu.';
     header('Location: ' . $base . '/views/pages/public/login.php');
     exit;
 }
 
-// Proses verifikasi OTP
+// Proses verifikasi OTP melalui backend
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-
-    $otpCode = $_POST['otp_code'] ?? '';
-
-    // Validasi 4 digit OTP
-    if (!preg_match('/^[0-9]{4}$/', $otpCode)) {
-        $_SESSION['otp_error'] = 'Masukkan 4 digit kode OTP yang benar.';
+    try {
+        $hasil = authVerifyOtp([
+            'otp_code' => $_POST['otp_code'] ?? '',
+        ]);
+        header('Location: ' . authRedirectUrl($hasil['next']));
+    } catch (ApiException $e) {
+        $_SESSION['otp_error'] = $e->getMessage();
         header('Location: ' . $base . '/views/pages/public/verifikasi-otp.php');
-        exit;
     }
-
-    // Mode login
-    if (($_SESSION['otp_mode'] ?? '') === 'login') {
-
-        // Simpan data user sementara di session
-        $_SESSION['user'] = [
-            'name' => 'user',
-            'phone' => $_SESSION['pending_phone'],
-            'role' => 'user',
-            'status' => 'Pelanggan',
-            'quiet_ride' => false
-        ];
-
-        $_SESSION['otp_verified'] = true;
-
-        // Bersihkan data sementara
-        unset(
-            $_SESSION['pending_phone'],
-            $_SESSION['otp_method'],
-            $_SESSION['otp_mode'],
-            $_SESSION['otp_error']
-        );
-
-        // Langsung menuju landing
-        header('Location: ' . $base . '/views/pages/landing.php');
-        exit;
-    }
-
-    // Mode registrasi
-    $_SESSION['otp_verified'] = true;
-
-    unset($_SESSION['otp_error']);
-
-    header('Location: ' . $base . '/views/pages/public/register-profile.php');
     exit;
 }
+
+$backUrl = ($_SESSION['otp_origin'] ?? '') === 'login'
+    ? $base . '/views/pages/public/login.php'
+    : $base . '/views/pages/public/register-verifikasi.php';
 
 // Pengaturan halaman
 $pageTitle = 'VOLTARA - Verifikasi OTP';
@@ -89,7 +56,7 @@ ob_start();
         <!-- TOP NAVIGATION -->
         <div class="otp-top">
 
-            <a href="register-verifikasi.php" class="change-number">
+            <a href="<?= htmlspecialchars($backUrl) ?>" class="change-number">
                 <span>←</span>
                 GANTI NOMOR
             </a>

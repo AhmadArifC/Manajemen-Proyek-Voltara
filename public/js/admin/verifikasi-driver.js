@@ -324,8 +324,27 @@ document.addEventListener('DOMContentLoaded', function () {
 
 
     // ================================================
-    // UPDATE STATUS DRIVER
+    // UPDATE STATUS DRIVER VIA API
     // ================================================
+
+    const API = (window.VOLTARA_BASE || '') + '/api/index.php';
+
+    async function submitDriverDecision(driverId, keputusan, catatan) {
+        const res = await fetch(API + '?r=admin/review-driver', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                id_drivers: Number(driverId),
+                keputusan: keputusan,
+                catatan: catatan || ''
+            })
+        });
+        const json = await res.json();
+        if (!json.ok) {
+            throw new Error(json.message || 'Gagal memperbarui status driver.');
+        }
+        return json.data;
+    }
 
     function updateDriverStatus(row, status, label) {
 
@@ -334,22 +353,8 @@ document.addEventListener('DOMContentLoaded', function () {
         const statusElement = row.querySelector('.status-pill');
 
         if (statusElement) {
-
-            statusElement.className = 'status-pill';
-
-            if (status === 'approved') {
-                statusElement.classList.add('success');
-            }
-
-            if (status === 'revision') {
-                statusElement.classList.add('revision');
-            }
-
-            if (status === 'rejected') {
-                statusElement.classList.add('danger');
-            }
-
-            statusElement.textContent = label;
+            statusElement.className = 'status-pill ' + status;
+            statusElement.innerHTML = '<i class="fa-solid fa-circle"></i> ' + label;
             statusElement.dataset.status = status;
         }
 
@@ -357,6 +362,11 @@ document.addEventListener('DOMContentLoaded', function () {
 
         if (checkbox) {
             checkbox.checked = false;
+        }
+
+        const actionBtns = row.querySelectorAll('.approve-btn, .revision-btn, .reject-btn');
+        if (status === 'approved' || status === 'rejected') {
+            actionBtns.forEach(function (btn) { btn.remove(); });
         }
 
         updateCounters();
@@ -368,7 +378,7 @@ document.addEventListener('DOMContentLoaded', function () {
     // APPROVE DRIVER
     // ================================================
 
-    document.addEventListener('click', function (event) {
+    document.addEventListener('click', async function (event) {
 
         const button = event.target.closest('.approve-btn');
 
@@ -378,21 +388,24 @@ document.addEventListener('DOMContentLoaded', function () {
 
         if (!row) return;
 
+        const driverId = row.dataset.driverId;
         const name =
-            row.querySelector('.driver-details strong')?.textContent ||
+            row.querySelector('.driver-details strong')?.textContent.trim() ||
             'Driver';
 
         if (!confirm('Apakah kamu yakin menyetujui ' + name + '?')) {
             return;
         }
 
-        updateDriverStatus(
-            row,
-            'approved',
-            'Disetujui'
-        );
-
-        showToast(name + ' berhasil disetujui (simulasi).');
+        button.disabled = true;
+        try {
+            await submitDriverDecision(driverId, 'disetujui', '');
+            updateDriverStatus(row, 'approved', 'Disetujui');
+            showToast(name + ' berhasil disetujui & aktif sebagai Mitra Driver.');
+        } catch (err) {
+            showToast(err.message);
+            button.disabled = false;
+        }
 
     });
 
@@ -401,7 +414,7 @@ document.addEventListener('DOMContentLoaded', function () {
     // REJECT DRIVER
     // ================================================
 
-    document.addEventListener('click', function (event) {
+    document.addEventListener('click', async function (event) {
 
         const button = event.target.closest('.reject-btn');
 
@@ -411,21 +424,27 @@ document.addEventListener('DOMContentLoaded', function () {
 
         if (!row) return;
 
+        const driverId = row.dataset.driverId;
         const name =
-            row.querySelector('.driver-details strong')?.textContent ||
+            row.querySelector('.driver-details strong')?.textContent.trim() ||
             'Driver';
 
-        if (!confirm('Tolak pengajuan ' + name + '?')) {
+        const reason = prompt('Masukkan alasan penolakan untuk ' + name + ':');
+        if (reason === null) return;
+        if (!reason.trim()) {
+            showToast('Alasan penolakan wajib diisi.');
             return;
         }
 
-        updateDriverStatus(
-            row,
-            'rejected',
-            'Ditolak'
-        );
-
-        showToast('Pengajuan ' + name + ' ditolak (simulasi).');
+        button.disabled = true;
+        try {
+            await submitDriverDecision(driverId, 'ditolak', reason.trim());
+            updateDriverStatus(row, 'rejected', 'Ditolak');
+            showToast('Pengajuan ' + name + ' ditolak.');
+        } catch (err) {
+            showToast(err.message);
+            button.disabled = false;
+        }
 
     });
 
@@ -434,7 +453,7 @@ document.addEventListener('DOMContentLoaded', function () {
     // REVISI DOKUMEN
     // ================================================
 
-    document.addEventListener('click', function (event) {
+    document.addEventListener('click', async function (event) {
 
         const button = event.target.closest('.revision-btn');
 
@@ -444,8 +463,9 @@ document.addEventListener('DOMContentLoaded', function () {
 
         if (!row) return;
 
+        const driverId = row.dataset.driverId;
         const name =
-            row.querySelector('.driver-details strong')?.textContent ||
+            row.querySelector('.driver-details strong')?.textContent.trim() ||
             'Driver';
 
         const reason = prompt(
@@ -459,13 +479,15 @@ document.addEventListener('DOMContentLoaded', function () {
             return;
         }
 
-        updateDriverStatus(
-            row,
-            'revision',
-            'Butuh Revisi'
-        );
-
-        showToast('Permintaan revisi berhasil dibuat (simulasi).');
+        button.disabled = true;
+        try {
+            await submitDriverDecision(driverId, 'ditolak', reason.trim());
+            updateDriverStatus(row, 'revision', 'Perlu Cek Berkas');
+            showToast('Permintaan revisi berhasil dikirim ke driver.');
+        } catch (err) {
+            showToast(err.message);
+            button.disabled = false;
+        }
 
     });
 
@@ -478,7 +500,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     if (batchButton) {
 
-        batchButton.addEventListener('click', function () {
+        batchButton.addEventListener('click', async function () {
 
             const selected = getSelectedRows();
 
@@ -493,19 +515,21 @@ document.addEventListener('DOMContentLoaded', function () {
                 return;
             }
 
-            selected.forEach(function (row) {
+            let okCount = 0;
+            for (const row of selected) {
+                try {
+                    await submitDriverDecision(row.dataset.driverId, 'disetujui', '');
+                    updateDriverStatus(row, 'approved', 'Disetujui');
+                    okCount++;
+                } catch (err) {
+                    const name = row.querySelector('.driver-details strong')?.textContent.trim() || 'Driver';
+                    showToast(name + ': ' + err.message);
+                }
+            }
 
-                updateDriverStatus(
-                    row,
-                    'approved',
-                    'Disetujui'
-                );
-
-            });
-
-            showToast(
-                selected.length + ' driver berhasil disetujui (simulasi).'
-            );
+            if (okCount > 0) {
+                showToast(okCount + ' driver berhasil disetujui.');
+            }
         });
     }
 
@@ -702,7 +726,7 @@ document.addEventListener('click', function (event) {
 
             if (confirm('Apakah kamu yakin ingin keluar?')) {
 
-                showToast('Silakan hubungkan tombol ini ke proses logout PHP.');
+                window.location.href = 'logout.php';
 
             }
 

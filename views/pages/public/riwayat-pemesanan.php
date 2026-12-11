@@ -6,9 +6,10 @@
  * Front-end only - PHP Native
  */
 
-if (session_status() === PHP_SESSION_NONE) {
-    session_start();
-}
+require_once __DIR__ . '/../../../bootstrap.php';
+
+$user = requirePageLogin('/views/pages/public/login.php');
+setActiveMode('penumpang');
 
 $pageTitle = 'VOLTARA - Riwayat Pemesanan';
 $pageCss   = 'riwayat-pemesanan.css';

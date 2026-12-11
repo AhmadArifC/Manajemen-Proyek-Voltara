@@ -1,86 +1,84 @@
 
 <?php
+require_once __DIR__ . '/../../../bootstrap.php';
+require_once BASE_PATH . '/controllers/admin_controller.php';
+$adminUser = requireAdminPage();
+$base = BASE_URL;
+
 // ======================================================
-// VOLTARA - HALAMAN VERIFIKASI DRIVER
-// PHP NATIVE
+// VOLTARA - HALAMAN VERIFIKASI DRIVER (DATA REAL DB)
 // ======================================================
 
-$drivers = [
-    [
-        "04/18", "HG", "Hendra Gunawan", "0812-3498-1120",
-        "Toyota Innova Zenix EV", "B 1024 EV",
-        ["KTP", "SIM A", "STNK EV", "Biometrik"],
-        "98.4%", "Cocok Sempurna", "pending"
-    ],
-    [
-        "05/18", "RP", "Rizky Pratama", "0857-1129-4401",
-        "BYD M6 Electric", "L 1882 EV",
-        ["KTP", "Cek SIM", "STNK EV"],
-        "89.2%", "Cek SIM Manual", "revision"
-    ],
-    [
-        "06/18", "SA", "Siti Aminah", "0813-8820-9943",
-        "Hyundai Ioniq 5", "W 1402 EV",
-        ["KTP", "SIM A", "STNK EV", "Surat Sewa"],
-        "97.6%", "Valid Sesuai", "pending"
-    ],
-    [
-        "07/18", "BS", "Budi Santoso", "0811-9234-8812",
-        "Wuling Binguo EV", "L 1904 EV",
-        ["KTP", "SIM A", "STNK EV"],
-        "95.8%", "Siap Terbit Akun", "pending"
-    ],
-    [
-        "08/18", "AW", "Agus Wijaya", "0852-7711-2309",
-        "BYD Seal Electric", "L 1102 EV",
-        ["KTP Buram", "SIM A", "STNK EV"],
-        "78.4%", "NIK Tidak Terbaca", "revision"
-    ],
-    [
-        "09/18", "FS", "Farhan Syahputra", "0819-3324-5510",
-        "Hyundai Kona Electric", "W 1650 EV",
-        ["KTP", "SIM A", "STNK EV"],
-        "96.2%", "Cocok Akurat", "pending"
-    ],
-    [
-        "10/18", "DW", "Dimas Wahyu", "0878-4450-9911",
-        "Chery Omoda E5", "B 2045 EV",
-        ["KTP", "SIM A", "STNK Proses"],
-        "82.0%", "Cek STNK Fisik", "pending"
-    ],
-    [
-        "11/18", "NA", "Nadia Putri", "0821-7788-1122",
-        "BYD Dolphin", "L 1980 EV",
-        ["KTP", "SIM A", "STNK EV"],
-        "99.1%", "Cocok Sempurna", "approved"
-    ],
-    [
-        "12/18", "AR", "Andi Ramadhan", "0812-7788-3344",
-        "Wuling Air EV", "L 1770 EV",
-        ["KTP", "SIM A", "STNK EV"],
-        "91.5%", "Valid Sesuai", "rejected"
-    ],
-    [
-        "13/18", "DP", "Dewi Permata", "0856-7788-1122",
-        "Hyundai Kona", "W 1772 EV",
-        ["KTP", "SIM A", "STNK EV"],
-        "97.2%", "Cocok Akurat", "pending"
-    ]
-];
-
-$totalDrivers = 18;
-$totalDataTersedia = count($drivers);
+$rawDrivers = adminAllDriversForVerification();
+$drivers = [];
 
 $counts = [
-    "pending" => 0,
+    "pending"  => 0,
     "revision" => 0,
     "approved" => 0,
-    "rejected" => 0
+    "rejected" => 0,
 ];
 
-foreach ($drivers as $driver) {
-    $counts[$driver[9]]++;
+function driverInitials(string $nama): string
+{
+    $words = preg_split('/\s+/', trim($nama));
+    if (count($words) >= 2) {
+        return strtoupper(mb_substr($words[0], 0, 1) . mb_substr($words[1], 0, 1));
+    }
+    return strtoupper(mb_substr($nama ?: 'DR', 0, 2));
 }
+
+$totalDrivers = count($rawDrivers);
+
+foreach ($rawDrivers as $idx => $row) {
+    $dbStatus = $row['status_verifikasi'];
+    $hasWaitingDoc = false;
+    foreach ($row['dokumen'] as $doc) {
+        if ($doc['status'] === 'menunggu') {
+            $hasWaitingDoc = true;
+            break;
+        }
+    }
+
+    if ($dbStatus === 'disetujui') {
+        $uiStatus = 'approved';
+    } elseif ($dbStatus === 'ditolak') {
+        $uiStatus = $hasWaitingDoc ? 'revision' : 'rejected';
+    } else {
+        $uiStatus = 'pending';
+    }
+    $counts[$uiStatus]++;
+
+    $docBadges = [];
+    $labelsDoc = [
+        'ktp'            => 'KTP',
+        'sim'            => 'SIM A',
+        'stnk'           => 'STNK EV',
+        'foto_selfie'    => 'Foto',
+        'foto_kendaraan' => 'Foto EV',
+    ];
+    foreach ($row['dokumen'] as $doc) {
+        $docBadges[] = [
+            'label'  => $labelsDoc[$doc['jenis_dokumen']] ?? strtoupper($doc['jenis_dokumen']),
+            'status' => $doc['status'],
+        ];
+    }
+
+    $drivers[] = [
+        'id_drivers' => (int) $row['id_drivers'],
+        'queue'      => str_pad((string) ($idx + 1), 2, '0', STR_PAD_LEFT) . '/' . max(1, $totalDrivers),
+        'initials'   => driverInitials($row['nama'] ?: 'Driver'),
+        'nama'       => $row['nama'] ?: '(Tanpa Nama)',
+        'no_hp'      => $row['no_hp'],
+        'merek_tipe' => $row['merek_tipe'],
+        'plat_nomor' => $row['plat_nomor'],
+        'dokumen'    => $docBadges,
+        'status'     => $uiStatus,
+        'updated_at' => $row['updated_at'],
+    ];
+}
+
+$pendingBadgeCount = $counts['pending'] + $counts['revision'];
 
 function e($value) {
     return htmlspecialchars((string)$value, ENT_QUOTES, 'UTF-8');
@@ -88,7 +86,7 @@ function e($value) {
 
 function statusLabel($status) {
     $labels = [
-        "pending" => "Menunggu Persetujuan",
+        "pending"  => "Menunggu Persetujuan",
         "revision" => "Perlu Cek Berkas",
         "approved" => "Disetujui",
         "rejected" => "Ditolak"
@@ -134,7 +132,7 @@ function initialsColor($index) {
 
     <!-- CSS -->
     <link rel="stylesheet"
-          href="/public/css/admin/verifikasi-driver.css">
+          href="<?= htmlspecialchars($base) ?>/public/css/admin/verifikasi-driver.css">
 
 </head>
 
@@ -171,7 +169,7 @@ function initialsColor($index) {
                 <i class="fa-solid fa-user-check"></i>
                 Verifikasi Driver
 
-                <b class="count">18</b>
+                <b class="count"><?= $pendingBadgeCount ?></b>
 
             </a>
 
@@ -183,7 +181,7 @@ function initialsColor($index) {
                 <i class="fa-solid fa-users"></i>
                 Daftar Driver
 
-                <b class="count">18</b>
+                <b class="count"><?= $counts['approved'] ?></b>
 
             </a>
 
@@ -260,8 +258,8 @@ function initialsColor($index) {
                 <div class="profile">
 
                     <div>
-                        <strong>Firandita Yunia R.</strong>
-                        <small>Super Admin</small>
+                        <strong><?= e($adminUser['name'] ?: 'Admin Voltara') ?></strong>
+                        <small>Admin Panel</small>
                     </div>
 
                     <div class="avatar-admin">
@@ -622,7 +620,7 @@ function initialsColor($index) {
 
                                 <th>KELENGKAPAN DOKUMEN</th>
 
-                                <th>SKOR AI OCR</th>
+                                <th>TERAKHIR DIUBAH</th>
 
                                 <th>STATUS</th>
 
@@ -637,7 +635,7 @@ function initialsColor($index) {
 
                             <?php foreach ($drivers as $index => $d): ?>
 
-                            <tr data-status="<?= e($d[9]) ?>">
+                            <tr data-status="<?= e($d['status']) ?>" data-driver-id="<?= (int) $d['id_drivers'] ?>">
 
                                 <!-- CHECKBOX -->
 
@@ -654,7 +652,7 @@ function initialsColor($index) {
                                 <td>
 
                                     <strong class="queue-number">
-                                        <?= e($d[0]) ?>
+                                        <?= e($d['queue']) ?>
                                     </strong>
 
                                 </td>
@@ -667,22 +665,22 @@ function initialsColor($index) {
                                     <div class="driver-cell">
 
                                         <span class="initials <?= e(initialsColor($index)) ?>">
-                                            <?= e($d[1]) ?>
+                                            <?= e($d['initials']) ?>
                                         </span>
 
                                         <div class="driver-details">
 
                                             <strong>
-                                                <?= e($d[2]) ?>
+                                                <?= e($d['nama']) ?>
                                             </strong>
 
                                             <small>
                                                 <i class="fa-solid fa-phone"></i>
-                                                <?= e($d[3]) ?>
+                                                <?= e($d['no_hp']) ?>
                                             </small>
 
                                             <small class="submitted-time">
-                                                Diajukan <?= 14 + ($index * 7) ?> mnt lalu
+                                                ID Driver #<?= (int) $d['id_drivers'] ?>
                                             </small>
 
                                         </div>
@@ -699,11 +697,11 @@ function initialsColor($index) {
                                     <div class="vehicle-info">
 
                                         <strong>
-                                            <?= e($d[4]) ?>
+                                            <?= e($d['merek_tipe']) ?>
                                         </strong>
 
                                         <span class="plate">
-                                            <?= e($d[5]) ?>
+                                            <?= e($d['plat_nomor']) ?>
                                             <i class="fa-solid fa-bolt"></i>
                                         </span>
 
@@ -718,56 +716,45 @@ function initialsColor($index) {
 
                                     <div class="document-list">
 
-                                        <?php foreach ($d[6] as $document): ?>
-
-                                            <?php
-                                            $isBad = stripos($document, 'buram') !== false;
-                                            $isWarning = stripos($document, 'cek') !== false
-                                                || stripos($document, 'proses') !== false
-                                                || stripos($document, 'sewa') !== false;
-                                            ?>
-
-                                            <span class="doc-tag <?= $isBad ? 'doc-danger' : ($isWarning ? 'doc-warning' : 'doc-ok') ?>">
-
-                                                <?php if ($isBad): ?>
-
-                                                    <i class="fa-solid fa-xmark"></i>
-
-                                                <?php elseif ($isWarning): ?>
-
-                                                    <i class="fa-solid fa-triangle-exclamation"></i>
-
-                                                <?php else: ?>
-
-                                                    <i class="fa-solid fa-check"></i>
-
-                                                <?php endif; ?>
-
-                                                <?= e($document) ?>
-
+                                        <?php if (empty($d['dokumen'])): ?>
+                                            <span class="doc-tag doc-warning">
+                                                <i class="fa-solid fa-triangle-exclamation"></i>
+                                                Belum unggah dokumen
                                             </span>
-
-                                        <?php endforeach; ?>
+                                        <?php else: ?>
+                                            <?php foreach ($d['dokumen'] as $doc): ?>
+                                                <?php
+                                                $isBad = $doc['status'] === 'ditolak';
+                                                $isWarning = $doc['status'] === 'menunggu';
+                                                ?>
+                                                <span class="doc-tag <?= $isBad ? 'doc-danger' : ($isWarning ? 'doc-warning' : 'doc-ok') ?>">
+                                                    <?php if ($isBad): ?>
+                                                        <i class="fa-solid fa-xmark"></i>
+                                                    <?php elseif ($isWarning): ?>
+                                                        <i class="fa-solid fa-clock"></i>
+                                                    <?php else: ?>
+                                                        <i class="fa-solid fa-check"></i>
+                                                    <?php endif; ?>
+                                                    <?= e($doc['label']) ?>
+                                                </span>
+                                            <?php endforeach; ?>
+                                        <?php endif; ?>
 
                                     </div>
 
                                 </td>
 
 
-                                <!-- AI OCR -->
+                                <!-- WAKTU UPDATE -->
 
                                 <td>
 
-                                    <div class="ocr-score <?= (float)$d[7] >= 95 ? 'score-good' : ((float)$d[7] >= 85 ? 'score-medium' : 'score-low') ?>">
-
-                                        <i class="fa-solid fa-wand-magic-sparkles"></i>
-
-                                        <?= e($d[7]) ?>
-
+                                    <div class="ocr-score score-good">
+                                        <?= e(date('d M Y', strtotime($d['updated_at']))) ?>
                                     </div>
 
                                     <small class="ocr-description">
-                                        <?= e($d[8]) ?>
+                                        <?= e(date('H:i', strtotime($d['updated_at']))) ?> WIB
                                     </small>
 
                                 </td>
@@ -777,12 +764,12 @@ function initialsColor($index) {
 
                                 <td>
 
-                                    <span class="status-pill <?= e($d[9]) ?>"
-                                          data-status="<?= e($d[9]) ?>">
+                                    <span class="status-pill <?= e($d['status']) ?>"
+                                          data-status="<?= e($d['status']) ?>">
 
                                         <i class="fa-solid fa-circle"></i>
 
-                                        <?= e(statusLabel($d[9])) ?>
+                                        <?= e(statusLabel($d['status'])) ?>
 
                                     </span>
 
@@ -795,7 +782,7 @@ function initialsColor($index) {
 
                                     <div class="actions">
 
-                                        <a href="detail-verifikasi-driver.php?id=<?= urlencode($d[0]) ?>"
+                                        <a href="detail-verifikasi-driver.php?id=<?= (int) $d['id_drivers'] ?>"
    class="btn-muted detail-btn">
 
     <i class="fa-regular fa-eye"></i>
@@ -803,7 +790,7 @@ function initialsColor($index) {
 
 </a>
 
-                                        <?php if ($d[9] !== 'approved' && $d[9] !== 'rejected'): ?>
+                                        <?php if ($d['status'] !== 'approved' && $d['status'] !== 'rejected'): ?>
 
                                             <button type="button"
                                                     class="btn-dark approve-btn"
@@ -974,7 +961,10 @@ function initialsColor($index) {
 
 <!-- JAVASCRIPT -->
 
-<script src="/public/js/admin/verifikasi-driver.js"></script>
+<script>
+    window.VOLTARA_BASE = <?= json_encode($base, JSON_UNESCAPED_SLASHES) ?>;
+</script>
+<script src="<?= htmlspecialchars($base) ?>/public/js/admin/verifikasi-driver.js"></script>
 
 </body>
 </html>

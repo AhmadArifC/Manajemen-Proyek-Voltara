@@ -1,21 +1,21 @@
 
 <?php
+require_once __DIR__ . '/../../bootstrap.php';
 
-if (session_status() === PHP_SESSION_NONE) {
-    session_start();
-}
-
-// Path dasar aplikasi
-$base = '/voltara-app';
+$base = BASE_URL;
 
 // Proses logout
 if (isset($_GET['logout'])) {
-    $_SESSION = [];
-    session_destroy();
-
+    logoutUser();
     header('Location: ' . $base . '/views/pages/landing.php');
     exit;
 }
+
+if (currentUser()) {
+    setActiveMode('penumpang');
+}
+
+$loggedInUser = currentUser();
 
 $pageTitle  = "VOLTARA - Perjalanan Ramah Lingkungan";
 $pageCss    = "landing.css";
@@ -114,8 +114,8 @@ ob_start();
             lonjakan biaya, bayar tunai setelah sampai.
         </p>
 
-        <a href="<?= $base ?>/views/pages/public/login.php" class="hero-button">
-            Masuk untuk Pesan
+        <a href="<?= $loggedInUser ? $base . '/views/pages/public/pesan-kendaraan.php' : $base . '/views/pages/public/login.php' ?>" class="hero-button">
+            <?= $loggedInUser ? 'Pesan Sekarang' : 'Masuk untuk Pesan' ?>
         </a>
 
         <div class="hero-stats">
@@ -450,11 +450,11 @@ ob_start();
 
     <div class="cta-buttons">
 
-        <a href="<?= $base ?>/views/pages/public/login.php" class="cta-primary">
+        <a href="<?= $loggedInUser ? $base . '/views/pages/public/pesan-kendaraan.php' : $base . '/views/pages/public/login.php' ?>" class="cta-primary">
             Pesan Perjalanan
         </a>
 
-        <a href="<?= $base ?>/views/pages/driver/driver.php" class="cta-secondary">
+        <a href="<?= $loggedInUser ? $base . '/views/pages/driver/driver.php' : $base . '/views/pages/driver/driver-daftar.php' ?>" class="cta-secondary">
             Daftar Mitra Driver
         </a>
 

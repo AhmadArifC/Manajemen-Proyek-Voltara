@@ -5,7 +5,16 @@
 date_default_timezone_set('Asia/Jakarta');
 
 define('BASE_PATH', __DIR__);
-define('BASE_URL', '/voltara-app');   // samakan dengan nama folder di htdocs
+
+$scriptName   = str_replace('\\', '/', $_SERVER['SCRIPT_NAME'] ?? '');
+$detectedBase = '';
+if (preg_match('#^(.*?)/(views|api)/#', $scriptName, $matches)) {
+    $detectedBase = $matches[1];
+} elseif ($scriptName !== '' && substr($scriptName, -10) === '/index.php') {
+    $dir = rtrim(dirname($scriptName), '/\\');
+    $detectedBase = ($dir === '/' || $dir === '.') ? '' : $dir;
+}
+define('BASE_URL', $detectedBase);
 
 if (session_status() === PHP_SESSION_NONE) {
     session_set_cookie_params([

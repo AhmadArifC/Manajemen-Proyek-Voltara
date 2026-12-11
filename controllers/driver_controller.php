@@ -286,12 +286,13 @@ function driverNearbyOrders(array $in): array
                 (SELECT o.harga_tawar FROM penawaran o WHERE o.id_pesanan = p.id_pesanan AND o.id_drivers = ? LIMIT 1) AS tawaran_saya
          FROM pesanan p
          WHERE p.status IN (\'mencari\', \'menawar\')
+           AND p.id_penumpang <> ?
            AND p.jemput_lat BETWEEN ? AND ?
            AND p.jemput_lng BETWEEN ? AND ?
          ORDER BY p.created_at DESC
          LIMIT 100'
     );
-    $s->execute([$driver['id_drivers'], $lat - $dLat, $lat + $dLat, $lng - $dLng, $lng + $dLng]);
+    $s->execute([$driver['id_drivers'], $user['id'], $lat - $dLat, $lat + $dLat, $lng - $dLng, $lng + $dLng]);
 
     $orders = [];
     foreach ($s->fetchAll() as $row) {
@@ -326,6 +327,9 @@ function driverSubmitOffer(array $in): array
 
         if (!$order || !in_array($order['status'], ['mencari', 'menawar'], true)) {
             throw new ApiException('Pesanan sudah tidak tersedia.', 409);
+        }
+        if ((int) $order['id_penumpang'] === (int) $user['id']) {
+            throw new ApiException('Kamu tidak bisa menawar pesanan milikmu sendiri.', 403);
         }
         if (driverIsBusy($pdo, (int) $driver['id_drivers'])) {
             throw new ApiException('Selesaikan pesananmu yang sedang berjalan dulu.', 409);

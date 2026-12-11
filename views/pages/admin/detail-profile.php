@@ -1,5 +1,9 @@
 
 <?php
+require_once __DIR__ . '/../../../bootstrap.php';
+$adminUser = requireAdminPage();
+$base = BASE_URL;
+
 // ======================================================
 // VOLTARA - DETAIL PROFILE DRIVER
 // PHP NATIVE - FRONTEND
@@ -144,7 +148,7 @@ function activeMenu($file, $currentPage) {
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 
     <!-- CSS -->
-    <link rel="stylesheet" href="/public/css/admin/detail-profile.css">
+    <link rel="stylesheet" href="<?= htmlspecialchars($base) ?>/public/css/admin/detail-profile.css">
 </head>
 
 <body>
@@ -666,7 +670,7 @@ function activeMenu($file, $currentPage) {
 
 
 <!-- JAVASCRIPT -->
-<script src="/public/js/admin/detail-profile.js"></script>
+<script src="<?= htmlspecialchars($base) ?>/public/js/admin/detail-profile.js"></script>
 
 </body>
 </html>

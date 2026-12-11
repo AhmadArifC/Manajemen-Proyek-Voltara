@@ -63,7 +63,7 @@ document.addEventListener("DOMContentLoaded", function () {
   });
 
   // Countdown kirim ulang OTP
-  const API = "/voltara-app/api/index.php";
+  const API = (window.VOLTARA_BASE || "") + "/api/index.php";
   const countdown = document.getElementById("countdown");
   const resendButton = document.getElementById("resendOtp");
   let timer = null;

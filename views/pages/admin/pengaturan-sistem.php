@@ -1,6 +1,8 @@
 
 <?php
-session_start();
+require_once __DIR__ . '/../../../bootstrap.php';
+$adminUser = requireAdminPage();
+$base = BASE_URL;
 
 /*
 |--------------------------------------------------------------------------
@@ -158,7 +160,7 @@ function e($value) {
 
     <title>Pengaturan Sistem - VOLTARA Admin</title>
 
-    <link rel="stylesheet" href="/public/css/admin/pengaturan-sistem.css">
+    <link rel="stylesheet" href="<?= htmlspecialchars($base) ?>/public/css/admin/pengaturan-sistem.css">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -954,7 +956,7 @@ function e($value) {
     window.VOLTARA_CSRF = <?= json_encode($_SESSION['volt_csrf']) ?>;
 </script>
 
-<script src="pengaturan-sistem.js"></script>
+<script src="<?= htmlspecialchars($base) ?>/public/js/admin/pengaturan-sistem.js"></script>
 
 </body>
 </html>

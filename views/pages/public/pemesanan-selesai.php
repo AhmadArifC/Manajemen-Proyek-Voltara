@@ -1,7 +1,8 @@
 <?php
-if (session_status() === PHP_SESSION_NONE) {
-    session_start();
-}
+require_once __DIR__ . '/../../../bootstrap.php';
+
+$user = requirePageLogin('/views/pages/public/login.php');
+setActiveMode('penumpang');
 
 $pageTitle  = 'VOLTARA - Pemesanan Selesai';
 $pageCss    = 'pemesanan-selesai.css';
@@ -11,8 +12,6 @@ $activePage = 'pesan';
 $showHeader = true;
 $showFooter = true;
 $includeMap = false;
-
-$user = $_SESSION['user'] ?? null;
 
 $passengerName = htmlspecialchars(
     $user['name'] ?? 'Dimas Pratama',

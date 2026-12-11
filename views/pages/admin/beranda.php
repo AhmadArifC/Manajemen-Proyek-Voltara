@@ -1,4 +1,8 @@
 <?php
+require_once __DIR__ . '/../../../bootstrap.php';
+$adminUser = requireAdminPage();
+$base = BASE_URL;
+
 // VOLTARA Admin Dashboard - PHP Native
 $drivers = [
   ["HG","Hendra Gunawan","Surabaya Selatan • 0812-3498-1120","B 1024 EV","Innova Zenix","ok","ok","ok"],
@@ -21,7 +25,7 @@ $transactions = [
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/public/css/admin/beranda.css">
+  <link rel="stylesheet" href="<?= htmlspecialchars($base) ?>/public/css/admin/beranda.css">
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <link rel="stylesheet"
 href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
@@ -112,7 +116,7 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
       <div class="search-box"><i class="fa-solid fa-magnifying-glass"></i><input type="search" id="globalSearch" placeholder="Cari driver, ID trip, atau plat EV..."></div>
       <div class="top-actions">
         <button class="icon-button notification" aria-label="Notifikasi"><i class="fa-regular fa-bell"></i><span></span></button>
-        <div class="profile"><div><strong>Firandita Yunia R.</strong><small>Super Admin</small></div><div class="avatar-admin"><i class="fa-solid fa-user"></i></div></div>
+        <div class="profile"><div><strong><?= htmlspecialchars($adminUser['name'] ?: 'Admin') ?></strong><small>Admin Panel</small></div><div class="avatar-admin"><i class="fa-solid fa-user"></i></div></div>
       </div>
     </header>
 
@@ -152,7 +156,7 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
           <tr><td><div class="driver-cell"><span class="initials"><?= htmlspecialchars($d[0]) ?></span><div><strong><?= htmlspecialchars($d[1]) ?></strong><small><?= htmlspecialchars($d[2]) ?></small></div></div></td><td><span class="plate"><?= htmlspecialchars($d[3]) ?></span></td><td><?= htmlspecialchars($d[4]) ?></td><td><div class="doc-tags"><span class="doc ok"><i class="fa-solid fa-check"></i> KTP</span><span class="doc <?= $d[6] ?>"><i class="fa-solid <?= $d[6] === 'warn' ? 'fa-triangle-exclamation' : 'fa-check' ?>"></i> SIM A</span><span class="doc <?= $d[7] ?>"><i class="fa-solid fa-check"></i> STNK</span></div></td><td><div class="actions"><button class="btn-muted reject-btn">Tolak</button><button class="btn-dark approve-btn">Setujui</button></div></td></tr>
         <?php endforeach; ?>
         </tbody></table></div>
-        <div class="table-footer"><span>Menampilkan 3 dari 18 akun driver yang perlu verifikasi</span><a href="#">Lihat Semua Antrean Verifikasi <i class="fa-solid fa-arrow-right"></i></a></div>
+        <div class="table-footer"><span>Menampilkan 3 dari 18 akun driver yang perlu verifikasi</span><a href="verifikasi-driver.php">Lihat Semua Antrean Verifikasi <i class="fa-solid fa-arrow-right"></i></a></div>
       </section>
 
       <section class="panel table-panel finance-panel">
@@ -162,13 +166,13 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
           <tr><td><strong class="trip-id"><?= htmlspecialchars($t[0]) ?></strong></td><td><strong><?= htmlspecialchars($t[1]) ?></strong><small class="sub-cell"><?= htmlspecialchars($t[2]) ?></small></td><td><?= htmlspecialchars($t[3]) ?></td><td class="amount"><?= htmlspecialchars($t[4]) ?></td><td class="align-right"><span class="cash-status <?= $t[6] ?>"><?= $t[6] === 'paid' ? '● ' : '● ' ?><?= htmlspecialchars($t[5]) ?></span></td></tr>
         <?php endforeach; ?>
         </tbody></table></div>
-        <div class="table-footer"><span>Total 1.240 transaksi tercatat hari ini</span><a href="#">Lihat Seluruh Riwayat Transaksi <i class="fa-solid fa-arrow-right"></i></a></div>
+        <div class="table-footer"><span>Total 1.240 transaksi tercatat hari ini</span><a href="keuangan.php">Lihat Seluruh Riwayat Transaksi <i class="fa-solid fa-arrow-right"></i></a></div>
       </section>
     </section>
     <footer class="footer"><div><strong class="footer-brand">VOLTARA <span>CLEAN JALANNYA</span></strong><p>Kemitraan adil 100% listrik dengan kepastian penghasilan tanpa<br class="desktop-only"> potongan komisi tersembunyi.</p></div><strong class="footer-promise">JAMINAN KEMITRAAN ADIL &<br> TRANSPARAN</strong><span class="copyright">© 2024 VOLTARA Clean Mobility.<br>All rights reserved.</span></footer>
   </main>
 </div>
 <div class="toast" id="toast"></div>
-<script src="/public/js/admin/beranda.js"></script>
+<script src="<?= htmlspecialchars($base) ?>/public/js/admin/beranda.js"></script>
 </body>
 </html>

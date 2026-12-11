@@ -83,17 +83,21 @@ function authClearPending(): void
         $_SESSION['pending_phone'],
         $_SESSION['pending_role'],
         $_SESSION['otp_method'],
-        $_SESSION['otp_verified']
+        $_SESSION['otp_verified'],
+        $_SESSION['otp_origin']
     );
 }
 
 // ---------- Endpoint ----------
 
-/** POST. Input: mode (login|register), country_code, phone, otp_method, account_type, require_role (opsional). */
+/** POST. Input: mode (login|register), country_code, phone, otp_method, account_type, origin (opsional). */
 function authRequestOtp(array $in): array
 {
     $mode   = ($in['mode'] ?? 'login') === 'register' ? 'register' : 'login';
     $method = in_array($in['otp_method'] ?? '', ['whatsapp', 'sms'], true) ? $in['otp_method'] : 'whatsapp';
+    $origin = in_array($in['origin'] ?? '', ['login', 'register', 'driver_login', 'driver_register'], true)
+        ? $in['origin']
+        : $mode;
 
     $cc = preg_replace('/\D/', '', inputString($in, 'country_code', 6));
     $cc = $cc !== '' ? $cc : '62';
@@ -107,10 +111,6 @@ function authRequestOtp(array $in): array
         }
         if ($user['role'] === 'admin') {
             throw new ApiException('Akun admin masuk lewat email dan kata sandi.', 403);
-        }
-        // Opsional: halaman khusus driver meminta nomor harus akun driver.
-        if (!empty($in['require_role']) && $user['role'] !== $in['require_role']) {
-            throw new ApiException('Nomor ini tidak terdaftar sebagai ' . $in['require_role'] . '.', 403);
         }
     } else {
         if ($user && $user['nama'] !== '') {
@@ -136,6 +136,7 @@ function authRequestOtp(array $in): array
     $_SESSION['pending_phone']   = '+' . $cc . ' ' . substr($phone, strlen($cc));
     $_SESSION['pending_role']    = $user['role'];
     $_SESSION['otp_method']      = $method;
+    $_SESSION['otp_origin']      = $origin;
 
     return [
         'message'  => 'Kode OTP sudah dikirim.',
@@ -217,8 +218,24 @@ function authVerifyOtp(array $in): array
         return ['next' => 'register-profile'];
     }
 
-    loginUser($user);
+    $origin        = $_SESSION['otp_origin'] ?? 'login';
+    $driver        = authDriverSummary((int) $user['id_users']);
+    $isDriverLogin = in_array($origin, ['driver_login', 'driver_register'], true)
+        || $user['role'] === 'driver';
+
+    loginUser($user, $isDriverLogin ? 'driver' : 'penumpang');
     authClearPending();
+
+    if ($isDriverLogin) {
+        if (!$driver) {
+            return ['next' => 'driver-berkas'];
+        }
+        if ($driver['status_verifikasi'] !== 'disetujui') {
+            return ['next' => 'driver-aktivasi'];
+        }
+        return ['next' => 'driver-dashboard'];
+    }
+
     return ['next' => 'landing'];
 }
 
@@ -286,7 +303,7 @@ function authAdminLogin(array $in): array
 
     unset($_SESSION['admin_fails']);
     loginUser($admin);
-    return ['next' => 'landing'];
+    return ['next' => 'admin-beranda'];
 }
 
 function authLogout(array $in): array
@@ -298,4 +315,57 @@ function authLogout(array $in): array
 function authMe(array $in): array
 {
     return ['user' => currentUser()];
+}
+
+/** POST multipart/JSON. Input: name, email (opsional), quiet_ride, file avatar (opsional). */
+function authUpdateProfile(array $in, array $files = []): array
+{
+    $sessionUser = requireLogin();
+    $userId = (int) $sessionUser['id'];
+
+    $name = inputString($in, 'name', 100);
+    if (mb_strlen($name) < 2) {
+        throw new ApiException('Nama minimal 2 karakter.', 422);
+    }
+
+    $emailRaw = inputString($in, 'email', 100);
+    $email = $emailRaw !== '' ? $emailRaw : null;
+    if ($email !== null && !filter_var($email, FILTER_VALIDATE_EMAIL)) {
+        throw new ApiException('Format alamat email tidak valid.', 422);
+    }
+
+    $quiet = empty($in['quiet_ride']) ? 0 : 1;
+
+    $currentRow = authFindUserById($userId);
+    if (!$currentRow) {
+        throw new ApiException('Akun tidak ditemukan.', 404);
+    }
+
+    $foto = null;
+    $avatar = $files['avatar'] ?? null;
+    if ($avatar && ($avatar['error'] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_NO_FILE) {
+        $foto = saveUploadedImage($avatar, 'avatar', 'user' . $userId);
+    }
+
+    try {
+        db()->prepare(
+            'UPDATE users
+             SET nama = ?, email = ?, quiet_ride = ?, foto = COALESCE(?, foto)
+             WHERE id_users = ?'
+        )->execute([$name, $email, $quiet, $foto, $userId]);
+    } catch (PDOException $e) {
+        if ($e->getCode() === '23000') {
+            throw new ApiException('Alamat email ini sudah digunakan akun lain.', 409);
+        }
+        throw $e;
+    }
+
+    if ($foto && !empty($currentRow['foto'])) {
+        deleteStoredFile($currentRow['foto']);
+    }
+
+    $updated = authFindUserById($userId);
+    loginUser($updated, $sessionUser['active_mode'] ?? null);
+
+    return ['user' => currentUser(), 'message' => 'Profil berhasil diperbarui.'];
 }

@@ -2,40 +2,34 @@
 <?php
 
 require_once __DIR__ . '/../../../bootstrap.php';
-
-if (session_status() === PHP_SESSION_NONE) {
-    session_start();
-}
+require_once BASE_PATH . '/controllers/auth_controller.php';
 
 $base = BASE_URL;
 
+// Jika sudah login, arahkan ke halaman semestinya
+if ($loggedUser = currentUser()) {
+    $dest = ($loggedUser['role'] ?? '') === 'admin'
+        ? '/views/pages/admin/beranda.php'
+        : '/views/pages/landing.php';
+    header('Location: ' . $base . $dest);
+    exit;
+}
+
 // Proses tombol Lanjutkan & Kirim OTP
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-
-    $countryCode = $_POST['country_code'] ?? '+62';
-    $phone = preg_replace('/\D/', '', $_POST['phone'] ?? '');
-    $otpMethod = $_POST['otp_method'] ?? 'whatsapp';
-
-    // Validasi nomor HP
-    if ($phone === '') {
-        $_SESSION['error'] = 'Nomor HP wajib diisi.';
+    try {
+        authRequestOtp([
+            'mode'         => 'login',
+            'origin'       => 'login',
+            'country_code' => $_POST['country_code'] ?? '+62',
+            'phone'        => $_POST['phone'] ?? '',
+            'otp_method'   => $_POST['otp_method'] ?? 'whatsapp',
+        ]);
+        header('Location: ' . $base . '/views/pages/public/verifikasi-otp.php');
+    } catch (ApiException $e) {
+        $_SESSION['error'] = $e->getMessage();
         header('Location: ' . $base . '/views/pages/public/login.php');
-        exit;
     }
-
-    // Validasi metode OTP
-    if (!in_array($otpMethod, ['whatsapp', 'sms'], true)) {
-        $otpMethod = 'whatsapp';
-    }
-
-    // Simpan data sementara tanpa database
-    $_SESSION['pending_phone'] = $countryCode . ' ' . $phone;
-    $_SESSION['otp_method'] = $otpMethod;
-    $_SESSION['otp_mode'] = 'login';
-    $_SESSION['otp_verified'] = false;
-
-    // Pindah ke halaman verifikasi OTP
-    header('Location: ' . $base . '/views/pages/public/verifikasi-otp.php');
     exit;
 }
 
@@ -334,9 +328,8 @@ ob_start();
 
                     <p>
                         <strong>Belum punya akun?</strong>
-                        Cukup masukkan nomor HP di atas,
-                        akun barumu akan otomatis dibuat setelah
-                        verifikasi kode OTP.
+                        <a href="<?= $base ?>/views/pages/public/register-verifikasi.php">Daftar sekarang</a>
+                        untuk membuat akun baru via OTP.
                     </p>
 
                     <p>

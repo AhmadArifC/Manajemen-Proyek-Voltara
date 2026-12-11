@@ -7,29 +7,17 @@
 
 require_once __DIR__ . '/../../../bootstrap.php';
 
-if (session_status() === PHP_SESSION_NONE) {
-    session_start();
-}
-
 $base = BASE_URL;
 
 // ========================================
-// HALAMAN KHUSUS DRIVER
+// HALAMAN KHUSUS DRIVER TERVERIFIKASI
 // ========================================
 
-if (
-    empty($_SESSION['user']) ||
-    ($_SESSION['user']['role'] ?? '') !== 'driver'
-) {
-    header('Location: ' . $base . '/views/pages/driver/driver-daftar.php');
-    exit;
-}
+$user = requireDriverPage(true);
 
-$user = $_SESSION['user'];
-
-$driverName = $user['name'] ?? 'Pak Hendra Gunawan';
-$vehicleName = $_SESSION['driver_vehicle_name'] ?? 'Innova Zenix EV';
-$vehiclePlate = $_SESSION['driver_plate'] ?? 'B 1928 VOL';
+$driverName = $user['name'] ?: 'Mitra Driver';
+$vehicleName = $user['vehicle_name'] ?: 'EV';
+$vehiclePlate = $user['vehicle_plate'] ?: '-';
 
 $driverInitial = strtoupper(substr($driverName, 0, 1));
 
@@ -156,7 +144,7 @@ ob_start();
     <aside class="db-sidebar" id="dbSidebar">
 
         <a
-            href="<?= htmlspecialchars($base) ?>/views/pages/public/landing.php"
+            href="<?= htmlspecialchars($base) ?>/views/pages/landing.php"
             class="db-logo"
         >
             VOLT<span>ARA</span>
@@ -189,7 +177,7 @@ ob_start();
             </a>
 
             <a
-                href="<?= htmlspecialchars($base) ?>/views/pages/driver/driver-dashboard.php"
+                href="<?= htmlspecialchars($base) ?>/views/pages/landing.php"
                 class="db-mode-link"
             >
                 Mode Penumpang

@@ -6,29 +6,14 @@
 
 require_once __DIR__ . '/../../../bootstrap.php';
 
-if (session_status() === PHP_SESSION_NONE) {
-    session_start();
-}
-
 $base = BASE_URL;
 
-// HANYA DRIVER YANG BOLEH MEMBUKA DASHBOARD
-if (
-    empty($_SESSION['user']) ||
-    ($_SESSION['user']['role'] ?? '') !== 'driver'
-) {
-    header('Location: ' . $base . '/views/pages/driver/driver-daftar.php');
-    exit;
-}
+// HANYA DRIVER YANG SUDAH DISETUJUI YANG BOLEH MEMBUKA DASHBOARD
+$user = requireDriverPage(true);
 
-$user = $_SESSION['user'];
-
-$driverName = $user['name'] ?? 'Pak Hendra Gunawan';
-$vehicleName = $_SESSION['driver_vehicle_name']
-    ?? ($user['vehicle_name'] ?? 'Innova Zenix EV');
-
-$vehiclePlate = $_SESSION['driver_plate']
-    ?? ($user['vehicle_plate'] ?? 'B 1928 VOL');
+$driverName = $user['name'] ?: 'Mitra Driver';
+$vehicleName = $user['vehicle_name'] ?: 'EV';
+$vehiclePlate = $user['vehicle_plate'] ?: '-';
 
 $initials = 'HG';
 $words = preg_split('/\s+/', trim($driverName));
@@ -135,17 +120,17 @@ ob_start();
 
         <nav class="dd-sidebar-nav">
 
-            <a href="#orderan" class="dd-side-link active">
+            <a href="<?= htmlspecialchars($base) ?>/views/pages/driver/driver-dashboard.php" class="dd-side-link active">
                 <span class="dd-side-icon">◎</span>
                 <span>Orderan Aktif</span>
             </a>
 
-            <a href="#pendapatan" class="dd-side-link">
+            <a href="<?= htmlspecialchars($base) ?>/views/pages/driver/driver-pendapatan.php" class="dd-side-link">
                 <span class="dd-side-icon">▣</span>
                 <span>Pendapatan & Tunai</span>
             </a>
 
-            <a href="#bantuan" class="dd-side-link">
+            <a href="<?= htmlspecialchars($base) ?>/views/pages/driver/driver-bantuan.php" class="dd-side-link">
                 <span class="dd-side-icon">◉</span>
                 <span>Bantuan Mitra</span>
             </a>
@@ -485,7 +470,7 @@ ob_start();
                     </p>
                 </div>
 
-                <a href="<?= htmlspecialchars($base) ?>/views/pages/driver/driver.php"
+                <a href="<?= htmlspecialchars($base) ?>/views/pages/driver/driver-pendapatan.php"
                    class="dd-history-button">
                     Buka Halaman Riwayat Perjalanan Penuh →
                 </a>

@@ -1,5 +1,9 @@
 
 <?php
+require_once __DIR__ . '/../../../bootstrap.php';
+$adminUser = requireAdminPage();
+$base = BASE_URL;
+
 // ======================================================
 // VOLTARA - DAFTAR DRIVER AKTIF
 // PHP NATIVE
@@ -113,7 +117,7 @@ $statusLabels = [
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 
-    <link rel="stylesheet" href="/public/css/admin/daftar-driver.css">
+    <link rel="stylesheet" href="<?= htmlspecialchars($base) ?>/public/css/admin/daftar-driver.css">
 </head>
 
 <body>
@@ -553,7 +557,7 @@ $statusLabels = [
 
 <div class="toast" id="toast"></div>
 
-<script src="/public/js/admin/daftar-driver.js"></script>
+<script src="<?= htmlspecialchars($base) ?>/public/js/admin/daftar-driver.js"></script>
 
 </body>
 </html>

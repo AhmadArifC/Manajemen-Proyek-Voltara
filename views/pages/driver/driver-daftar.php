@@ -2,12 +2,28 @@
 <?php
 
 require_once __DIR__ . '/../../../bootstrap.php';
-
-if (session_status() === PHP_SESSION_NONE) {
-    session_start();
-}
+require_once BASE_PATH . '/controllers/auth_controller.php';
 
 $base = BASE_URL;
+
+// Jika sudah login, langsung arahkan ke tahap berkas/aktivasi/dashboard
+if ($loggedUser = refreshCurrentUser()) {
+    if (($loggedUser['role'] ?? '') === 'admin') {
+        header('Location: ' . $base . '/views/pages/admin/beranda.php');
+        exit;
+    }
+    if (!$loggedUser['is_driver']) {
+        header('Location: ' . $base . '/views/pages/driver/driver-berkas.php');
+        exit;
+    }
+    if ($loggedUser['driver_status'] !== 'disetujui') {
+        header('Location: ' . $base . '/views/pages/driver/driver-aktivasi.php');
+        exit;
+    }
+    setActiveMode('driver');
+    header('Location: ' . $base . '/views/pages/driver/driver-dashboard.php');
+    exit;
+}
 
 $error = $_SESSION['driver_error'] ?? '';
 unset($_SESSION['driver_error']);
@@ -35,34 +51,39 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $error = 'Metode OTP tidak valid.';
     }
 
-    if ($error !== '') {
-        $_SESSION['driver_error'] = $error;
-        $_SESSION['driver_name'] = $name;
-        $_SESSION['driver_city'] = $city;
-        $_SESSION['driver_phone_input'] = $phone;
-        $_SESSION['driver_otp_method'] = $method;
-
-        header('Location: ' . $base . '/views/pages/driver/driver-daftar.php');
-        exit;
-    }
-
-    // SIMPAN DATA SEMENTARA
     $_SESSION['driver_name'] = $name;
     $_SESSION['driver_city'] = $city;
     $_SESSION['driver_phone_input'] = $phone;
-    $_SESSION['driver_phone'] = '+62 ' . $phone;
     $_SESSION['driver_otp_method'] = $method;
-    $_SESSION['driver_otp_verified'] = false;
 
-    // ARAHKAN KE HALAMAN OTP YANG SUDAH ADA
-    header('Location: ' . $base . '/views/pages/driver/driver-verifikasi.php');
+    if ($error === '') {
+        try {
+            authRequestOtp([
+                'mode'         => 'register',
+                'origin'       => 'driver_register',
+                'country_code' => '+62',
+                'phone'        => $phone,
+                'otp_method'   => $method,
+                'account_type' => 'driver',
+            ]);
+            header('Location: ' . $base . '/views/pages/driver/driver-verifikasi.php');
+            exit;
+        } catch (ApiException $e) {
+            $error = $e->status === 409
+                ? 'Nomor ini sudah terdaftar di VOLTARA. Silakan masuk lewat Login Driver untuk mengaktifkan Mode Pengemudi.'
+                : $e->getMessage();
+        }
+    }
+
+    $_SESSION['driver_error'] = $error;
+    header('Location: ' . $base . '/views/pages/driver/driver-daftar.php');
     exit;
 }
 
 // PENGATURAN LAYOUT
 $pageTitle = 'VOLTARA - Pendaftaran Mitra Driver';
 $pageCss = 'driver-daftar.css';
-$pageJs = 'public/driver-daftar.js';
+$pageJs = 'driver/driver-daftar.js';
 $activePage = '';
 
 $isLoginPage = false;
@@ -236,7 +257,7 @@ ob_start();
         <section class="driver-form-card">
 
             <div class="account-switch">
-                <span class="switch-passenger">Penumpang</span>
+                <a href="<?= $base ?>/views/pages/public/register-verifikasi.php" class="switch-passenger" style="text-decoration:none;">Penumpang</a>
                 <span class="switch-driver active">Driver</span>
             </div>
 
@@ -398,9 +419,9 @@ ob_start();
                 </button>
 
                 <div class="form-register-note">
-                    <strong>Belum punya akun?</strong>
-                    <a href="<?= $base ?>/views/pages/public/register-verifikasi.php">
-                        Daftar
+                    <strong>Sudah punya akun?</strong>
+                    <a href="<?= $base ?>/views/pages/driver/driver.php">
+                        Masuk
                     </a>
                     sekarang.
                 </div>

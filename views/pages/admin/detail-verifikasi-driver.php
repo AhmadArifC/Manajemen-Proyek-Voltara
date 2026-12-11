@@ -1,79 +1,18 @@
 
 <?php
+require_once __DIR__ . '/../../../bootstrap.php';
+require_once BASE_PATH . '/controllers/admin_controller.php';
+$adminUser = requireAdminPage();
+$base = BASE_URL;
+
 // ======================================================
-// VOLTARA - DETAIL VERIFIKASI DRIVER
-// DATA SEMENTARA SAMA DENGAN VERIFIKASI DRIVER
+// VOLTARA - DETAIL VERIFIKASI DRIVER (DATA REAL DB)
 // ======================================================
 
-$drivers = [
-    [
-        "04/18", "HG", "Hendra Gunawan", "0812-3498-1120",
-        "Toyota Innova Zenix EV", "B 1024 EV",
-        ["KTP", "SIM A", "STNK EV", "Biometrik"],
-        "98.4%", "Cocok Sempurna", "pending"
-    ],
-    [
-        "05/18", "RP", "Rizky Pratama", "0857-1129-4401",
-        "BYD M6 Electric", "L 1882 EV",
-        ["KTP", "Cek SIM", "STNK EV"],
-        "89.2%", "Cek SIM Manual", "revision"
-    ],
-    [
-        "06/18", "SA", "Siti Aminah", "0813-8820-9943",
-        "Hyundai Ioniq 5", "W 1402 EV",
-        ["KTP", "SIM A", "STNK EV", "Surat Sewa"],
-        "97.6%", "Valid Sesuai", "pending"
-    ],
-    [
-        "07/18", "BS", "Budi Santoso", "0811-9234-8812",
-        "Wuling Binguo EV", "L 1904 EV",
-        ["KTP", "SIM A", "STNK EV"],
-        "95.8%", "Siap Terbit Akun", "pending"
-    ],
-    [
-        "08/18", "AW", "Agus Wijaya", "0852-7711-2309",
-        "BYD Seal Electric", "L 1102 EV",
-        ["KTP Buram", "SIM A", "STNK EV"],
-        "78.4%", "NIK Tidak Terbaca", "revision"
-    ],
-    [
-        "09/18", "FS", "Farhan Syahputra", "0819-3324-5510",
-        "Hyundai Kona Electric", "W 1650 EV",
-        ["KTP", "SIM A", "STNK EV"],
-        "96.2%", "Cocok Akurat", "pending"
-    ],
-    [
-        "10/18", "DW", "Dimas Wahyu", "0878-4450-9911",
-        "Chery Omoda E5", "B 2045 EV",
-        ["KTP", "SIM A", "STNK Proses"],
-        "82.0%", "Cek STNK Fisik", "pending"
-    ],
-    [
-        "11/18", "NA", "Nadia Putri", "0821-7788-1122",
-        "BYD Dolphin", "L 1980 EV",
-        ["KTP", "SIM A", "STNK EV"],
-        "99.1%", "Cocok Sempurna", "approved"
-    ],
-    [
-        "12/18", "AR", "Andi Ramadhan", "0812-7788-3344",
-        "Wuling Air EV", "L 1770 EV",
-        ["KTP", "SIM A", "STNK EV"],
-        "91.5%", "Valid Sesuai", "rejected"
-    ],
-    [
-        "13/18", "DP", "Dewi Permata", "0856-7788-1122",
-        "Hyundai Kona", "W 1772 EV",
-        ["KTP", "SIM A", "STNK EV"],
-        "97.2%", "Cocok Akurat", "pending"
-    ]
-];
-
-// Fungsi keamanan output
 function e($value) {
     return htmlspecialchars((string)$value, ENT_QUOTES, 'UTF-8');
 }
 
-// Label status
 function statusLabel($status) {
     $labels = [
         'pending'  => 'Menunggu Persetujuan Admin',
@@ -85,98 +24,89 @@ function statusLabel($status) {
     return $labels[$status] ?? 'Menunggu Persetujuan Admin';
 }
 
-// Ambil ID antrean dari URL
-$id = $_GET['id'] ?? '';
-
-// Cari driver berdasarkan ID
-$currentIndex = null;
-$driver = null;
-
-foreach ($drivers as $index => $item) {
-    if ($item[0] === $id) {
-        $currentIndex = $index;
-        $driver = $item;
-        break;
-    }
-}
-
-// Jika ID tidak ditemukan
-if (!$driver) {
-    http_response_code(404);
-    exit('Data driver tidak ditemukan.');
-}
-
-// Driver berikutnya dan sebelumnya
-$nextDriver = $drivers[$currentIndex + 1] ?? null;
-$previousDriver = $drivers[$currentIndex - 1] ?? null;
-
-// Ambil data driver
-$name = $driver[2];
-$initials = $driver[1];
-$phone = $driver[3];
-$vehicle = $driver[4];
-$plate = $driver[5];
-$documents = $driver[6];
-$ocrScore = $driver[7];
-$ocrResult = $driver[8];
-$status = $driver[9];
-
-// Class status
-$statusClass = [
-    'pending' => 'pending',
-    'revision' => 'revision',
-    'approved' => 'approved',
-    'rejected' => 'rejected'
-][$status] ?? 'pending';
-
-// Hitung skor OCR
-$score = (float) str_replace('%', '', $ocrScore);
-
-// Data tambahan sementara
-$additionalData = [
-    'nik' => null,
-    'birth_date' => null,
-    'email' => null,
-    'address' => null,
-    'sim_expiry' => null,
-    'registration_date' => null
-];
-
-// Periksa dokumen
-$hasKtp = false;
-$hasSim = false;
-$hasStnk = false;
-$hasPhoto = false;
-
-foreach ($documents as $document) {
-    $doc = strtolower($document);
-
-    if (strpos($doc, 'ktp') !== false) {
-        $hasKtp = true;
-    }
-
-    if (strpos($doc, 'sim') !== false) {
-        $hasSim = true;
-    }
-
-    if (strpos($doc, 'stnk') !== false) {
-        $hasStnk = true;
-    }
-
-    if (
-        strpos($doc, 'foto') !== false ||
-        strpos($doc, 'biometrik') !== false
-    ) {
-        $hasPhoto = true;
-    }
-}
-
-// Menampilkan data tambahan
 function availableValue($value) {
     return ($value !== null && $value !== '')
         ? e($value)
         : 'Belum tersedia';
 }
+
+$idDrivers = (int) ($_GET['id'] ?? 0);
+if ($idDrivers <= 0) {
+    $all = adminAllDriversForVerification();
+    $idDrivers = !empty($all) ? (int) $all[0]['id_drivers'] : 0;
+}
+
+$driverData = $idDrivers > 0 ? adminDriverDetail($idDrivers) : null;
+if (!$driverData) {
+    http_response_code(404);
+    exit('Data driver tidak ditemukan.');
+}
+
+$name     = $driverData['nama'] ?: '(Tanpa Nama)';
+$words    = preg_split('/\s+/', trim($name));
+$initials = count($words) >= 2
+    ? strtoupper(mb_substr($words[0], 0, 1) . mb_substr($words[1], 0, 1))
+    : strtoupper(mb_substr($name, 0, 2));
+
+$phone    = $driverData['no_hp'];
+$vehicle  = $driverData['merek_tipe'];
+$plate    = $driverData['plat_nomor'];
+$docsMap  = $driverData['dokumen_map'];
+$docsList = $driverData['dokumen'];
+
+$dbStatus = $driverData['status_verifikasi'];
+$status   = $dbStatus === 'disetujui' ? 'approved' : ($dbStatus === 'ditolak' ? 'rejected' : 'pending');
+$statusClass = $status;
+
+$ktpDoc   = $docsMap['ktp'] ?? null;
+$simDoc   = $docsMap['sim'] ?? null;
+$stnkDoc  = $docsMap['stnk'] ?? null;
+$photoDoc = $docsMap['foto_selfie'] ?? ($docsMap['foto_kendaraan'] ?? null);
+
+$hasKtp   = (bool) $ktpDoc;
+$hasSim   = (bool) $simDoc;
+$hasStnk  = (bool) $stnkDoc;
+$hasPhoto = (bool) $photoDoc;
+
+$nextDriver = $driverData['next_driver'];
+
+$uploadRoot = realpath(config('upload.root'));
+$docPayload = [];
+$docDefs = [
+    'ktp'  => ['doc' => $ktpDoc,   'title' => 'e-KTP Asli'],
+    'sim'  => ['doc' => $simDoc,   'title' => 'SIM A Umum'],
+    'stnk' => ['doc' => $stnkDoc,  'title' => 'STNK EV Plat Lis Biru'],
+    'foto' => ['doc' => $photoDoc, 'title' => 'Foto Profil & Selfie'],
+];
+foreach ($docDefs as $key => $info) {
+    $d = $info['doc'];
+    $hasFile = false;
+    if ($d && $uploadRoot && !empty($d['file_path'])) {
+        $full = realpath($uploadRoot . '/' . $d['file_path']);
+        $hasFile = $full && strpos($full, $uploadRoot . DIRECTORY_SEPARATOR) === 0 && is_file($full);
+    }
+    $docPayload[$key] = [
+        'id_driver_dokumen' => $d ? (int) $d['id_driver_dokumen'] : 0,
+        'title'             => $info['title'],
+        'nomor_dokumen'     => $d['nomor_dokumen'] ?? '',
+        'masa_berlaku'      => $d['masa_berlaku'] ?? '',
+        'status'            => $d['status'] ?? 'belum',
+        'catatan_admin'     => $d['catatan_admin'] ?? '',
+        'has_file'          => $hasFile,
+        'file_url'          => ($d && $hasFile)
+            ? $base . '/api/index.php?r=admin/document-file&id_driver_dokumen=' . (int) $d['id_driver_dokumen']
+            : '',
+    ];
+}
+
+$firstDocKey = 'ktp';
+foreach (['ktp', 'sim', 'stnk', 'foto'] as $k) {
+    if ($docPayload[$k]['id_driver_dokumen'] > 0) {
+        $firstDocKey = $k;
+        break;
+    }
+}
+$firstDoc = $docPayload[$firstDocKey];
 ?>
 
 
@@ -200,7 +130,7 @@ function availableValue($value) {
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 
 <link rel="stylesheet"
-      href="/public/css/admin/verifikasi-driver.css">
+      href="<?= htmlspecialchars($base) ?>/public/css/admin/verifikasi-driver.css">
 
 <style>
 
@@ -893,7 +823,7 @@ function availableValue($value) {
 
         </nav>
 
-        <button class="logout" onclick="history.back()">
+        <button class="logout" type="button" onclick="window.location.href='logout.php'">
             <i class="fa-solid fa-arrow-right-from-bracket"></i>
             Keluar Sistem
         </button>
@@ -931,8 +861,8 @@ function availableValue($value) {
 
                 <div class="profile">
                     <div>
-                        <strong>Firandita Yunia R.</strong>
-                        <small>Super Admin</small>
+                        <strong><?= e($adminUser['name'] ?: 'Admin Voltara') ?></strong>
+                        <small>Admin Panel</small>
                     </div>
 
                     <div class="avatar-admin">
@@ -1016,7 +946,7 @@ function availableValue($value) {
 
                             <span>
                                 <i class="fa-regular fa-clock"></i>
-                                Antrean <?= e($driver[0]) ?>
+                                ID Driver #<?= (int) $driverData['id_drivers'] ?>
                             </span>
 
                             <span>
@@ -1030,7 +960,7 @@ function availableValue($value) {
                             </span>
 
                             <span>
-                                <span class="status-label <?= e($statusClass) ?>">
+                                <span class="status-label <?= e($statusClass) ?>" id="driverMainStatusLabel">
                                     <?= e(statusLabel($status)) ?>
                                 </span>
                             </span>
@@ -1043,12 +973,12 @@ function availableValue($value) {
 
                 <div class="ocr-summary">
 
-                    <small>SKOR KESESUAIAN OCR</small>
+                    <small>DOKUMEN WAJIB</small>
 
-                    <strong><?= e($ocrScore) ?></strong>
+                    <strong><?= (int) (($hasKtp ? 1 : 0) + ($hasSim ? 1 : 0) + ($hasStnk ? 1 : 0)) ?> / 3</strong>
 
                     <span>
-                        <?= $score >= 95 ? 'Sesuai' : 'Perlu Pemeriksaan' ?>
+                        <?= ($hasKtp && $hasSim && $hasStnk) ? 'Berkas Lengkap' : 'Belum Lengkap' ?>
                     </span>
 
                 </div>
@@ -1072,12 +1002,12 @@ function availableValue($value) {
 
                         <div class="card-heading">
 
-                            <h2>
-                                Pemeriksaan Berkas: e-KTP Asli
+                            <h2 id="docViewerHeading">
+                                Pemeriksaan Berkas: <?= e($firstDoc['title']) ?>
                             </h2>
 
-                            <span class="clear-label">
-                                <?= $hasKtp ? 'Dokumen Terdaftar' : 'Dokumen Belum Tersedia' ?>
+                            <span class="clear-label" id="docViewerStatusBadge">
+                                <?= $firstDoc['id_driver_dokumen'] > 0 ? 'Status: ' . e(ucfirst($firstDoc['status'])) : 'Dokumen Belum Tersedia' ?>
                             </span>
 
                         </div>
@@ -1087,7 +1017,7 @@ function availableValue($value) {
 
                         <div class="document-tabs">
 
-                            <button class="document-tab active"
+                            <button class="document-tab <?= $firstDocKey === 'ktp' ? 'active' : '' ?>"
                                     data-document="ktp"
                                     <?= !$hasKtp ? 'disabled' : '' ?>>
 
@@ -1096,7 +1026,7 @@ function availableValue($value) {
 
                             </button>
 
-                            <button class="document-tab"
+                            <button class="document-tab <?= $firstDocKey === 'sim' ? 'active' : '' ?>"
                                     data-document="sim"
                                     <?= !$hasSim ? 'disabled' : '' ?>>
 
@@ -1105,7 +1035,7 @@ function availableValue($value) {
 
                             </button>
 
-                            <button class="document-tab"
+                            <button class="document-tab <?= $firstDocKey === 'stnk' ? 'active' : '' ?>"
                                     data-document="stnk"
                                     <?= !$hasStnk ? 'disabled' : '' ?>>
 
@@ -1114,7 +1044,7 @@ function availableValue($value) {
 
                             </button>
 
-                            <button class="document-tab"
+                            <button class="document-tab <?= $firstDocKey === 'foto' ? 'active' : '' ?>"
                                     data-document="foto"
                                     <?= !$hasPhoto ? 'disabled' : '' ?>>
 
@@ -1132,81 +1062,61 @@ function availableValue($value) {
 
                                 <div class="document-preview" id="documentPreview">
 
-    <?php if (!empty($cvFile) && file_exists($cvFile)): ?>
+    <?php if (!empty($firstDoc['file_url'])): ?>
 
-        <iframe
-            src="<?= htmlspecialchars($cvFile) ?>"
-            width="100%"
-            height="600px"
-            style="border: none; border-radius: 8px;"
-            title="Preview Dokumen CV">
-        </iframe>
+        <img
+            src="<?= e($firstDoc['file_url']) ?>"
+            alt="Preview <?= e($firstDoc['title']) ?>"
+            style="max-width:100%;max-height:360px;object-fit:contain;border-radius:8px;"
+        >
 
     <?php else: ?>
 
-        <i class="fa-regular fa-file-pdf"></i>
+        <i class="fa-regular fa-image"></i>
 
-        <strong>Preview Dokumen</strong>
+        <strong><?= e($firstDoc['title']) ?></strong>
 
-        <p>File belum tersedia.</p>
+        <p><?= $firstDoc['id_driver_dokumen'] > 0 ? 'File gambar fisik belum ada di folder storage.' : 'Driver belum mengunggah dokumen ini.' ?></p>
 
     <?php endif; ?>
 
 </div>
 
 
-                            <!-- OCR DATA -->
+                            <!-- DETAIL DATA DOKUMEN -->
 
                             <div class="ocr-data">
 
                                 <div class="ocr-data-card">
-
-                                    <small>OCR RECOGNITION STATUS</small>
-
-                                    <strong>
-                                        <?= $score >= 95 ? 'Confidence Tinggi' : 'Perlu Pemeriksaan' ?>
-                                    </strong>
-
+                                    <small>NOMOR DOKUMEN / NIK / SIM</small>
+                                    <strong id="docFieldNumber"><?= availableValue($firstDoc['nomor_dokumen']) ?></strong>
                                 </div>
 
                                 <div class="ocr-data-card">
-
-                                    <small>NOMOR INDUK KEPENDUDUKAN</small>
-
-                                    <strong>
-                                        <?= availableValue($additionalData['nik']) ?>
-                                    </strong>
-
+                                    <small>MASA BERLAKU</small>
+                                    <strong id="docFieldExpiry"><?= availableValue($firstDoc['masa_berlaku']) ?></strong>
                                 </div>
 
                                 <div class="ocr-data-card">
-
-                                    <small>NAMA SESUAI KTP</small>
-
-                                    <strong>
-                                        <?= e($name) ?>
-                                    </strong>
-
+                                    <small>STATUS VERIFIKASI DOKUMEN</small>
+                                    <strong id="docFieldStatus"><?= e(ucfirst($firstDoc['status'])) ?></strong>
                                 </div>
 
                                 <div class="ocr-data-card">
-
-                                    <small>TANGGAL LAHIR / USIA</small>
-
-                                    <strong>
-                                        <?= availableValue($additionalData['birth_date']) ?>
-                                    </strong>
-
+                                    <small>CATATAN ADMIN</small>
+                                    <p id="docFieldNote"><?= availableValue($firstDoc['catatan_admin']) ?></p>
                                 </div>
 
-                                <div class="ocr-data-card">
-
-                                    <small>HASIL PEMERIKSAAN AI</small>
-
-                                    <strong>
-                                        <?= e($ocrResult) ?>
-                                    </strong>
-
+                                <div class="ocr-data-card" id="docReviewActions" <?= $firstDoc['id_driver_dokumen'] > 0 && $firstDoc['status'] === 'menunggu' ? '' : 'style="display:none;"' ?>>
+                                    <small>AKSI DOKUMEN INI</small>
+                                    <div class="detail-actions" style="margin-top:6px;">
+                                        <button type="button" class="approve-driver" id="btnApproveSingleDoc">
+                                            <i class="fa-solid fa-check"></i> Setujui Dokumen
+                                        </button>
+                                        <button type="button" class="reject-driver" id="btnRejectSingleDoc">
+                                            <i class="fa-solid fa-xmark"></i> Tolak Dokumen
+                                        </button>
+                                    </div>
                                 </div>
 
                             </div>
@@ -1227,42 +1137,32 @@ function availableValue($value) {
                             </h2>
 
                             <span class="clear-label">
-                                <?= count($documents) ?> Dokumen Terdaftar
+                                <?= count($docsList) ?> Dokumen Terdaftar
                             </span>
 
                         </div>
 
-                        <?php foreach ($documents as $document): ?>
+                        <?php if (empty($docsList)): ?>
+                            <p style="font-size:12px;color:#68736b;">Driver belum mengunggah berkas dokumen.</p>
+                        <?php else: ?>
+                            <?php foreach ($docsList as $docRow): ?>
+                                <?php
+                                $bad = $docRow['status'] === 'ditolak';
+                                $warning = $docRow['status'] === 'menunggu';
+                                ?>
+                                <div class="document-item">
+                                    <strong>
+                                        <i class="fa-regular fa-file-lines"></i>
+                                        <?= e(strtoupper($docRow['jenis_dokumen'])) ?>
+                                        <?= $docRow['nomor_dokumen'] ? '(' . e($docRow['nomor_dokumen']) . ')' : '' ?>
+                                    </strong>
 
-                            <?php
-
-                            $docLower = strtolower($document);
-
-                            $bad = strpos($docLower, 'buram') !== false;
-
-                            $warning =
-                                strpos($docLower, 'cek') !== false ||
-                                strpos($docLower, 'proses') !== false ||
-                                strpos($docLower, 'sewa') !== false;
-
-                            ?>
-
-                            <div class="document-item">
-
-                                <strong>
-                                    <i class="fa-regular fa-file-lines"></i>
-                                    <?= e($document) ?>
-                                </strong>
-
-                                <span class="document-state <?= $bad ? 'danger' : ($warning ? 'warning' : '') ?>">
-
-                                    <?= $bad ? 'Tidak Jelas' : ($warning ? 'Perlu Pemeriksaan' : 'Terdaftar') ?>
-
-                                </span>
-
-                            </div>
-
-                        <?php endforeach; ?>
+                                    <span class="document-state <?= $bad ? 'danger' : ($warning ? 'warning' : '') ?>">
+                                        <?= $bad ? 'Ditolak' : ($warning ? 'Menunggu' : 'Disetujui') ?>
+                                    </span>
+                                </div>
+                            <?php endforeach; ?>
+                        <?php endif; ?>
 
                     </section>
 
@@ -1274,11 +1174,11 @@ function availableValue($value) {
                         <div class="card-heading">
 
                             <h2>
-                                Validasi AI & Input Driver
+                                Ringkasan Data Pendaftaran
                             </h2>
 
                             <span class="clear-label">
-                                Hasil pemeriksaan awal
+                                Data Database
                             </span>
 
                         </div>
@@ -1291,8 +1191,8 @@ function availableValue($value) {
 
                                     <tr>
                                         <th>Bidang Verifikasi</th>
-                                        <th>Data Hasil OCR AI</th>
-                                        <th>Input Formulir Mitra</th>
+                                        <th>Data Tercatat</th>
+                                        <th>Keterangan</th>
                                         <th>Status</th>
                                     </tr>
 
@@ -1301,103 +1201,31 @@ function availableValue($value) {
                                 <tbody>
 
                                     <tr>
-
                                         <td>Nama Lengkap Pemohon</td>
-
-                                        <td>
-                                            <?= e($name) ?>
-                                        </td>
-
-                                        <td>
-                                            <?= e($name) ?>
-                                        </td>
-
-                                        <td>
-                                            <span class="match-status">
-                                                <i class="fa-solid fa-check"></i>
-                                                Sesuai
-                                            </span>
-                                        </td>
-
+                                        <td><?= e($name) ?></td>
+                                        <td>Profil Akun</td>
+                                        <td><span class="match-status"><i class="fa-solid fa-check"></i> Tercatat</span></td>
                                     </tr>
 
                                     <tr>
-
                                         <td>Nomor Plat Kendaraan EV</td>
-
-                                        <td>
-                                            <?= e($plate) ?>
-                                        </td>
-
-                                        <td>
-                                            <?= e($plate) ?>
-                                        </td>
-
-                                        <td>
-                                            <span class="match-status">
-                                                <i class="fa-solid fa-check"></i>
-                                                Sesuai
-                                            </span>
-                                        </td>
-
+                                        <td><?= e($plate) ?></td>
+                                        <td>STNK / Armada</td>
+                                        <td><span class="match-status"><i class="fa-solid fa-check"></i> Tercatat</span></td>
                                     </tr>
 
                                     <tr>
-
                                         <td>Spesifikasi Armada Listrik</td>
-
-                                        <td>
-                                            <?= e($vehicle) ?>
-                                        </td>
-
-                                        <td>
-                                            <?= e($vehicle) ?>
-                                        </td>
-
-                                        <td>
-                                            <span class="match-status">
-                                                <i class="fa-solid fa-check"></i>
-                                                Terdaftar
-                                            </span>
-                                        </td>
-
+                                        <td><?= e($vehicle) ?></td>
+                                        <td>Kendaraan Driver</td>
+                                        <td><span class="match-status"><i class="fa-solid fa-check"></i> Terdaftar</span></td>
                                     </tr>
 
                                     <tr>
-
                                         <td>Nomor Handphone</td>
-
-                                        <td>
-                                            <?= e($phone) ?>
-                                        </td>
-
-                                        <td>
-                                            <?= e($phone) ?>
-                                        </td>
-
-                                        <td>
-                                            <span class="match-status">
-                                                <i class="fa-solid fa-check"></i>
-                                                Sesuai
-                                            </span>
-                                        </td>
-
-                                    </tr>
-
-                                    <tr>
-
-                                        <td>Skor OCR AI</td>
-
-                                        <td colspan="2">
-                                            <?= e($ocrScore) ?> - <?= e($ocrResult) ?>
-                                        </td>
-
-                                        <td>
-                                            <span class="match-status">
-                                                <?= $score >= 95 ? 'Tinggi' : 'Periksa' ?>
-                                            </span>
-                                        </td>
-
+                                        <td><?= e($phone) ?></td>
+                                        <td>Terverifikasi OTP</td>
+                                        <td><span class="match-status"><i class="fa-solid fa-check"></i> Aktif</span></td>
                                     </tr>
 
                                 </tbody>
@@ -1493,7 +1321,7 @@ function availableValue($value) {
                                 <small>ALAMAT EMAIL</small>
 
                                 <strong>
-                                    <?= availableValue($additionalData['email']) ?>
+                                    <?= availableValue($driverData['email'] ?? null) ?>
                                 </strong>
 
                             </div>
@@ -1518,14 +1346,14 @@ function availableValue($value) {
 
                         <div class="profile-item">
 
-                            <i class="fa-solid fa-location-dot"></i>
+                            <i class="fa-solid fa-calendar-check"></i>
 
                             <div>
 
-                                <small>DOMISILI</small>
+                                <small>TERDAFTAR SEJAK</small>
 
                                 <strong>
-                                    <?= availableValue($additionalData['address']) ?>
+                                    <?= e(date('d M Y, H:i', strtotime($driverData['user_created_at']))) ?> WIB
                                 </strong>
 
                             </div>
@@ -1544,7 +1372,7 @@ function availableValue($value) {
                             <h2>Syarat Kemitraan</h2>
 
                             <span class="clear-label">
-                                <?= count($documents) ?> Dokumen
+                                <?= count($docsList) ?> Dokumen
                             </span>
 
                         </div>
@@ -1631,19 +1459,19 @@ function availableValue($value) {
                         <?php if ($nextDriver): ?>
 
                             <h3>
-                                <?= e($nextDriver[2]) ?>
+                                <?= e($nextDriver['nama'] ?: '(Tanpa Nama)') ?>
                             </h3>
 
                             <p>
-                                <?= e($nextDriver[4]) ?>
-                                • <?= e($nextDriver[5]) ?>
+                                <?= e($nextDriver['merek_tipe']) ?>
+                                • <?= e($nextDriver['plat_nomor']) ?>
                             </p>
 
                             <p>
-                                Antrean <?= e($nextDriver[0]) ?>
+                                ID Driver #<?= (int) $nextDriver['id_drivers'] ?>
                             </p>
 
-                            <a href="detail-verifikasi-driver.php?id=<?= urlencode($nextDriver[0]) ?>">
+                            <a href="detail-verifikasi-driver.php?id=<?= (int) $nextDriver['id_drivers'] ?>">
 
                                 Tinjau Pendaftar Berikutnya
                                 <i class="fa-solid fa-arrow-right"></i>
@@ -1715,46 +1543,64 @@ function availableValue($value) {
 <script>
 
 // ================================================
-// DOCUMENT TABS
+// DATA DOKUMEN & KONFIGURASI API
 // ================================================
 
+const API = <?= json_encode($base . '/api/index.php', JSON_UNESCAPED_SLASHES) ?>;
+const DRIVER_ID = <?= (int) $driverData['id_drivers'] ?>;
+const DOC_DATA = <?= json_encode($docPayload, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) ?>;
+let currentDocKey = <?= json_encode($firstDocKey) ?>;
+
 const documentTabs = document.querySelectorAll('.document-tab');
-
 const preview = document.getElementById('documentPreview');
+const viewerHeading = document.getElementById('docViewerHeading');
+const viewerStatusBadge = document.getElementById('docViewerStatusBadge');
+const fieldNumber = document.getElementById('docFieldNumber');
+const fieldExpiry = document.getElementById('docFieldExpiry');
+const fieldStatus = document.getElementById('docFieldStatus');
+const fieldNote = document.getElementById('docFieldNote');
+const docReviewActions = document.getElementById('docReviewActions');
 
-const documentNames = {
-    ktp: 'e-KTP Asli',
-    sim: 'SIM A Umum',
-    stnk: 'STNK EV Plat Lis Biru',
-    foto: 'Foto Profil & Selfie'
-};
+function renderDocTab(key) {
+    const info = DOC_DATA[key];
+    if (!info) return;
+    currentDocKey = key;
+
+    if (viewerHeading) viewerHeading.textContent = 'Pemeriksaan Berkas: ' + info.title;
+    if (viewerStatusBadge) {
+        viewerStatusBadge.textContent = info.id_driver_dokumen > 0
+            ? 'Status: ' + info.status.charAt(0).toUpperCase() + info.status.slice(1)
+            : 'Dokumen Belum Tersedia';
+    }
+    if (fieldNumber) fieldNumber.textContent = info.nomor_dokumen || 'Belum tersedia';
+    if (fieldExpiry) fieldExpiry.textContent = info.masa_berlaku || 'Belum tersedia';
+    if (fieldStatus) fieldStatus.textContent = info.status.charAt(0).toUpperCase() + info.status.slice(1);
+    if (fieldNote) fieldNote.textContent = info.catatan_admin || 'Belum tersedia';
+
+    if (docReviewActions) {
+        docReviewActions.style.display = (info.id_driver_dokumen > 0 && info.status === 'menunggu') ? '' : 'none';
+    }
+
+    if (preview) {
+        if (info.file_url) {
+            preview.innerHTML = `<img src="${info.file_url}" alt="Preview ${info.title}" style="max-width:100%;max-height:360px;object-fit:contain;border-radius:8px;">`;
+        } else {
+            preview.innerHTML = `
+                <i class="fa-regular fa-image"></i>
+                <strong>${info.title}</strong>
+                <p>${info.id_driver_dokumen > 0 ? 'File gambar fisik belum ada di folder storage.' : 'Driver belum mengunggah dokumen ini.'}</p>
+            `;
+        }
+    }
+}
 
 documentTabs.forEach(function(tab) {
-
     tab.addEventListener('click', function() {
-
         if (this.disabled) return;
-
-        documentTabs.forEach(function(item) {
-            item.classList.remove('active');
-        });
-
+        documentTabs.forEach(function(item) { item.classList.remove('active'); });
         this.classList.add('active');
-
-        const type = this.dataset.document;
-
-        preview.innerHTML = `
-            <i class="fa-regular fa-image"></i>
-            <strong>${documentNames[type]}</strong>
-            <p>
-                File ${documentNames[type]} belum tersedia.
-                Hubungkan dengan data upload dokumen driver
-                untuk menampilkan gambar sebenarnya.
-            </p>
-        `;
-
+        renderDocTab(this.dataset.document);
     });
-
 });
 
 
@@ -1763,64 +1609,121 @@ documentTabs.forEach(function(tab) {
 // ================================================
 
 function showDetailToast(message) {
-
     const toast = document.getElementById('detailToast');
-
     toast.textContent = message;
     toast.classList.add('show');
-
     setTimeout(function() {
         toast.classList.remove('show');
     }, 2800);
-
 }
 
 
 // ================================================
-// SIMULASI AKSI VERIFIKASI
+// AKSI VERIFIKASI DRIVER KESELURUHAN VIA API
 // ================================================
 
 document.querySelectorAll('[data-action]').forEach(function(button) {
-
-    button.addEventListener('click', function() {
-
+    button.addEventListener('click', async function() {
         const action = this.dataset.action;
+        const keputusan = action === 'approved' ? 'disetujui' : 'ditolak';
+        let catatan = (document.getElementById('adminNote')?.value || '').trim();
 
-        const messages = {
-            revision: 'Permintaan revisi dipilih.',
-            rejected: 'Pengajuan ditolak.',
-            approved: 'Driver disetujui.'
-        };
+        if (keputusan === 'ditolak' && !catatan) {
+            const input = prompt('Masukkan alasan penolakan / revisi untuk driver:');
+            if (input === null) return;
+            catatan = input.trim();
+            if (!catatan) {
+                showDetailToast('Alasan penolakan atau revisi wajib diisi.');
+                return;
+            }
+        }
 
-        if (!confirm('Lanjutkan tindakan ini?')) {
+        if (!confirm(keputusan === 'disetujui' ? 'Setujui & aktifkan akun driver ini?' : 'Tolak / minta revisi pengajuan driver ini?')) {
             return;
         }
 
-        showDetailToast(
-            messages[action] +
-            ' Hubungkan dengan proses penyimpanan PHP/database.'
-        );
+        this.disabled = true;
+        try {
+            const res = await fetch(API + '?r=admin/review-driver', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    id_drivers: DRIVER_ID,
+                    keputusan: keputusan,
+                    catatan: catatan
+                })
+            });
+            const json = await res.json();
+            if (!json.ok) throw new Error(json.message || 'Gagal memproses verifikasi.');
 
+            showDetailToast(keputusan === 'disetujui' ? 'Driver disetujui & akun diaktifkan!' : 'Status driver diperbarui.');
+            setTimeout(function() { window.location.reload(); }, 900);
+        } catch (err) {
+            showDetailToast(err.message);
+            this.disabled = false;
+        }
     });
-
 });
 
 
 // ================================================
-// SIMPAN CATATAN (SIMULASI)
+// AKSI VERIFIKASI PER DOKUMEN VIA API
+// ================================================
+
+async function reviewCurrentDoc(keputusan) {
+    const info = DOC_DATA[currentDocKey];
+    if (!info || !info.id_driver_dokumen) return;
+
+    let catatan = (document.getElementById('adminNote')?.value || '').trim();
+    if (keputusan === 'ditolak' && !catatan) {
+        const input = prompt('Masukkan alasan penolakan dokumen ' + info.title + ':');
+        if (input === null) return;
+        catatan = input.trim();
+        if (!catatan) {
+            showDetailToast('Alasan penolakan wajib diisi.');
+            return;
+        }
+    }
+
+    try {
+        const res = await fetch(API + '?r=admin/review-document', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                id_driver_dokumen: info.id_driver_dokumen,
+                keputusan: keputusan,
+                catatan: catatan
+            })
+        });
+        const json = await res.json();
+        if (!json.ok) throw new Error(json.message || 'Gagal memeriksa dokumen.');
+
+        showDetailToast('Dokumen ' + info.title + ' ' + keputusan + '.');
+        setTimeout(function() { window.location.reload(); }, 800);
+    } catch (err) {
+        showDetailToast(err.message);
+    }
+}
+
+document.getElementById('btnApproveSingleDoc')?.addEventListener('click', function() {
+    reviewCurrentDoc('disetujui');
+});
+document.getElementById('btnRejectSingleDoc')?.addEventListener('click', function() {
+    reviewCurrentDoc('ditolak');
+});
+
+
+// ================================================
+// SIMPAN CATATAN (HELPER KE TEXTAREA)
 // ================================================
 
 document.getElementById('saveNote').addEventListener('click', function() {
-
     const note = document.getElementById('adminNote').value.trim();
-
     if (!note) {
         showDetailToast('Catatan tidak boleh kosong.');
         return;
     }
-
-    showDetailToast('Catatan siap disimpan ke database.');
-
+    showDetailToast('Catatan siap dikirim saat menekan Setujui/Tolak/Revisi.');
 });
 
 

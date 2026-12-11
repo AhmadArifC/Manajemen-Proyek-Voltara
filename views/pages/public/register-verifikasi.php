@@ -3,7 +3,16 @@ require_once __DIR__ . '/../../../bootstrap.php';
 require_once BASE_PATH . '/controllers/auth_controller.php';
 
 $base = BASE_URL;
+
+if ($loggedUser = currentUser()) {
+    header('Location: ' . $base . '/views/pages/landing.php');
+    exit;
+}
+
 $selectedRole = $_SESSION['pending_role'] ?? 'penumpang';
+if (!in_array($selectedRole, ['penumpang', 'driver'], true)) {
+    $selectedRole = 'penumpang';
+}
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $accountType = in_array($_POST['account_type'] ?? '', ['penumpang', 'driver'], true)
@@ -12,6 +21,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     try {
         authRequestOtp([
             'mode'         => 'register',
+            'origin'       => $accountType === 'driver' ? 'driver_register' : 'register',
             'country_code' => $_POST['country_code'] ?? '+62',
             'phone'        => $_POST['phone'] ?? '',
             'otp_method'   => $_POST['otp_method'] ?? 'whatsapp',
@@ -79,23 +89,22 @@ ob_start();
                 <!-- ACCOUNT TYPE -->
                 <div class="account-tabs">
 
-    <label class="account-tab selected">
+    <label class="account-tab <?= $selectedRole === 'penumpang' ? 'selected' : '' ?>">
         <input
             type="radio"
-            name="account_type"
+            name="account_type_tab"
             value="penumpang"
-            checked
-            disabled
+            <?= $selectedRole === 'penumpang' ? 'checked' : '' ?>
         >
         <span>Penumpang</span>
     </label>
 
-    <label class="account-tab">
+    <label class="account-tab <?= $selectedRole === 'driver' ? 'selected' : '' ?>">
         <input
             type="radio"
-            name="account_type"
+            name="account_type_tab"
             value="driver"
-            disabled
+            <?= $selectedRole === 'driver' ? 'checked' : '' ?>
         >
         <span>Driver</span>
     </label>
@@ -133,6 +142,12 @@ ob_start();
                     action=""
                     method="POST"
                 >
+                    <input
+                        type="hidden"
+                        name="account_type"
+                        id="registerAccountType"
+                        value="<?= htmlspecialchars($selectedRole) ?>"
+                    >
 
                     <div class="phone-label-row">
                         <label for="phone">Nomor Handphone</label>
@@ -155,7 +170,7 @@ ob_start();
                             id="phone"
                             name="phone"
                             placeholder="812-3456-7890"
-                            value="<?= htmlspecialchars($_SESSION['pending_phone'] ?? '812-3456-7890') ?>"
+                            value=""
                             required
                         >
 
