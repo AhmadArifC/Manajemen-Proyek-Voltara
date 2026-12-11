@@ -99,7 +99,7 @@ ob_start();
         <span>Penumpang</span>
     </label>
 
-    <label class="account-tab <?= $selectedRole === 'driver' ? 'selected' : '' ?>">
+    <!-- <label class="account-tab <?= $selectedRole === 'driver' ? 'selected' : '' ?>">
         <input
             type="radio"
             name="account_type_tab"
@@ -107,7 +107,7 @@ ob_start();
             <?= $selectedRole === 'driver' ? 'checked' : '' ?>
         >
         <span>Driver</span>
-    </label>
+    </label> -->
 
 </div>
 

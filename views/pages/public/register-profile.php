@@ -79,9 +79,9 @@ ob_start();
         User
     </button>
 
-    <button type="button" class="role-tab <?= $selectedRole === 'driver' ? 'selected' : '' ?>" data-role="driver">
+    <!-- <button type="button" class="role-tab <?= $selectedRole === 'driver' ? 'selected' : '' ?>" data-role="driver">
         Driver
-    </button>
+    </button> -->
 
 </div>
 

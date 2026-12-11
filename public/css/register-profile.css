@@ -90,7 +90,7 @@
 
 .role-tabs {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1fr;
   padding: 5px;
   margin-bottom: 27px;
   border-radius: 15px;

@@ -122,7 +122,7 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
 
     <section class="page-content">
       <div class="welcome-row">
-        <div><h1>Selamat Datang, Firandita <span class="wave">👋</span></h1><p>Ringkasan operasional mitra pengemudi dan transaksi kas harian</p><strong class="date-label">Selasa, 18 Februari 2025</strong></div>
+        <div><h1>Selamat Datang, Admin <span class="wave">👋</span></h1><p>Ringkasan operasional mitra pengemudi dan transaksi kas harian</p><strong class="date-label">Selasa, 18 Februari 2025</strong></div>
         <div class="header-controls">
           <div class="tabs" role="tablist"><button class="tab active" data-range="Hari Ini">Hari Ini</button><button class="tab" data-range="7 Hari">7 Hari</button><button class="tab" data-range="Bulan Ini">Bulan Ini</button></div>
           <button class="export-btn" id="exportBtn"><i class="fa-solid fa-download"></i> Ekspor Rekap</button>
