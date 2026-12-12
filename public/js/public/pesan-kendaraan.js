@@ -865,6 +865,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     if (offers.length) {
       driverSearchTitle.textContent = offers.length + " Penawaran Driver Masuk";
+      setText("driverSearchHeading", "◎ " + offers.length + " penawaran masuk");
       driverSearchDescription.textContent = "Pilih salah satu penawaran dari mitra pengemudi";
       driverSearchMessage.textContent = "Driver di sekitar lokasi jemput mengirim penawaran harga. Pilih yang kamu inginkan.";
       offersDescription.textContent = "Pilih penawaran dari mitra pengemudi";
@@ -873,6 +874,7 @@ document.addEventListener("DOMContentLoaded", function () {
       routeStatus.textContent = offers.length + " driver mengirim tawaran. Silakan pilih salah satu.";
     } else {
       driverSearchTitle.textContent = "Mencari Driver EV...";
+      setText("driverSearchHeading", "◎ Belum ada penawaran");
       driverSearchDescription.textContent = "Menghubungi mitra pengemudi terdekat";
       driverSearchMessage.textContent = "Sedang mencari driver di sekitar lokasi jemput...";
       incomingOffersSection.hidden = true;

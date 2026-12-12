@@ -1,3 +1,4 @@
+
 <?php
 require_once __DIR__ . '/../../../bootstrap.php';
 
@@ -273,7 +274,7 @@ ob_start();
 
                 <div class="driver-search-heading">
 
-                    <strong>
+                    <strong id="driverSearchHeading">
                         ◎ Belum ada penawaran
                     </strong>
 
@@ -692,6 +693,8 @@ ob_start();
                     <small id="arrivedClockText">11:24</small>
                 </div>
             </div>
+
+    </div>
 
     </div>
 
