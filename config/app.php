@@ -26,5 +26,5 @@ return [
         'mimes'     => ['image/jpeg' => 'jpg', 'image/png' => 'png', 'image/webp' => 'webp'],
     ],
 
-    'nearby_radius_km' => 5,         // jangkauan driver melihat pesanan
+    'nearby_radius_km' => 10,         // jangkauan driver melihat pesanan
 ];
