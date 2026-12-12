@@ -205,8 +205,15 @@
 .activation-car-card p {
   margin: 0;
   padding: 11px 14px 14px;
-  background: linear-gradient(90deg, #003d2b, #12553e);
-  color: #b6cfc2;
+  .activation-car-card p {
+    background: linear-gradient(
+      to top,
+      rgba(0, 61, 44, 1) 0%,
+      rgba(0, 61, 44, 0.55) 0%,
+      rgba(0, 61, 44, 0) 20%
+    );
+    color: #ffffff;
+  }
   font-size: 11px;
   line-height: 1.5;
 }
@@ -852,4 +859,98 @@
     opacity: 1;
     transform: translateY(0);
   }
+}
+
+.activation-car-card p {
+  background: linear-gradient(
+    to top,
+    #003d2c 0%,
+    #0a5a41 45%,
+    rgba(10, 90, 65, 0.35) 100%
+  );
+  color: #ffffff;
+  padding: 18px 18px 16px;
+  margin: 0;
+}
+
+.ui-icon {
+  width: 1em;
+  height: 1em;
+  flex-shrink: 0;
+  fill: none;
+  stroke: currentColor;
+  vertical-align: -0.125em;
+}
+
+.activation-step-icon,
+.activation-estimate-icon,
+.preparation-icon,
+.activation-help-icon,
+.activation-document-icon,
+.activation-success-banner > span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.activation-step-icon .ui-icon {
+  width: 14px;
+  height: 14px;
+}
+.activation-estimate-icon .ui-icon {
+  width: 20px;
+  height: 20px;
+}
+.preparation-icon .ui-icon {
+  width: 18px;
+  height: 18px;
+}
+.activation-help-icon .ui-icon {
+  width: 20px;
+  height: 20px;
+}
+.activation-document-icon .ui-icon {
+  width: 20px;
+  height: 20px;
+}
+.activation-success-banner .ui-icon {
+  width: 16px;
+  height: 16px;
+}
+
+.activation-card-heading h2,
+.activation-transparency-card h2,
+.activation-car-overlay strong,
+.activation-driver-meta > span,
+.activation-vehicle-badge,
+.activation-help-card a,
+.activation-incomplete-notice strong,
+.activation-document-status,
+.activation-submission-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.activation-card-heading h2 .ui-icon,
+.activation-transparency-card h2 .ui-icon {
+  width: 17px;
+  height: 17px;
+}
+.activation-car-overlay .ui-icon,
+.activation-driver-meta .ui-icon,
+.activation-vehicle-badge .ui-icon,
+.activation-help-card a .ui-icon,
+.activation-incomplete-notice .ui-icon,
+.activation-document-status .ui-icon {
+  width: 14px;
+  height: 14px;
+}
+
+.status-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
 }

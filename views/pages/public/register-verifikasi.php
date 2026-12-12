@@ -64,12 +64,19 @@ ob_start();
                     <span class="step-status">AKTIF</span>
                 </div>
 
-                <span class="step-arrow">→</span>
-
-                <div class="progress-step">
-                    <span class="step-number">2</span>
-                    <strong>2. Buat Profil Diri</strong>
-                </div>
+<span class="step-arrow">
+    <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+         stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M5 12h14"/><path d="M13 6l6 6-6 6"/>
+    </svg>
+</span>
+               <div class="progress-note">
+    <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+         stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>
+    </svg>
+    Hanya butuh 30 detik untuk verifikasi!
+</div>
 
             </div>
 
@@ -115,8 +122,15 @@ ob_start();
                 <div class="verify-heading">
 
                     <div class="verify-label">
-                        <span>♧ PENGGUNA BARU VOLTARA</span>
-                        <small>· Langkah 1 dari 2</small>
+<span>
+    <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+         stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="10" cy="8" r="4"/>
+        <path d="M2 21c0-4 3.6-7 8-7"/>
+        <path d="M19 8v6"/><path d="M16 11h6"/>
+    </svg>
+    PENGGUNA BARU VOLTARA
+</span>                        <small>· Langkah 1 dari 2</small>
                     </div>
 
                     <h1>Verifikasi Nomor HP</h1>
@@ -156,33 +170,51 @@ ob_start();
 
                     <div class="phone-field">
 
-                        <span class="country-flag">🇮🇩</span>
+    <div class="country-select">
 
-                        <select
-                            name="country_code"
-                            aria-label="Kode negara"
-                        >
-                            <option value="+62">+62</option>
-                        </select>
+        <svg class="flag-id" viewBox="0 0 24 16" aria-hidden="true">
+            <rect width="24" height="8" fill="#e11d2e"/>
+            <rect y="8" width="24" height="8" fill="#ffffff"/>
+        </svg>
 
-                        <input
-                            type="tel"
-                            id="phone"
-                            name="phone"
-                            placeholder="812-3456-7890"
-                            value=""
-                            required
-                        >
+        <select name="country_code" aria-label="Kode negara">
+            <option value="+62">+62</option>
+        </select>
 
-                        <span class="phone-valid">✓</span>
+        <svg class="select-chevron" viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="2.5"
+             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 9l6 6 6-6"/>
+        </svg>
 
-                    </div>
+    </div>
 
-                    <div class="phone-hint">
-                        <span>▤</span>
-                        Pastikan nomor terhubung dengan WhatsApp
-                        atau SMS aktif.
-                    </div>
+    <input
+        type="tel"
+        id="phone"
+        name="phone"
+        placeholder="812-3456-7890"
+        value=""
+        required
+    >
+
+    <span class="phone-valid">
+        <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"
+             aria-hidden="true">
+            <path d="M20 6L9 17l-5-5"/>
+        </svg>
+    </span>
+
+</div>
+
+<div class="phone-hint">
+    <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+         stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/>
+    </svg>
+    Pastikan nomor terhubung dengan WhatsApp atau SMS aktif.
+</div>
 
                     <!-- OTP METHOD -->
                     <div class="otp-method">
@@ -202,7 +234,12 @@ ob_start();
                                     <?= ($_SESSION['otp_method'] ?? 'whatsapp') === 'whatsapp' ? 'checked' : '' ?>
                                 >
 
-                                <span class="otp-icon">▤</span>
+<span class="otp-icon">
+    <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+         stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 12a8 8 0 0 1-11.6 7.1L3 21l1.9-6.2A8 8 0 1 1 21 12z"/>
+    </svg>
+</span>
 
                                 <span class="otp-option-text">
                                     <strong>Via WhatsApp</strong>
@@ -220,7 +257,12 @@ ob_start();
                                     <?= ($_SESSION['otp_method'] ?? '') === 'sms' ? 'checked' : '' ?>
                                 >
 
-                                <span class="otp-icon sms">▤</span>
+<span class="otp-icon sms">
+    <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+         stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>
+    </svg>
+</span>
 
                                 <span class="otp-option-text">
                                     <strong>Via SMS Biasa</strong>
@@ -236,7 +278,13 @@ ob_start();
                     <!-- PRIVACY INFO -->
                     <div class="privacy-note">
 
-                        <span class="privacy-icon">♧</span>
+<span class="privacy-icon">
+    <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+         stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="4" y="11" width="16" height="10" rx="2"/>
+        <path d="M8 11V7a4 4 0 0 1 8 0v4"/>
+    </svg>
+</span>
 
                         <p>
                             Privasi dan keamanan nomor handphonemu
@@ -282,9 +330,14 @@ ob_start();
                 <!-- PAYMENT CARD -->
                 <section class="payment-card">
 
-                    <span class="payment-badge">
-                        ▣ 100% PEMBAYARAN TUNAI
-                    </span>
+                   <span class="payment-badge">
+    <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+         stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="2" y="6" width="20" height="12" rx="2"/>
+        <circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01"/><path d="M18 12h.01"/>
+    </svg>
+    100% PEMBAYARAN TUNAI
+</span>
 
                     <h2>
                         Deal Harganya, Langsung
@@ -303,7 +356,12 @@ ob_start();
 
                         <div class="payment-feature">
 
-                            <span class="feature-icon dark">♧</span>
+<span class="feature-icon dark">
+    <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+         stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/>
+    </svg>
+</span>
 
                             <strong>Harga Pasti</strong>
 
@@ -316,7 +374,12 @@ ob_start();
 
                         <div class="payment-feature">
 
-                            <span class="feature-icon lime">▣</span>
+<span class="feature-icon lime">
+    <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+         stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/>
+    </svg>
+</span>
 
                             <strong>100% Listrik</strong>
 
@@ -337,7 +400,13 @@ ob_start();
                     <div class="security-header">
 
                         <div class="security-label">
-                            <span class="security-icon">◈</span>
+<span class="security-icon">
+    <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+         stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6l8-3z"/>
+        <path d="M9 12l2 2 4-4"/>
+    </svg>
+</span>
                             KEAMANAN AKUN
                         </div>
 

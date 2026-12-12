@@ -758,3 +758,52 @@
     box-sizing: border-box;
   }
 }
+
+.ui-icon {
+  width: 1em;
+  height: 1em;
+  flex-shrink: 0;
+  fill: none;
+  stroke: currentColor;
+  vertical-align: -0.125em;
+}
+
+.doc-tips-card h2,
+.doc-tip strong,
+.doc-security-card > strong,
+.doc-car-label,
+.doc-section-heading h2,
+.optional-upload {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.doc-tips-card h2 .ui-icon,
+.doc-section-heading h2 .ui-icon {
+  width: 18px;
+  height: 18px;
+}
+.doc-tip strong .ui-icon,
+.doc-security-card .ui-icon,
+.doc-car-label .ui-icon,
+.optional-upload .ui-icon {
+  width: 15px;
+  height: 15px;
+}
+.doc-step-number .ui-icon {
+  width: 14px;
+  height: 14px;
+}
+.upload-check .ui-icon {
+  width: 16px;
+  height: 16px;
+}
+.dropzone-icon .ui-icon {
+  width: 30px;
+  height: 30px;
+}
+.doc-help-icon .ui-icon {
+  width: 20px;
+  height: 20px;
+}

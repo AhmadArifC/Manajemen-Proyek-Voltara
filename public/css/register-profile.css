@@ -683,3 +683,118 @@
     font-size: 24px;
   }
 }
+
+.ui-icon {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+  vertical-align: -3px;
+}
+
+.step-number .ui-icon {
+  width: 14px;
+  height: 14px;
+  vertical-align: middle;
+}
+
+.camera-icon .ui-icon,
+.quiet-icon .ui-icon,
+.feature-icon .ui-icon {
+  width: 20px;
+  height: 20px;
+  vertical-align: middle;
+}
+
+.verified-check .ui-icon {
+  width: 17px;
+  height: 17px;
+}
+
+.new-user-badge,
+.verified-label,
+.progress-info,
+.field-hint,
+.cash-promo-badge,
+.security-top > span,
+.profile-submit,
+.verified-phone,
+.name-input {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.verified-phone,
+.name-input {
+  display: flex;
+}
+
+.verified-phone {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.verified-phone .country-select {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+  padding-right: 10px;
+  border-right: 1px solid #d7e2d5; /* garis pemisah seperti di login */
+}
+
+.verified-phone .flag-id {
+  width: 22px;
+  height: 15px;
+  flex-shrink: 0;
+  border-radius: 3px;
+  box-shadow: 0 0 0 1px rgba(0, 60, 43, 0.15);
+}
+
+.verified-phone .country-code {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.verified-phone .select-chevron {
+  width: 13px;
+  height: 13px;
+  color: #145b3d;
+}
+
+.verified-phone strong {
+  flex: 1;
+  min-width: 0;
+}
+
+.verified-check {
+  margin-left: auto;
+}
+
+.name-input .ui-icon {
+  color: #758078;
+}
+
+.field-hint {
+  display: flex;
+  align-items: flex-start;
+}
+
+.field-hint .ui-icon {
+  margin-top: 2px;
+}
+
+.profile-submit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.profile-submit .ui-icon {
+  width: 16px;
+  height: 16px;
+  vertical-align: middle;
+  color: #c5f34d; /* petir tetap lime seperti aturan lama .profile-submit span */
+}

@@ -38,6 +38,9 @@ $showHeader = true;
 $showFooter = true;
 
 $phoneNumber = $_SESSION['pending_phone'] ?? '+62 812-3456-7890';
+$phoneParts = explode(' ', trim($phoneNumber), 2);
+$phoneCode  = $phoneParts[0] ?? '+62';
+$phoneRest  = $phoneParts[1] ?? '';
 $error = $_SESSION['register_error'] ?? '';
 
 unset($_SESSION['register_error']);
@@ -50,11 +53,20 @@ ob_start();
     <!-- PROGRESS -->
     <div class="register-progress">
         <div class="progress-step completed">
-            <span class="step-number">✓</span>
-            <strong>1. Verifikasi Nomor HP</strong>
+<span class="step-number">
+    <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+         stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M20 6L9 17l-5-5"/>
+    </svg>
+</span>            <strong>1. Verifikasi Nomor HP</strong>
         </div>
 
-        <span class="progress-arrow">→</span>
+<span class="progress-arrow">
+    <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+         stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M5 12h14"/><path d="M13 6l6 6-6 6"/>
+    </svg>
+</span>
 
         <div class="progress-step active">
             <span class="step-number">2</span>
@@ -63,8 +75,12 @@ ob_start();
         </div>
 
         <span class="progress-info">
-            ◴ Hanya butuh 30 detik untuk selesai!
-        </span>
+    <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+         stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>
+    </svg>
+    Hanya butuh 30 detik untuk selesai!
+</span>
     </div>
 
     <div class="register-profile-grid">
@@ -87,8 +103,14 @@ ob_start();
 
             <div class="profile-heading">
                 <span class="new-user-badge">
-                    ◈ PENGGUNA BARU VOLTARA
-                </span>
+    <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+         stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="10" cy="8" r="4"/>
+        <path d="M2 21c0-4 3.6-7 8-7"/>
+        <path d="M19 8v6"/><path d="M16 11h6"/>
+    </svg>
+    PENGGUNA BARU VOLTARA
+</span>
                 <span class="last-step">· Langkah Terakhir</span>
 
                 <h1>Kenalan dulu, yuk!</h1>
@@ -119,16 +141,44 @@ ob_start();
                 <!-- NOMOR HP -->
                 <div class="field-heading">
                     <label>Nomor Handphone</label>
-                    <span class="verified-label">◉ Terverifikasi OTP</span>
-                </div>
+<span class="verified-label">
+    <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+         stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6l8-3z"/>
+        <path d="M9 12l2 2 4-4"/>
+    </svg>
+    Terverifikasi OTP
+</span>                </div>
 
                 <div class="verified-phone">
-                    <span>▯</span>
-                    <strong>
-                        <?= htmlspecialchars($phoneNumber) ?>
-                    </strong>
-                    <span class="verified-check">✓</span>
-                </div>
+
+    <div class="country-select">
+
+        <svg class="flag-id" viewBox="0 0 24 16" aria-hidden="true">
+            <rect width="24" height="8" fill="#e11d2e"/>
+            <rect y="8" width="24" height="8" fill="#ffffff"/>
+        </svg>
+
+        <span class="country-code"><?= htmlspecialchars($phoneCode) ?></span>
+
+        <svg class="select-chevron" viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="2.5"
+             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 9l6 6 6-6"/>
+        </svg>
+
+    </div>
+
+    <strong><?= htmlspecialchars($phoneRest) ?></strong>
+
+    <span class="verified-check">
+        <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 6L9 17l-5-5"/>
+        </svg>
+    </span>
+
+</div>
 
                 <!-- NAMA -->
                 <div class="profile-field">
@@ -138,8 +188,10 @@ ob_start();
                     </label>
 
                     <div class="name-input">
-                        <span>♙</span>
-                        <input
+<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+         stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/>
+    </svg>                        <input
                             type="text"
                             id="name"
                             name="name"
@@ -150,10 +202,14 @@ ob_start();
                         >
                     </div>
 
-                    <small class="field-hint">
-                        ⓘ Nama ini akan ditampilkan langsung kepada driver
-                        EV saat proses negosiasi dan titik jemput.
-                    </small>
+                 <small class="field-hint">
+    <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+         stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/>
+    </svg>
+    Nama ini akan ditampilkan langsung kepada driver
+    EV saat proses negosiasi dan titik jemput.
+</small>
                 </div>
 
                 <!-- AVATAR -->
@@ -164,8 +220,12 @@ ob_start();
                     </div>
 
                     <label for="avatar" class="avatar-upload">
-                        <span class="camera-icon">▧</span>
-                        <span>Unggah</span>
+<span class="camera-icon">
+    <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+         stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>
+    </svg>
+</span>                        <span>Unggah</span>
                     </label>
 
                     <input
@@ -184,8 +244,13 @@ ob_start();
                     </label>
 
                     <label class="quiet-option">
-                        <span class="quiet-icon">◉</span>
-
+<span class="quiet-icon">
+    <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+         stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M11 5L6 9H3v6h3l5 4V5z"/>
+        <path d="M22 9l-6 6"/><path d="M16 9l6 6"/>
+    </svg>
+</span>
                         <span class="quiet-description">
                             <strong>Mode Perjalanan Tenang (Quiet Ride)</strong>
                             <small>
@@ -217,8 +282,12 @@ ob_start();
 
                 <!-- SUBMIT -->
                 <button type="submit" class="profile-submit">
-                    Mulai Perjalanan Pertama <span>⚡</span>
-                </button>
+    Mulai Perjalanan Pertama
+    <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+         stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/>
+    </svg>
+</button>
 
                 <p class="profile-note">
                     Kamu bisa memperbarui foto atau data profilmu kapan saja
@@ -233,9 +302,14 @@ ob_start();
 
             <section class="cash-promo">
 
-                <span class="cash-promo-badge">
-                    ▣ 100% PEMBAYARAN TUNAI
-                </span>
+              <span class="cash-promo-badge">
+    <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+         stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="2" y="6" width="20" height="12" rx="2"/>
+        <circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01"/><path d="M18 12h.01"/>
+    </svg>
+    100% PEMBAYARAN TUNAI
+</span>
 
                 <h2>Deal Harganya, Langsung Bayar di Tempat.</h2>
 
@@ -249,16 +323,24 @@ ob_start();
                 <div class="promo-features">
 
                     <div class="promo-feature">
-                        <span class="feature-icon">♧</span>
-                        <strong>Harga Pasti</strong>
+<span class="feature-icon">
+    <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+         stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/>
+    </svg>
+</span>                        <strong>Harga Pasti</strong>
                         <small>
                             Sesuai kesepakatan awal tanpa biaya tersembunyi.
                         </small>
                     </div>
 
                     <div class="promo-feature">
-                        <span class="feature-icon">▣</span>
-                        <strong>100% Listrik</strong>
+<span class="feature-icon">
+    <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+         stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/>
+    </svg>
+</span>                        <strong>100% Listrik</strong>
                         <small>
                             Nol emisi knalpot, senyap dan bebas polusi.
                         </small>
@@ -270,8 +352,14 @@ ob_start();
             <section class="security-promo">
 
                 <div class="security-top">
-                    <span>◈ KEAMANAN AKUN</span>
-                    <strong>Bebas Password</strong>
+<span>
+    <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+         stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6l8-3z"/>
+        <path d="M9 12l2 2 4-4"/>
+    </svg>
+    KEAMANAN AKUN
+</span>                    <strong>Bebas Password</strong>
                 </div>
 
                 <h2>Akses Cepat & Aman Tanpa Kata Sandi</h2>

@@ -201,6 +201,7 @@ CREATE TABLE `users` (
   `password_hash` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT 'hanya untuk admin; penumpang/driver masuk via OTP',
   `role` enum('penumpang','driver','admin') COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'penumpang',
   `foto` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+    `quiet_ride` tinyint(1) NOT NULL DEFAULT '0',
   `is_verified` tinyint(1) NOT NULL DEFAULT '0',
   `created_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
@@ -209,12 +210,12 @@ CREATE TABLE `users` (
 -- Dumping data for table `users`
 --
 
-INSERT INTO `users` (`id_users`, `nama`, `email`, `no_hp`, `password_hash`, `role`, `foto`, `is_verified`, `created_at`) VALUES
-(1, 'Dimas Pratama', NULL, '6281200000001', NULL, 'penumpang', NULL, 1, '2026-11-17 19:30:00'),
-(2, 'Hendra Gunawan', NULL, '6281200000002', NULL, 'driver', NULL, 1, '2026-11-16 10:00:00'),
-(3, 'Nabila', NULL, '6285856565199', NULL, 'penumpang', NULL, 1, '2026-11-18 14:49:00'),
-(4, 'Admin Voltara', 'admin@voltara.com', '6281200000099', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'admin', NULL, 1, '2026-11-16 09:00:00'),
-(5, 'Rudi Hartono', NULL, '6281200000005', NULL, 'driver', NULL, 1, '2026-11-18 15:00:00');
+INSERT INTO `users` (`id_users`, `nama`, `email`, `no_hp`, `password_hash`, `role`, `foto`, `quiet_ride`, `is_verified`, `created_at`) VALUES
+(1, 'Dimas Pratama', NULL, '6281200000001', NULL, 'penumpang', NULL, 0, 1, '2026-11-17 19:30:00'),
+(2, 'Hendra Gunawan', NULL, '6281200000002', NULL, 'driver', NULL, 0, 1, '2026-11-16 10:00:00'),
+(3, 'Nabila', NULL, '6285856565199', NULL, 'penumpang', NULL, 0, 1, '2026-11-18 14:49:00'),
+(4, 'Admin Voltara', 'admin@voltara.com', '6281200000099', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'admin', NULL, 0, 1, '2026-11-16 09:00:00'),
+(5, 'Rudi Hartono', NULL, '6281200000005', NULL, 'driver', NULL, 0, 1, '2026-11-18 15:00:00');
 
 --
 -- Indexes for dumped tables

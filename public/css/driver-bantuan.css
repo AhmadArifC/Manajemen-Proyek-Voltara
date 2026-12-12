@@ -1,3 +1,6 @@
+/* HARUS di baris paling atas: memuat gaya kerangka dp-* (sidebar, main, footer) */
+@import url("driver-pendapatan.css");
+
 :root {
   --db-dark: #003c2b;
   --db-green: #145a3f;
@@ -8,280 +11,16 @@
   --db-muted: #758078;
 }
 
-.db-shell,
-.db-shell * {
+.db-content,
+.db-content *,
+.db-modal,
+.db-modal * {
   box-sizing: border-box;
 }
 
-.db-shell {
-  min-height: 100vh;
-  background: var(--db-bg);
-  color: var(--db-text);
-  font-family: "Inter", sans-serif;
-}
-
-/* SIDEBAR */
-
-.db-sidebar {
-  position: fixed;
-  z-index: 60;
-  inset: 0 auto 0 0;
-  width: 190px;
-  display: flex;
-  flex-direction: column;
-  padding: 22px 15px 18px;
-  background: #eaf4eb;
-}
-
-.db-logo {
-  margin: 0 0 35px 30px;
-  color: var(--db-green);
-  font-size: 21px;
-  font-weight: 900;
-  letter-spacing: -1px;
-  text-decoration: none;
-}
-
-.db-logo span {
-  color: #9acb36;
-}
-
-.db-sidebar-nav {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.db-nav-link {
-  min-height: 34px;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 0 10px;
-  border-radius: 7px;
-  color: #58675d;
-  font-size: 10px;
-  font-weight: 700;
-  text-decoration: none;
-  transition: 0.2s;
-}
-
-.db-nav-link > span {
-  width: 14px;
-  font-size: 14px;
-  text-align: center;
-}
-
-.db-nav-link:hover,
-.db-nav-link.active {
-  background: var(--db-lime);
-  color: var(--db-dark);
-}
-
-.db-mode-link {
-  min-height: 33px;
-  display: flex;
-  align-items: center;
-  padding: 0 10px;
-  margin-top: 5px;
-  border-radius: 7px;
-  background: var(--db-green);
-  color: var(--db-lime);
-  font-size: 9px;
-  font-weight: 800;
-  text-decoration: none;
-}
-
-.db-battery-card {
-  padding: 12px 10px;
-  margin-top: auto;
-  border-radius: 9px;
-  background: rgba(255, 255, 255, 0.45);
-}
-
-.db-battery-heading {
-  display: flex;
-  justify-content: space-between;
-  color: #647268;
-  font-size: 8px;
-}
-
-.db-battery-track {
-  height: 6px;
-  overflow: hidden;
-  margin-top: 8px;
-  border-radius: 10px;
-  background: #dce7d9;
-}
-
-.db-battery-track span {
-  height: 100%;
-  display: block;
-  border-radius: inherit;
-  background: #b9e94d;
-}
-
-.db-battery-card p {
-  margin: 7px 0 0;
-  color: #87948a;
-  font-size: 8px;
-}
-
-/* MAIN & TOPBAR */
-
-.db-main {
-  min-height: 100vh;
-  margin-left: 190px;
-}
-
-.db-topbar {
-  height: 58px;
-  display: flex;
-  align-items: center;
-  gap: 22px;
-  padding: 0 20px;
-  border-bottom: 1px solid #edf2ed;
-  background: rgba(255, 255, 255, 0.75);
-}
-
-.db-online {
-  height: 30px;
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  padding: 0 10px;
-  border-radius: 20px;
-  background: white;
-}
-
-.db-online-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: #728d19;
-}
-
-.db-online strong {
-  font-size: 9px;
-}
-
-.db-online-check {
-  width: 19px;
-  height: 19px;
-  display: grid;
-  place-items: center;
-  margin-left: 4px;
-  border-radius: 50%;
-  background: var(--db-lime);
-  color: var(--db-dark);
-  font-size: 10px;
-  font-weight: 900;
-}
-
-.db-today-income {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-}
-
-.db-today-income > span {
-  color: #718c25;
-  font-size: 15px;
-}
-
-.db-today-income small,
-.db-today-income strong {
-  display: block;
-}
-
-.db-today-income small {
-  color: #77847a;
-  font-size: 7px;
-  font-weight: 800;
-}
-
-.db-today-income strong {
-  margin-top: 2px;
-  color: var(--db-dark);
-  font-size: 10px;
-}
-
-.db-topbar-spacer {
-  flex: 1;
-}
-
-.db-notification {
-  position: relative;
-  width: 28px;
-  height: 28px;
-  border: 0;
-  background: transparent;
-  color: #53685a;
-  font-size: 17px;
-  cursor: pointer;
-}
-
-.db-notification i {
-  position: absolute;
-  top: 3px;
-  right: 3px;
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: #d43b32;
-}
-
-.db-profile {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  padding: 4px 7px 4px 10px;
-  border-radius: 9px;
-  background: white;
-}
-
-.db-profile > div {
-  text-align: right;
-}
-
-.db-profile strong,
-.db-profile span {
-  display: block;
-}
-
-.db-profile strong {
-  color: #263b2e;
-  font-size: 9px;
-}
-
-.db-profile > div span {
-  margin-top: 3px;
-  color: #7b897e;
-  font-size: 8px;
-}
-
-.db-profile-avatar {
-  width: 25px;
-  height: 25px;
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-  background: var(--db-dark);
-  color: white;
-  font-size: 9px;
-  font-weight: 800;
-}
-
-.db-mobile-menu {
-  display: none;
-}
-
-/* CONTENT */
-
+/* Padding dan lebar ditangani .dp-content dari driver-pendapatan.css */
 .db-content {
-  max-width: 1500px;
-  padding: 0 15px 25px;
-  margin: 0 auto;
+  color: var(--db-text);
 }
 
 /* HERO */
@@ -819,6 +558,10 @@
   padding: 0 12px 12px;
 }
 
+.db-faq-answer[hidden] {
+  display: none !important;
+}
+
 .db-faq-answer p {
   margin: 0;
   color: #6b786e;
@@ -1036,7 +779,7 @@
   flex-direction: column;
   gap: 7px;
   padding: 0;
-  margin: 11px 0;
+  margin: 12px 0 14px;
   list-style: none;
 }
 
@@ -1255,14 +998,6 @@
 /* RESPONSIVE */
 
 @media (max-width: 1050px) {
-  .db-sidebar {
-    width: 175px;
-  }
-
-  .db-main {
-    margin-left: 175px;
-  }
-
   .db-support-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -1278,47 +1013,6 @@
 }
 
 @media (max-width: 760px) {
-  .db-sidebar {
-    width: 235px;
-    transform: translateX(-100%);
-    transition: transform 0.25s ease;
-    box-shadow: 5px 0 25px rgba(0, 0, 0, 0.08);
-  }
-
-  .db-sidebar.show {
-    transform: translateX(0);
-  }
-
-  .db-main {
-    margin-left: 0;
-  }
-
-  .db-topbar {
-    height: 55px;
-    gap: 9px;
-    padding: 0 10px;
-  }
-
-  .db-mobile-menu {
-    display: block;
-    border: 0;
-    background: transparent;
-    color: var(--db-dark);
-    font-size: 20px;
-  }
-
-  .db-profile > div {
-    display: none;
-  }
-
-  .db-profile {
-    padding: 3px;
-  }
-
-  .db-content {
-    padding: 0 10px 20px;
-  }
-
   .db-hero {
     padding: 20px 16px;
   }
@@ -1345,10 +1039,6 @@
 
   .db-ticket-card {
     grid-column: auto;
-  }
-
-  .db-guide-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .db-section-heading {
@@ -1390,40 +1080,20 @@
   .db-office-heading h2 {
     font-size: 16px;
   }
-
-  .db-topbar {
-    gap: 7px;
-  }
-
-  .db-today-income small {
-    font-size: 6px;
-  }
-
-  .db-today-income strong {
-    font-size: 9px;
-  }
 }
 
 /* PRINT */
 @media print {
-  .db-sidebar,
-  .db-topbar,
+  .dp-sidebar,
+  .dd-topbar,
   .db-protection-banner > button,
   .db-modal,
   .db-toast {
     display: none !important;
   }
 
-  .db-main {
-    margin-left: 0;
-  }
-
-  .db-content {
-    max-width: none;
-  }
-
-  .db-shell {
-    background: white;
+  .dp-main {
+    margin-left: 0 !important;
   }
 
   .db-support-card,
@@ -1432,4 +1102,100 @@
   .db-faq-item {
     break-inside: avoid;
   }
+}
+
+.ui-icon {
+  width: 1em;
+  height: 1em;
+  flex-shrink: 0;
+  fill: none;
+  stroke: currentColor;
+  vertical-align: -0.125em;
+}
+
+.dp-side-icon,
+.db-support-icon,
+.db-guide-icon,
+.db-protection-icon,
+.db-modal-close,
+.db-faq-arrow,
+.db-map-pin {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dp-side-icon .ui-icon {
+  width: 20px;
+  height: 20px;
+}
+.db-support-icon .ui-icon,
+.db-guide-icon .ui-icon {
+  width: 22px;
+  height: 22px;
+}
+.db-protection-icon .ui-icon {
+  width: 26px;
+  height: 26px;
+}
+.db-modal-close .ui-icon {
+  width: 18px;
+  height: 18px;
+}
+.db-faq-arrow .ui-icon {
+  width: 16px;
+  height: 16px;
+}
+.db-map-pin .ui-icon {
+  width: 26px;
+  height: 26px;
+}
+
+.db-hero-label,
+.db-small-badge,
+.db-section-eyebrow,
+.db-support-button,
+.db-ticket-button,
+.db-guide-link,
+.db-map-caption,
+.db-directions-button,
+.db-protection-banner button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.db-hero-label .ui-icon,
+.db-support-button .ui-icon,
+.db-ticket-button .ui-icon,
+.db-guide-link .ui-icon,
+.db-map-caption .ui-icon,
+.db-directions-button .ui-icon,
+.db-protection-banner button .ui-icon {
+  width: 14px;
+  height: 14px;
+}
+
+.db-search-form > span .ui-icon {
+  width: 18px;
+  height: 18px;
+}
+
+.status-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.db-directions-button {
+  display: flex; /* ganti inline-flex agar melebar penuh */
+  width: 100%;
+  min-height: 36px;
+  padding: 9px 14px;
+  margin-top: 4px;
+  gap: 7px;
+  justify-content: center;
+  align-items: center;
 }

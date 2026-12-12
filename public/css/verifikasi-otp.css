@@ -385,3 +385,45 @@
     font-size: 9px;
   }
 }
+
+.ui-icon {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  vertical-align: -2px;
+}
+
+.change-number,
+.electric-badge,
+.security-badge,
+.otp-phone,
+.otp-status,
+.otp-security-note,
+.otp-emission {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.otp-resend p {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.cash-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cash-icon .ui-icon {
+  width: 20px;
+  height: 20px;
+}
+
+.otp-status .ui-icon {
+  width: 15px;
+  height: 15px;
+}

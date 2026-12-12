@@ -31,8 +31,11 @@ $initials     = $initials ?? 'DR';
     </div>
 
     <div class="dd-top-income" id="pendapatan">
-        <span class="dd-income-icon">▣</span>
-        <div>
+<span class="dd-income-icon">
+    <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01"/><path d="M18 12h.01"/>
+    </svg>
+</span>             <div>
             <small>TUNAI HARI INI</small>
             <strong>Rp 348.000</strong>
         </div>
@@ -40,11 +43,13 @@ $initials     = $initials ?? 'DR';
 
     <div class="dd-top-spacer"></div>
 
-    <button type="button"
+       <button type="button"
             class="dd-notification"
             id="ddNotification"
             aria-label="Notifikasi">
-        ♧
+        <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8z"/><path d="M10 20a2 2 0 0 0 4 0"/>
+        </svg>
         <i></i>
     </button>
 

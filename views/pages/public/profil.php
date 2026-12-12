@@ -23,6 +23,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 $pageTitle = 'VOLTARA - Profil Saya';
 $pageCss = 'register-profile.css';
+$pageJs = 'public/profil.js';$pageCss = 'register-profile.css';
 $activePage = '';
 $showHeader = true;
 $showFooter = true;
@@ -38,8 +39,11 @@ ob_start();
 
             <div class="profile-heading">
                 <span class="new-user-badge">
-                    ◈ MANAJEMEN PROFIL AKUN
-                </span>
+    <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/>
+    </svg>
+    MANAJEMEN PROFIL AKUN
+</span>
                 <span class="last-step">· <?= htmlspecialchars($user['status']) ?></span>
 
                 <h1>Profil Akun VOLTARA</h1>
@@ -66,14 +70,41 @@ ob_start();
 
                 <div class="field-heading">
                     <label>Nomor Handphone</label>
-                    <span class="verified-label">◉ Terverifikasi OTP</span>
-                </div>
+<span class="verified-label">
+    <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/>
+    </svg>
+    Terverifikasi OTP
+</span>                </div>
 
-                <div class="verified-phone">
-                    <span>▯</span>
-                    <strong><?= htmlspecialchars($user['phone']) ?></strong>
-                    <span class="verified-check">✓</span>
-                </div>
+                <?php
+$rawPhone = preg_replace('/\D/', '', (string) $user['phone']);
+$rawPhone = preg_replace('/^(62|0)/', '', $rawPhone);
+?>
+
+<div class="verified-phone">
+
+    <span class="country-code">
+        <svg class="flag-id" viewBox="0 0 24 16" aria-hidden="true">
+            <rect width="24" height="8" fill="#e70011"/>
+            <rect y="8" width="24" height="8" fill="#ffffff"/>
+            <rect x="0.5" y="0.5" width="23" height="15" rx="2" fill="none" stroke="rgba(0,0,0,.15)"/>
+        </svg>
+        <strong>+62</strong>
+        <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 9l6 6 6-6"/>
+        </svg>
+    </span>
+
+    <strong class="phone-number"><?= htmlspecialchars($rawPhone) ?></strong>
+
+    <span class="verified-check">
+        <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 6L9 17l-5-5"/>
+        </svg>
+    </span>
+
+</div>
 
                 <div class="profile-field">
                     <label for="name">
@@ -81,7 +112,9 @@ ob_start();
                         <span>*</span>
                     </label>
                     <div class="name-input">
-                        <span>♙</span>
+                        <span> <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/>
+        </svg></span>
                         <input
                             type="text"
                             id="name"
@@ -98,8 +131,11 @@ ob_start();
                         Alamat Email <small style="font-weight:400;color:#64748b;">(Opsional, untuk struk perjalanan)</small>
                     </label>
                     <div class="name-input">
-                        <span>✉</span>
-                        <input
+<span>
+    <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>
+    </svg>
+</span>                        <input
                             type="email"
                             id="email"
                             name="email"
@@ -117,8 +153,11 @@ ob_start();
                     </div>
 
                     <label for="avatar" class="avatar-upload">
-                        <span class="camera-icon">▧</span>
-                        <span id="avatarLabel"><?= !empty($dbRow['foto']) ? 'Ganti Foto' : 'Unggah Foto' ?></span>
+<span class="camera-icon">
+    <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>
+    </svg>
+</span>                        <span id="avatarLabel"><?= !empty($dbRow['foto']) ? 'Ganti Foto' : 'Unggah Foto' ?></span>
                     </label>
 
                     <input
@@ -136,8 +175,11 @@ ob_start();
                     </label>
 
                     <label class="quiet-option">
-                        <span class="quiet-icon">◉</span>
-                        <span class="quiet-description">
+<span class="quiet-icon">
+    <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M11 5L6 9H3v6h3l5 4z"/><path d="M16 9l5 6"/><path d="M21 9l-5 6"/>
+    </svg>
+</span>                        <span class="quiet-description">
                             <strong>Mode Perjalanan Tenang (Quiet Ride)</strong>
                             <small>
                                 Driver hanya berbicara untuk hal konfirmasi rute penting.
@@ -153,8 +195,11 @@ ob_start();
                 </div>
 
                 <button type="submit" class="profile-submit">
-                    Simpan Perubahan Profil <span>✓</span>
-                </button>
+    Simpan Perubahan Profil
+    <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M20 6L9 17l-5-5"/>
+    </svg>
+</button>
 
             </form>
         </section>
@@ -163,8 +208,11 @@ ob_start();
 
             <section class="cash-promo">
                 <span class="cash-promo-badge">
-                    ⚡ STATUS KEMITRAAN DRIVER
-                </span>
+    <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/>
+    </svg>
+    STATUS KEMITRAAN DRIVER
+</span>
 
                 <h2>
                     <?php if (!$user['is_driver']): ?>

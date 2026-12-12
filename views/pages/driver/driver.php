@@ -68,8 +68,11 @@ ob_start();
         <div class="driver-left">
 
             <span class="driver-main-badge">
-                ◉ MITRA PENGEMUDI RESMI · 100% MOBIL LISTRIK (RODA 4)
-            </span>
+    <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/>
+    </svg>
+    MITRA PENGEMUDI RESMI · 100% MOBIL LISTRIK (RODA 4)
+</span>
 
             <h1>
                 Nyetir Tenang, Rezeki
@@ -89,8 +92,11 @@ ob_start();
             <div class="driver-benefits">
 
                 <article class="driver-benefit">
-                    <span class="benefit-symbol lime">♧</span>
-                    <h3>0% Komisi Tetap</h3>
+<span class="benefit-symbol lime">
+    <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.5 19 2c1 2 2 4.2 2 8 0 5.5-4.8 10-10 10z"/><path d="M2 21c0-3 1.9-5.4 5.1-6C9.5 14.5 12 13 13 12"/>
+    </svg>
+</span>                    <h3>0% Komisi Tetap</h3>
                     <p>
                         Semua hasil kesepakatan ongkos diterima utuh,
                         tanpa potongan admin per trip.
@@ -98,8 +104,12 @@ ob_start();
                 </article>
 
                 <article class="driver-benefit">
-                    <span class="benefit-symbol green">↕</span>
-                    <h3>Fleksibilitas Nego</h3>
+
+<span class="benefit-symbol green">
+    <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M8 4v16"/><path d="M4 8l4-4 4 4"/><path d="M16 20V4"/><path d="M12 16l4 4 4-4"/>
+    </svg>
+</span>                    <h3>Fleksibilitas Nego</h3>
                     <p>
                         Berhak tawar balik tawaran penumpang sesuai
                         rute dan kondisi kapasitas baterai Anda.
@@ -107,8 +117,12 @@ ob_start();
                 </article>
 
                 <article class="driver-benefit">
-                    <span class="benefit-symbol blue">▣</span>
-                    <h3>SPKLU Prioritas</h3>
+
+<span class="benefit-symbol blue">
+    <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/>
+    </svg>
+</span>                    <h3>SPKLU Prioritas</h3>
                     <p>
                         Akses fast-charging rekanan resmi dengan
                         jalur reservasi tanpa antre dan diskon tarif.
@@ -121,8 +135,12 @@ ob_start();
             <section class="income-card">
 
                 <div class="income-heading">
-                    <strong>▣ SIMULASI ESTIMASI PENDAPATAN BERSIH</strong>
-                    <span>Kalkulator Real-time</span>
+<strong>
+    <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8"/><path d="M8 12h.01"/><path d="M12 12h.01"/><path d="M16 12h.01"/><path d="M8 16h.01"/><path d="M12 16h.01"/><path d="M16 16h.01"/>
+    </svg>
+    SIMULASI ESTIMASI PENDAPATAN BERSIH
+</strong>                    <span>Kalkulator Real-time</span>
                 </div>
 
                 <div class="income-content">
@@ -166,8 +184,11 @@ ob_start();
                 <div class="income-comparison">
 
                     <div class="comparison-other">
-                        <strong>⊗</strong>
-                        <span>
+<strong>
+    <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="9"/><path d="M9 9l6 6"/><path d="M15 9l-6 6"/>
+    </svg>
+</strong>                        <span>
                             Aplikasi Lain: Terpotong
                             <b>20% - 30%</b>
                             <br>
@@ -176,8 +197,11 @@ ob_start();
                     </div>
 
                     <div class="comparison-voltara">
-                        <strong>✓</strong>
-                        <span>
+<strong>
+    <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M20 6L9 17l-5-5"/>
+    </svg>
+</strong>                        <span>
                             Mitra VOLTARA:
                             <b>100% Hak Pengemudi</b>,
                             Rp0 komisi
@@ -237,8 +261,12 @@ ob_start();
                     <div class="testimonial-heading">
                         <strong>Pak Hendra Gunawan</strong>
                         <span>Mitra Driver Surabaya</span>
-                        <small>▣ L 2042 EV</small>
-                    </div>
+<small>
+    <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="2" y="7" width="20" height="10" rx="2"/><path d="M6 12h4"/><path d="M14 12h4"/>
+    </svg>
+    L 2042 EV
+</small>                    </div>
 
                     <p>
                         "Nyetir Zenix EV di VOLTARA enak banget.
@@ -271,9 +299,12 @@ ob_start();
 
 </div>
 
-                <span class="driver-secure-badge">
-                    ◉ MASUK CEPAT & AMAN
-                </span>
+              <span class="driver-secure-badge">
+    <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/>
+    </svg>
+    MASUK CEPAT & AMAN
+</span>
 
                 <h2>Mulai Perjalanan Hijau</h2>
 
@@ -304,11 +335,19 @@ ob_start();
 
                     <div class="driver-phone-input">
 
-                        <div class="country-code">
-                            <span>🇮🇩</span>
-                            <strong>+62</strong>
-                            <span class="country-arrow">⌄</span>
-                        </div>
+                       <div class="country-code">
+    <svg class="flag-id" viewBox="0 0 24 16" aria-hidden="true">
+        <rect width="24" height="8" fill="#e70011"/>
+        <rect y="8" width="24" height="8" fill="#ffffff"/>
+        <rect x="0.5" y="0.5" width="23" height="15" rx="2" fill="none" stroke="rgba(0,0,0,.15)"/>
+    </svg>
+    <strong>+62</strong>
+    <span class="country-arrow">
+        <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 9l6 6 6-6"/>
+        </svg>
+    </span>
+</div>
 
                         <input
                             type="tel"
@@ -319,14 +358,19 @@ ob_start();
                             required
                         >
 
-                        <span class="phone-valid">✓</span>
-
+<span class="phone-valid">
+    <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M20 6L9 17l-5-5"/>
+    </svg>
+</span>
                     </div>
 
-                    <small class="driver-phone-hint">
-                        ▣ Pastikan nomor terhubung dengan WhatsApp
-                        atau SMS aktif.
-                    </small>
+                   <small class="driver-phone-hint">
+    <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="9"/><path d="M12 8h.01"/><path d="M11 12h1v4h1"/>
+    </svg>
+    Pastikan nomor terhubung dengan WhatsApp atau SMS aktif.
+</small>
 
                     <!-- METODE OTP -->
                     <div class="otp-heading">
@@ -344,8 +388,11 @@ ob_start();
                                 checked
                             >
 
-                            <span class="otp-method-icon">▤</span>
-
+<span class="otp-method-icon">
+    <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 12a9 9 0 0 1-13.4 7.8L3 21l1.3-4.4A9 9 0 1 1 21 12z"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.5-2-1-1 .8a4 4 0 0 1-2-2l.8-1-1-2z"/>
+    </svg>
+</span>
                             <span class="otp-method-text">
                                 <strong>Via WhatsApp</strong>
                                 <small>Instan · Disarankan</small>
@@ -361,8 +408,11 @@ ob_start();
                                 value="sms"
                             >
 
-                            <span class="otp-method-icon sms-icon">▤</span>
-
+<span class="otp-method-icon sms-icon">
+    <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h8"/>
+    </svg>
+</span>
                             <span class="otp-method-text">
                                 <strong>Via SMS Biasa</strong>
                                 <small>Standar Operator</small>

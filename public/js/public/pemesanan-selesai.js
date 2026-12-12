@@ -41,7 +41,7 @@ document.addEventListener("DOMContentLoaded", function () {
     duration: "1j 15m",
     driverName: "Pak Hendra",
     price: 38000,
-    statusLabel: "SELESAI (TUNAI)"
+    statusLabel: "SELESAI (TUNAI)",
   };
 
   const order = Object.assign({}, defaultOrder, activeOrder || {});
@@ -70,7 +70,10 @@ document.addEventListener("DOMContentLoaded", function () {
   setText("receiptDriverName", order.driverName);
   setText("receiptNegotiatedFare", formatRupiah(order.price));
   setText("receiptFinalTotal", formatRupiah(order.price));
-  setText("receiptCashNote", "Dibayarkan langsung ke " + order.driverName + " di lokasi");
+  setText(
+    "receiptCashNote",
+    "Dibayarkan langsung ke " + order.driverName + " di lokasi",
+  );
 
   // Render Riwayat Perjalanan Terkini (orderan aktif di paling atas)
   const historyListEl = document.getElementById("recentHistoryList");
@@ -85,39 +88,50 @@ document.addEventListener("DOMContentLoaded", function () {
       historyItems = [];
     }
 
+    const carIcon =
+      '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      '<path d="M5 17H3v-5l2-5h14l2 5v5h-2"/><path d="M3 12h18"/><circle cx="7.5" cy="17" r="2"/><circle cx="16.5" cy="17" r="2"/><path d="M9.5 17h5"/></svg>';
+
     const currentItem = {
       route: order.pickupTitle + " → " + order.destTitle,
-      meta: "Hari Ini, " + order.pickupTime + " • " + (order.vehicleShort || "VOLTARA Car"),
-      status: "● SELESAI (TUNAI)",
+      meta:
+        "Hari Ini, " +
+        order.pickupTime +
+        " • " +
+        (order.vehicleShort || "VOLTARA Car"),
+      status: "SELESAI (TUNAI)",
       price: formatRupiah(order.price),
-      isCurrent: true
+      isCurrent: true,
     };
 
     const previousSample = {
       route: "SCBD Jakarta → Pondok Indah",
       meta: "10 Nov 2025, 17:15 WIB • VOLTARA Car",
-      status: "● SELESAI",
+      status: "SELESAI",
       price: "Rp35.000",
-      isCurrent: false
+      isCurrent: false,
     };
 
     const combined = [currentItem].concat(
       Array.isArray(historyItems) && historyItems.length > 0
         ? historyItems.slice(0, 3)
-        : [previousSample]
+        : [previousSample],
     );
 
     historyListEl.innerHTML = combined
       .map(function (item, idx) {
+        // Hapus "●" jika data lama dari localStorage masih membawanya
+        const statusText = String(item.status || "").replace(/^●\s*/, "");
+
         return `
           <div class="history-item-card ${idx === 0 ? "is-current" : ""}">
-            <div class="history-item-icon" aria-hidden="true">
-              <i class="fa-solid ${idx === 0 ? "fa-car" : "fa-car-side"}"></i>
-            </div>
+            <div class="history-item-icon" aria-hidden="true">${carIcon}</div>
             <div class="history-item-info">
               <strong>${escapeHtml(item.route)}</strong>
               <p>${escapeHtml(item.meta)}</p>
-              <span class="history-status-text">${escapeHtml(item.status)}</span>
+              <span class="history-status-text">
+                <i class="status-dot"></i> ${escapeHtml(statusText)}
+              </span>
             </div>
             <strong class="history-item-price">${escapeHtml(item.price)}</strong>
           </div>
@@ -138,7 +152,11 @@ document.addEventListener("DOMContentLoaded", function () {
   const sendEmailBtn = document.getElementById("sendEmailBtn");
   if (sendEmailBtn) {
     sendEmailBtn.addEventListener("click", function () {
-      alert("Struk perjalanan " + order.receiptNumber + " telah dijadwalkan untuk dikirim ke email akun kamu.");
+      alert(
+        "Struk perjalanan " +
+          order.receiptNumber +
+          " telah dijadwalkan untuk dikirim ke email akun kamu.",
+      );
     });
   }
 });

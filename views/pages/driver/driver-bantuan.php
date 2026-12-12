@@ -1,8 +1,8 @@
-
 <?php
 /**
  * views/pages/driver/driver-bantuan.php
  * Halaman Pusat Bantuan Mitra VOLTARA
+ * Kerangka (sidebar + header) disamakan dengan driver-pendapatan.php
  */
 
 require_once __DIR__ . '/../../../bootstrap.php';
@@ -15,11 +15,22 @@ $base = BASE_URL;
 
 $user = requireDriverPage(true);
 
-$driverName = $user['name'] ?: 'Mitra Driver';
-$vehicleName = $user['vehicle_name'] ?: 'EV';
+$driverName   = $user['name'] ?: 'Mitra Driver';
+$vehicleName  = $user['vehicle_name'] ?: 'EV';
 $vehiclePlate = $user['vehicle_plate'] ?: '-';
 
-$driverInitial = strtoupper(substr($driverName, 0, 1));
+// Inisial untuk avatar (dipakai komponen driver-header.php)
+$initials  = 'DR';
+$nameParts = preg_split('/\s+/', trim($driverName));
+
+if (count($nameParts) >= 2) {
+    $initials = strtoupper(
+        substr($nameParts[0], 0, 1) .
+        substr($nameParts[1], 0, 1)
+    );
+} elseif (!empty($nameParts[0])) {
+    $initials = strtoupper(substr($nameParts[0], 0, 2));
+}
 
 // ========================================
 // DATA DASHBOARD DRIVER
@@ -40,14 +51,17 @@ $pageTitle = 'VOLTARA - Bantuan Mitra';
 $pageCss = 'driver-bantuan.css';
 $pageJs = 'driver/driver-bantuan.js';
 
+// Header driver bersama (sama seperti halaman pendapatan)
+$headerCss = 'driver-dashboard.css';
+$headerJs = '';
+
 $activePage = '';
 $isLoginPage = false;
 $isPublicPage = false;
 
-// Jangan panggil header global.
-// Halaman ini memiliki sidebar dan topbar sendiri.
+// Halaman ini memiliki sidebar, header, dan footer sendiri
 $showHeader = false;
-$showFooter = true;
+$showFooter = false;
 
 // ========================================
 // DATA TOPIK PANDUAN
@@ -138,139 +152,84 @@ $faqs = [
 ob_start();
 ?>
 
-<div class="db-shell">
+<div class="dp-shell">
 
     <!-- SIDEBAR -->
-    <aside class="db-sidebar" id="dbSidebar">
+    <aside class="dp-sidebar" id="ddSidebar">
 
-        <a
-            href="<?= htmlspecialchars($base) ?>/views/pages/landing.php"
-            class="db-logo"
-        >
+        <a href="<?= htmlspecialchars($base) ?>/views/pages/driver/driver-dashboard.php"
+           class="dp-logo">
             VOLT<span>ARA</span>
         </a>
 
-        <nav class="db-sidebar-nav">
+        <nav class="dp-sidebar-nav">
 
-            <a
-                href="<?= htmlspecialchars($base) ?>/views/pages/driver/driver-dashboard.php"
-                class="db-nav-link"
-            >
-                <span>◉</span>
-                Order Aktif
+            <a href="<?= htmlspecialchars($base) ?>/views/pages/driver/driver-dashboard.php"
+               class="dp-side-link">
+<span class="dp-side-icon">
+    <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 2v3"/><path d="M12 19v3"/><path d="M2 12h3"/><path d="M19 12h3"/>
+    </svg>
+</span>                <span>Orderan Aktif</span>
             </a>
 
-            <a
-                href="<?= htmlspecialchars($base) ?>/views/pages/driver/driver-pendapatan.php"
-                class="db-nav-link"
-            >
-                <span>▣</span>
-                Pendapatan & Tunai
+            <a href="<?= htmlspecialchars($base) ?>/views/pages/driver/driver-pendapatan.php"
+               class="dp-side-link">
+<span class="dp-side-icon">
+    <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01"/><path d="M18 12h.01"/>
+    </svg>
+</span>                <span>Pendapatan & Tunai</span>
             </a>
 
-            <a
-                href="<?= htmlspecialchars($base) ?>/views/pages/driver/driver-bantuan.php"
-                class="db-nav-link active"
-            >
-                <span>♧</span>
-                Bantuan Mitra
-            </a>
-
-            <a
-                href="<?= htmlspecialchars($base) ?>/views/pages/landing.php"
-                class="db-mode-link"
-            >
-                Mode Penumpang
+            <a href="<?= htmlspecialchars($base) ?>/views/pages/driver/driver-bantuan.php"
+               class="dp-side-link active">
+<span class="dp-side-icon">
+    <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7"/><path d="M12 17h.01"/>
+    </svg>
+</span>                <span>Bantuan Mitra</span>
             </a>
 
         </nav>
 
-        <div class="db-battery-card">
+        <a href="<?= htmlspecialchars($base) ?>/views/pages/landing.php"
+           class="dp-passenger-mode">
+            Mode Penumpang
+        </a>
 
-            <div class="db-battery-heading">
+        <div class="dp-battery">
+            <div class="dp-battery-heading">
                 <strong>SISA BATERAI EV</strong>
-                <strong><?= $battery ?>%</strong>
+                <strong><?= (int) $battery ?>%</strong>
             </div>
 
-            <div class="db-battery-track">
-                <span style="width: <?= $battery ?>%"></span>
+            <div class="dp-battery-track">
+                <span style="width: <?= (int) $battery ?>%"></span>
             </div>
 
             <p>Est. Jarak Tempuh: 260 km</p>
-
         </div>
 
     </aside>
 
     <!-- AREA UTAMA -->
-    <main class="db-main">
+    <main class="dp-main">
 
-        <!-- TOPBAR -->
-        <header class="db-topbar">
+        <!-- HEADER DARI KOMPONEN DRIVER -->
+        <?php require __DIR__ . '/../../components/driver-header.php'; ?>
 
-            <button
-                type="button"
-                class="db-mobile-menu"
-                id="dbMobileMenu"
-                aria-label="Buka menu"
-            >
-                ☰
-            </button>
-
-            <div class="db-online">
-                <span class="db-online-dot"></span>
-                <strong>ONLINE</strong>
-                <span class="db-online-check">✓</span>
-            </div>
-
-            <div class="db-today-income">
-                <span>▣</span>
-
-                <div>
-                    <small>TUNAI HARI INI</small>
-                    <strong>Rp <?= htmlspecialchars($todayIncome) ?></strong>
-                </div>
-            </div>
-
-            <div class="db-topbar-spacer"></div>
-
-            <button
-                type="button"
-                class="db-notification"
-                id="dbNotification"
-                aria-label="Notifikasi"
-            >
-                ♧
-                <i></i>
-            </button>
-
-            <div class="db-profile">
-
-                <div>
-                    <strong><?= htmlspecialchars($driverName) ?></strong>
-
-                    <span>
-                        <?= htmlspecialchars($vehicleName) ?>
-                        • <?= htmlspecialchars($vehiclePlate) ?>
-                    </span>
-                </div>
-
-                <span class="db-profile-avatar">
-                    <?= htmlspecialchars($driverInitial) ?>
-                </span>
-
-            </div>
-
-        </header>
-
-        <div class="db-content">
+        <div class="dp-content db-content">
 
             <!-- HERO BANTUAN -->
             <section class="db-hero">
 
                 <span class="db-hero-label">
-                    ◉ PUSAT BANTUAN & PANDUAN MITRA VOLTARA
-                </span>
+    <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7"/><path d="M12 17h.01"/>
+    </svg>
+    PUSAT BANTUAN &amp; PANDUAN MITRA VOLTARA
+</span>
 
                 <h1>
                     Ada yang Bisa Kami Bantu,
@@ -287,8 +246,11 @@ ob_start();
 
                 <form class="db-search-form" id="dbSearchForm">
 
-                    <span>⌕</span>
-
+<span>
+    <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>
+    </svg>
+</span>
                     <input
                         type="search"
                         id="dbSearchInput"
@@ -333,8 +295,12 @@ ob_start();
                 <article class="db-support-card">
 
                     <div class="db-support-card-top">
-                        <span class="db-support-icon green">▤</span>
-                        <span class="db-small-badge">● Online 24 Jam</span>
+<span class="db-support-icon green">
+    <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 12a9 9 0 0 1-13.4 7.8L3 21l1.3-4.4A9 9 0 1 1 21 12z"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.5-2-1-1 .8a4 4 0 0 1-2-2l.8-1-1-2z"/>
+    </svg>
+</span>
+<span class="db-small-badge"><i class="status-dot"></i> Online 24 Jam</span>                        <span class="db-small-badge">● Online 24 Jam</span>
                     </div>
 
                     <h2>WhatsApp Onboarding & Tim Operasional</h2>
@@ -362,8 +328,10 @@ ob_start();
                             class="db-support-button"
                             data-message="Nomor WhatsApp resmi belum diatur."
                         >
-                            ▣ Chat WhatsApp Resmi
-                        </button>
+<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M21 12a9 9 0 0 1-13.4 7.8L3 21l1.3-4.4A9 9 0 1 1 21 12z"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.5-2-1-1 .8a4 4 0 0 1-2-2l.8-1-1-2z"/>
+</svg>
+Chat WhatsApp Resmi                        </button>
 
                     <?php endif; ?>
 
@@ -377,8 +345,11 @@ ob_start();
                 <article class="db-support-card db-emergency-card">
 
                     <div class="db-support-card-top">
-                        <span class="db-support-icon red">◆</span>
-                        <span class="db-small-badge dark">
+<span class="db-support-icon red">
+    <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 3l10 18H2z"/><path d="M12 10v5"/><path d="M12 18h.01"/>
+    </svg>
+</span>                        <span class="db-small-badge dark">
                             100% GRATIS REKANAN
                         </span>
                     </div>
@@ -423,8 +394,11 @@ ob_start();
                 <article class="db-support-card db-ticket-card">
 
                     <div class="db-support-card-top">
-                        <span class="db-support-icon gray">▧</span>
-                        <span class="db-small-badge">ID: VLT-HDR-8812</span>
+<span class="db-support-icon gray">
+    <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3 9V6a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v3a3 3 0 0 0 0 6v3a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-3a3 3 0 0 0 0-6z"/><path d="M14 6v2"/><path d="M14 11v2"/><path d="M14 16v2"/>
+    </svg>
+</span>                        <span class="db-small-badge">ID: VLT-HDR-8812</span>
                     </div>
 
                     <h2>Tiket Bantuan Saya</h2>
@@ -437,8 +411,7 @@ ob_start();
                     <div class="db-ticket-status">
 
                         <div>
-                            <span>●</span>
-                            <strong>Klaim Insentif SPKLU</strong>
+<span><i class="status-dot"></i></span>                            <strong>Klaim Insentif SPKLU</strong>
                             <small>0 Tiket Aktif Berjalan</small>
                         </div>
 
@@ -449,14 +422,12 @@ ob_start();
 
                     </div>
 
-                    <button
-                        type="button"
-                        class="db-ticket-button"
-                        id="dbCreateTicket"
-                    >
-                        ⊕ Buat Tiket Bantuan Baru
-                    </button>
-
+                   <button type="button" class="db-ticket-button" id="dbCreateTicket">
+    <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="9"/><path d="M12 8v8"/><path d="M8 12h8"/>
+    </svg>
+    Buat Tiket Bantuan Baru
+</button>
                 </article>
 
             </section>
@@ -467,10 +438,7 @@ ob_start();
                 <div class="db-section-heading">
 
                     <div>
-                        <span class="db-section-eyebrow">
-                            ● KATEGORI PANDUAN & REGULASI
-                        </span>
-
+<span class="db-section-eyebrow"><i class="status-dot"></i> KATEGORI PANDUAN &amp; REGULASI</span>                        
                         <h2>Pilih Topik Penanganan Cepat</h2>
                     </div>
 
@@ -516,13 +484,12 @@ ob_start();
                                 <?= htmlspecialchars($topic['description']) ?>
                             </p>
 
-                            <button
-                                type="button"
-                                class="db-guide-link"
-                                data-topic="<?= $index ?>"
-                            >
-                                <?= htmlspecialchars($topic['link']) ?> ›
-                            </button>
+                            <button type="button" class="db-guide-link" data-topic="<?= $index ?>">
+    <?= htmlspecialchars($topic['link']) ?>
+    <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M9 6l6 6-6 6"/>
+    </svg>
+</button>
 
                             <div class="db-topic-content" hidden>
                                 <?= htmlspecialchars($topic['content']) ?>
@@ -567,8 +534,11 @@ ob_start();
                                         <?= htmlspecialchars($faq['question']) ?>
                                     </span>
 
-                                    <span class="db-faq-arrow">⌄</span>
-                                </button>
+<span class="db-faq-arrow">
+    <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M6 9l6 6 6-6"/>
+    </svg>
+</span>                                </button>
 
                                 <div class="db-faq-answer" hidden>
                                     <p>
@@ -620,12 +590,18 @@ ob_start();
                         <span class="db-map-label label-three">
                             Wonokromo
                         </span>
+<span class="db-map-pin">
+    <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>
+    </svg>
+</span>
 
-                        <span class="db-map-pin">●</span>
-
-                        <div class="db-map-caption">
-                            ◉ VOLTARA Hub Surabaya (Mayjen Sungkono)
-                        </div>
+<div class="db-map-caption">
+    <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>
+    </svg>
+    VOLTARA Hub Surabaya (Mayjen Sungkono)
+</div>
 
                     </div>
 
@@ -672,14 +648,13 @@ ob_start();
                             </li>
                         </ul>
 
-                        <a
-                            href="https://www.google.com/maps/search/?api=1&query=Jl.+Mayjen+Sungkono+Surabaya"
-                            target="_blank"
-                            rel="noopener"
-                            class="db-directions-button"
-                        >
-                            ◈ Buka Petunjuk Arah
-                        </a>
+                        <a href="https://www.google.com/maps/search/?api=1&query=Jl.+Mayjen+Sungkono+Surabaya"
+   target="_blank" rel="noopener" class="db-directions-button">
+    <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3 11l18-8-8 18-2-8-8-2z"/>
+    </svg>
+    Buka Petunjuk Arah
+</a>
 
                     </div>
 
@@ -690,8 +665,11 @@ ob_start();
             <!-- BANNER PERLINDUNGAN -->
             <section class="db-protection-banner">
 
-                <span class="db-protection-icon">⬡</span>
-
+<span class="db-protection-icon">
+    <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/>
+    </svg>
+</span>
                 <div>
                     <h3>Jaminan Perlindungan Ekosistem Pengemudi</h3>
 
@@ -703,16 +681,40 @@ ob_start();
                     </p>
                 </div>
 
-                <button
-                    type="button"
-                    id="dbPrintSop"
-                >
-                    ⇩ Unduh SOP Mitra (PDF)
-                </button>
+               <button type="button" id="dbPrintSop">
+    <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 4v11"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/>
+    </svg>
+    Unduh SOP Mitra (PDF)
+</button>
 
             </section>
 
         </div>
+
+        <!-- FOOTER -->
+        <footer class="dp-footer">
+
+            <div class="dp-footer-brand">
+                <strong>VOLTARA <span>CLEAN JALANNYA</span></strong>
+
+                <p>
+                    Kemitraan adil 100% listrik dengan kepastian penghasilan
+                    tanpa potongan komisi tersembunyi.
+                </p>
+            </div>
+
+            <div class="dp-footer-guarantee">
+                JAMINAN KEMITRAAN ADIL &<br>
+                TRANSPARAN
+            </div>
+
+            <div class="dp-footer-copyright">
+                © 2024 VOLTARA Clean Mobility.<br>
+                All rights reserved.
+            </div>
+
+        </footer>
 
     </main>
 

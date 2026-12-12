@@ -24,8 +24,13 @@ body {
 
 /* BANNER ATAS */
 .completed-hero-banner {
-  background: radial-gradient(circle at 86% 65%, rgba(61, 156, 99, 0.28), transparent 45%),
-              linear-gradient(120deg, #093b29 0%, #124c37 60%, #195d43 100%);
+  background:
+    radial-gradient(
+      circle at 86% 65%,
+      rgba(61, 156, 99, 0.28),
+      transparent 45%
+    ),
+    linear-gradient(120deg, #093b29 0%, #124c37 60%, #195d43 100%);
   border-radius: 18px;
   padding: 22px 26px;
   color: #ffffff;
@@ -103,7 +108,9 @@ body {
   align-items: center;
   gap: 7px;
   white-space: nowrap;
-  transition: transform 0.15s ease, background 0.15s ease;
+  transition:
+    transform 0.15s ease,
+    background 0.15s ease;
 }
 
 .completed-new-order-btn:hover {
@@ -633,4 +640,70 @@ body {
     grid-template-columns: 1fr;
     text-align: left;
   }
+}
+
+.ui-icon {
+  width: 1em;
+  height: 1em;
+  flex-shrink: 0;
+  fill: none;
+  stroke: currentColor;
+  vertical-align: -0.125em;
+}
+
+.completed-hero-check .ui-icon {
+  width: 26px;
+  height: 26px;
+}
+.completed-new-order-btn .ui-icon,
+.receipt-secondary-btn .ui-icon,
+.receipt-primary-btn .ui-icon {
+  width: 15px;
+  height: 15px;
+}
+.receipt-paid-badge .ui-icon {
+  width: 13px;
+  height: 13px;
+}
+.receipt-vehicle-pill .ui-icon {
+  width: 13px;
+  height: 13px;
+}
+.receipt-node .ui-icon {
+  width: 14px;
+  height: 14px;
+}
+.receipt-line-label .ui-icon {
+  width: 13px;
+  height: 13px;
+  opacity: 0.6;
+}
+.recent-history-head h2 .ui-icon {
+  width: 17px;
+  height: 17px;
+}
+.history-item-icon .ui-icon {
+  width: 18px;
+  height: 18px;
+}
+
+.completed-new-order-btn,
+.receipt-secondary-btn,
+.receipt-primary-btn,
+.receipt-paid-badge,
+.receipt-vehicle-pill,
+.recent-history-head h2 {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.status-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: 4px;
+  border-radius: 50%;
+  background: currentColor;
+  vertical-align: middle;
 }

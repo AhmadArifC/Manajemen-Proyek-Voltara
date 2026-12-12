@@ -384,14 +384,24 @@
   margin-bottom: 17px;
 }
 
+.account-switch a,
 .account-switch span {
   flex: 1;
+  display: block;
   text-align: center;
   padding: 10px;
   color: #56645a;
   font-size: 12px;
   font-weight: 700;
   border-radius: 9px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.account-switch a:hover {
+  color: #174d3a;
+  background: rgba(23, 77, 58, 0.08);
 }
 
 .account-switch .active {

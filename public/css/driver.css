@@ -755,3 +755,82 @@
     grid-template-columns: 1fr;
   }
 }
+
+.ui-icon {
+  width: 1em;
+  height: 1em;
+  flex-shrink: 0;
+  fill: none;
+  stroke: currentColor;
+  vertical-align: -0.125em;
+}
+
+.driver-main-badge,
+.driver-secure-badge,
+.income-heading strong,
+.fleet-heading span,
+.testimonial-heading small,
+.driver-phone-hint,
+.comparison-other,
+.comparison-voltara {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.driver-main-badge .ui-icon,
+.driver-secure-badge .ui-icon,
+.income-heading .ui-icon,
+.testimonial-heading .ui-icon,
+.driver-phone-hint .ui-icon {
+  width: 14px;
+  height: 14px;
+}
+
+.benefit-symbol .ui-icon {
+  width: 20px;
+  height: 20px;
+}
+.comparison-other .ui-icon,
+.comparison-voltara .ui-icon {
+  width: 18px;
+  height: 18px;
+}
+.otp-method-icon .ui-icon {
+  width: 20px;
+  height: 20px;
+}
+.phone-valid .ui-icon {
+  width: 16px;
+  height: 16px;
+}
+
+.country-code {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.country-arrow {
+  display: inline-flex;
+}
+.country-arrow .ui-icon {
+  width: 13px;
+  height: 13px;
+  opacity: 0.7;
+}
+
+.flag-id {
+  width: 22px;
+  height: 15px;
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+
+.status-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}

@@ -257,7 +257,7 @@ ob_start();
         <section class="driver-form-card">
 
             <div class="account-switch">
-                <a href="<?= $base ?>/views/pages/public/register-verifikasi.php" class="switch-passenger" style="text-decoration:none;">Penumpang</a>
+                <a href="<?= $base ?>/views/pages/public/register-verifikasi.php" class="switch-passenger">Penumpang</a>
                 <span class="switch-driver active">Driver</span>
             </div>
 

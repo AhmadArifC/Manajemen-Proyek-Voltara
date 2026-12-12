@@ -1792,18 +1792,17 @@ body {
   line-height: 1.5;
 }
 
-
 /* =========================================
    DRIVER MENUJU LOKASI PENUMPANG
 ========================================= */
 
 .driver-arrival-view {
-    display: none;
-    width: 100%;
+  display: none;
+  width: 100%;
 }
 
 .driver-arrival-view[hidden] {
-    display: none !important;
+  display: none !important;
 }
 
 /* Aktif ketika driver sudah dikonfirmasi */
@@ -1813,351 +1812,350 @@ body {
 .booking-page.driver-arriving .booking-left > .fare-card,
 .booking-page.driver-arriving .booking-left > .incoming-offers-card,
 .booking-page.driver-arriving .booking-left > .driver-search-card {
-    display: none !important;
+  display: none !important;
 }
 
 .booking-page.driver-arriving .driver-arrival-view {
-    display: block;
+  display: block;
 }
 
 .booking-page.driver-arriving .booking-right > .booking-benefits,
 .booking-page.driver-arriving .booking-right > .map-disclaimer {
-    display: none !important;
+  display: none !important;
 }
 
 .booking-page.driver-arriving .driver-map-card {
-    height: 640px;
-    min-height: 500px;
+  height: 640px;
+  min-height: 500px;
 }
 
 /* KARTU DRIVER */
 
 .arrival-driver-card {
-    padding: 18px;
-    background: #fff;
-    border-radius: 15px;
-    box-shadow: 0 2px 8px #163d2010;
+  padding: 18px;
+  background: #fff;
+  border-radius: 15px;
+  box-shadow: 0 2px 8px #163d2010;
 }
 
 .arrival-driver-profile {
-    display: flex;
-    align-items: center;
-    gap: 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
 }
 
 .arrival-driver-photo {
-    width: 65px;
-    height: 65px;
-    min-width: 65px;
-    display: grid;
-    place-items: center;
-    border-radius: 50%;
-    background: #eaf3e5;
-    font-size: 36px;
+  width: 65px;
+  height: 65px;
+  min-width: 65px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #eaf3e5;
+  font-size: 36px;
 }
 
 .arrival-driver-identity {
-    flex: 1;
-    min-width: 0;
+  flex: 1;
+  min-width: 0;
 }
 
 .arrival-driver-identity h2 {
-    display: inline-block;
-    margin: 0 5px 4px 0;
-    color: var(--ink);
-    font-size: 19px;
+  display: inline-block;
+  margin: 0 5px 4px 0;
+  color: var(--ink);
+  font-size: 19px;
 }
 
 .official-driver-badge {
-    padding: 4px 7px;
-    border-radius: 15px;
-    background: var(--mint);
-    color: var(--deep);
-    font-size: 9px;
-    font-weight: 700;
+  padding: 4px 7px;
+  border-radius: 15px;
+  background: var(--mint);
+  color: var(--deep);
+  font-size: 9px;
+  font-weight: 700;
 }
 
 .arrival-driver-identity p {
-    margin: 3px 0;
-    color: var(--muted);
-    font-size: 11px;
+  margin: 3px 0;
+  color: var(--muted);
+  font-size: 11px;
 }
 
 .arrival-plate {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 4px;
-    padding: 9px;
-    border-radius: 7px;
-    background: #edf1e9;
-    white-space: nowrap;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 9px;
+  border-radius: 7px;
+  background: #edf1e9;
+  white-space: nowrap;
 }
 
 .arrival-plate strong {
-    color: var(--ink);
-    font-size: 19px;
+  color: var(--ink);
+  font-size: 19px;
 }
 
 .arrival-plate small {
-    color: var(--forest);
-    font-size: 9px;
-    font-weight: 800;
+  color: var(--forest);
+  font-size: 9px;
+  font-weight: 800;
 }
 
 /* KONTAK DRIVER */
 
 .arrival-contact {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 8px;
-    margin: 16px 0 24px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin: 16px 0 24px;
 }
 
 .arrival-contact-button {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 38px;
-    padding: 8px;
-    border-radius: 8px;
-    background: #164e3b;
-    color:white;
-    text-decoration: none;
-    font-size: 11px;
-    font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 38px;
+  padding: 8px;
+  border-radius: 8px;
+  background: #164e3b;
+  color: white;
+  text-decoration: none;
+  font-size: 11px;
+  font-weight: 700;
 }
 
 .arrival-contact-button:hover {
-    background: var(--forest);
+  background: var(--forest);
 }
 
 /* DETAIL PERJALANAN */
 
 .arrival-trip-details h3 {
-    margin: 0 0 17px;
-    color: var(--ink);
-    font-size: 19px;
+  margin: 0 0 17px;
+  color: var(--ink);
+  font-size: 19px;
 }
 
 .arrival-status-box {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin-bottom: 20px;
-    padding: 15px;
-    border-radius: 10px;
-    background: var(--lime);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+  padding: 15px;
+  border-radius: 10px;
+  background: var(--lime);
 }
 
 .arrival-status-symbol {
-    font-size: 24px;
-    color: var(--deep);
+  font-size: 24px;
+  color: var(--deep);
 }
 
 .arrival-status-text {
-    flex: 1;
-    min-width: 0;
+  flex: 1;
+  min-width: 0;
 }
 
 .arrival-status-text strong {
-    display: block;
-    color: var(--deep);
-    font-size: 12px;
+  display: block;
+  color: var(--deep);
+  font-size: 12px;
 }
 
 .arrival-status-text p {
-    margin: 4px 0 0;
-    color: #46532e;
-    font-size: 10px;
+  margin: 4px 0 0;
+  color: #46532e;
+  font-size: 10px;
 }
 
 .arrival-speed,
 .arrival-eta {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 4px;
-    text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  text-align: center;
 }
 
 .arrival-speed strong,
 .arrival-eta strong {
-    color: var(--deep);
-    font-size: 14px;
+  color: var(--deep);
+  font-size: 14px;
 }
 
 .arrival-speed small,
 .arrival-eta small {
-    color: #53652e;
-    font-size: 9px;
+  color: #53652e;
+  font-size: 9px;
 }
 
 /* TITIK LOKASI */
 
 .arrival-location {
-    position: relative;
-    display: flex;
-    align-items: flex-start;
-    gap: 13px;
-    min-height: 95px;
-    padding: 0 5px;
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  min-height: 95px;
+  padding: 0 5px;
 }
 
 .arrival-location:first-of-type::after {
-    content: "";
-    position: absolute;
-    left: 11px;
-    top: 24px;
-    width: 2px;
-    height: 65px;
-    background: #cbd5c9;
+  content: "";
+  position: absolute;
+  left: 11px;
+  top: 24px;
+  width: 2px;
+  height: 65px;
+  background: #cbd5c9;
 }
 
 .arrival-location-dot {
-    position: relative;
-    z-index: 1;
-    display: grid;
-    place-items: center;
-    width: 23px;
-    height: 23px;
-    min-width: 23px;
-    border-radius: 50%;
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 23px;
+  height: 23px;
+  min-width: 23px;
+  border-radius: 50%;
 }
 
 .pickup-dot {
-    background: var(--lime);
-    border: 3px solid #e8f3d3;
+  background: var(--lime);
+  border: 3px solid #e8f3d3;
 }
 
 .destination-dot {
-    background: var(--deep);
-    color: white;
-    font-size: 10px;
+  background: var(--deep);
+  color: white;
+  font-size: 10px;
 }
 
 .arrival-location div {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
 }
 
 .arrival-location small {
-    color: var(--muted);
-    font-size: 10px;
-    font-weight: 800;
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 800;
 }
 
 .arrival-location strong {
-    color: var(--ink);
-    font-size: 17px;
+  color: var(--ink);
+  font-size: 17px;
 }
 
 .arrival-location p {
-    margin: 0;
-    color: var(--muted);
-    font-size: 11px;
-    line-height: 1.5;
+  margin: 0;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.5;
 }
 
 /* INFORMASI PENUMPANG */
 
 .arrival-extra-info {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 9px;
-    margin: 8px 0 22px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+  margin: 8px 0 22px;
 }
 
 .arrival-extra-info > div {
-    display: flex;
-    flex-direction: column;
-    gap: 5px;
-    padding: 12px;
-    border-radius: 9px;
-    background: #f1f5ec;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 12px;
+  border-radius: 9px;
+  background: #f1f5ec;
 }
 
 .arrival-extra-info small {
-    color: var(--muted);
-    font-size: 9px;
+  color: var(--muted);
+  font-size: 9px;
 }
 
 .arrival-extra-info strong {
-    color: var(--ink);
-    font-size: 12px;
+  color: var(--ink);
+  font-size: 12px;
 }
 
 /* BATALKAN PESANAN */
 
 .arrival-cancel-button {
-    width: 100%;
-    padding: 13px;
-    border: 0;
-    border-radius: 9px;
-    background: #fee9e9;
-    color: #bd2525;
-    font-size: 13px;
-    font-weight: 800;
-    cursor: pointer;
+  width: 100%;
+  padding: 13px;
+  border: 0;
+  border-radius: 9px;
+  background: #fee9e9;
+  color: #bd2525;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
 }
 
 .arrival-cancel-note {
-    margin: 8px 0 0;
-    color: var(--muted);
-    text-align: center;
-    font-size: 10px;
+  margin: 8px 0 0;
+  color: var(--muted);
+  text-align: center;
+  font-size: 10px;
 }
 
 /* MARKER DRIVER */
 
 .custom-map-marker.driver {
-    background: var(--deep);
-    border: 3px solid white;
-    box-shadow: 0 2px 10px #0005;
-    font-size: 17px;
+  background: var(--deep);
+  border: 3px solid white;
+  box-shadow: 0 2px 10px #0005;
+  font-size: 17px;
 }
 
 @media (max-width: 600px) {
-    .arrival-driver-card {
-        padding: 15px;
-    }
+  .arrival-driver-card {
+    padding: 15px;
+  }
 
-    .arrival-driver-profile {
-        flex-wrap: wrap;
-    }
+  .arrival-driver-profile {
+    flex-wrap: wrap;
+  }
 
-    .arrival-driver-identity h2 {
-        font-size: 16px;
-    }
+  .arrival-driver-identity h2 {
+    font-size: 16px;
+  }
 
-    .arrival-plate strong {
-        font-size: 15px;
-    }
+  .arrival-plate strong {
+    font-size: 15px;
+  }
 
-    .arrival-status-box {
-        gap: 6px;
-        padding: 11px 8px;
-    }
+  .arrival-status-box {
+    gap: 6px;
+    padding: 11px 8px;
+  }
 
-    .arrival-status-text strong {
-        font-size: 10px;
-    }
+  .arrival-status-text strong {
+    font-size: 10px;
+  }
 
-    .arrival-speed strong,
-    .arrival-eta strong {
-        font-size: 12px;
-    }
+  .arrival-speed strong,
+  .arrival-eta strong {
+    font-size: 12px;
+  }
 
-    .arrival-location strong {
-        font-size: 15px;
-    }
+  .arrival-location strong {
+    font-size: 15px;
+  }
 
-    .booking-page.driver-arriving .driver-map-card {
-        height: 430px;
-    }
+  .booking-page.driver-arriving .driver-map-card {
+    height: 430px;
+  }
 }
-
 
 /* =====================================
    TAMPILAN DRIVER SUDAH SAMPAI
@@ -2904,4 +2902,70 @@ body {
   .onboard-action-buttons {
     grid-template-columns: 1fr;
   }
+}
+
+.ui-icon {
+  width: 1em;
+  height: 1em;
+  flex-shrink: 0;
+  fill: none;
+  stroke: currentColor;
+  vertical-align: -0.125em;
+}
+
+.heading-icon .ui-icon,
+.search-status-icon .ui-icon,
+.payment-icon .ui-icon,
+.benefit-icon .ui-icon,
+.arrival-status-symbol .ui-icon {
+  width: 20px;
+  height: 20px;
+}
+
+.search-car .ui-icon {
+  width: 44px;
+  height: 44px;
+}
+.search-magnifier .ui-icon {
+  width: 22px;
+  height: 22px;
+}
+.arrival-driver-photo .ui-icon {
+  width: 60%;
+  height: 60%;
+}
+.location-action .ui-icon {
+  width: 18px;
+  height: 18px;
+}
+.location-indicator .ui-icon,
+.destination-dot .ui-icon {
+  width: 14px;
+  height: 14px;
+}
+
+.arrival-contact-button,
+.cancel-booking-button,
+.arrival-cancel-button,
+.confirm-booking-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.driver-search-illustration {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+}
+
+.search-illustration-image {
+  width: 100%;
+  max-width: 220px;
+  height: auto;
+  display: block;
+  object-fit: contain;
 }

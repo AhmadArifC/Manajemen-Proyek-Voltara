@@ -1071,33 +1071,10 @@ body {
 }
 
 @media (max-width: 700px) {
-  .dd-sidebar {
-    width: 235px;
-    transform: translateX(-100%);
-    transition: transform 0.25s ease;
-    box-shadow: 5px 0 25px rgba(0, 0, 0, 0.08);
-  }
-
-  .dd-sidebar.show {
-    transform: translateX(0);
-  }
-
-  .dd-main {
-    margin-left: 0;
-  }
-
   .dd-topbar {
     height: 58px;
     gap: 10px;
     padding: 0 12px;
-  }
-
-  .dd-mobile-menu {
-    display: block;
-    border: 0;
-    background: transparent;
-    color: var(--dd-dark);
-    font-size: 20px;
   }
 
   .dd-online-area {
@@ -1223,5 +1200,127 @@ body {
 
   .dd-route-footer {
     flex-direction: column;
+  }
+}
+
+.ui-icon {
+  width: 1em;
+  height: 1em;
+  flex-shrink: 0;
+  fill: none;
+  stroke: currentColor;
+  vertical-align: -0.125em;
+}
+
+.dd-side-icon,
+.dd-income-icon,
+.dd-live-radar-icon,
+.dd-history-icon,
+.dd-notification {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dd-side-icon .ui-icon,
+.dd-mobile-menu .ui-icon,
+.dd-notification .ui-icon {
+  width: 20px;
+  height: 20px;
+}
+.dd-income-icon .ui-icon {
+  width: 18px;
+  height: 18px;
+}
+.dd-live-radar-icon .ui-icon,
+.dd-history-icon .ui-icon {
+  width: 22px;
+  height: 22px;
+}
+.dd-profile-avatar > span .ui-icon {
+  width: 12px;
+  height: 12px;
+}
+.dd-stat-heading .ui-icon {
+  width: 18px;
+  height: 18px;
+}
+.dd-stat-note .ui-icon,
+.dd-stat-description .ui-icon,
+.dd-passenger-meta .ui-icon,
+.dd-fare .ui-icon,
+.dd-rating .ui-icon,
+.dd-vehicle-line .ui-icon,
+.dd-vehicle-heading .ui-icon {
+  width: 13px;
+  height: 13px;
+}
+
+.dd-stat-note,
+.dd-stat-description,
+.dd-passenger-meta,
+.dd-fare > span,
+.dd-rating,
+.dd-vehicle-line > span,
+.dd-vehicle-heading h2,
+.dd-accept-button,
+.dd-counter-button,
+.dd-history-button,
+.dd-radar-online {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.dd-accept-button .ui-icon,
+.dd-counter-button .ui-icon,
+.dd-history-button .ui-icon {
+  width: 14px;
+  height: 14px;
+}
+
+.status-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+/* Sembunyikan hamburger di desktop */
+.dd-mobile-menu {
+  display: none;
+  border: 0;
+  background: transparent;
+  color: var(--dd-dark);
+  font-size: 20px;
+  cursor: pointer;
+}
+
+/* MOBILE: sidebar tersembunyi + hamburger tampil (satu breakpoint: 900px) */
+@media (max-width: 900px) {
+  .dd-topbar .dd-mobile-menu {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+  }
+
+  .dd-sidebar {
+    width: 235px;
+    max-width: 85vw;
+    z-index: 1001;
+    transform: translateX(-100%);
+    transition: transform 0.25s ease;
+    box-shadow: 5px 0 25px rgba(0, 0, 0, 0.08);
+  }
+
+  .dd-sidebar.show {
+    transform: translateX(0);
+  }
+
+  .dd-main {
+    margin-left: 0;
   }
 }

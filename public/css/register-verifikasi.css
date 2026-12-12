@@ -239,8 +239,79 @@
   border-radius: 13px;
 }
 
-.country-flag {
-  font-size: 19px;
+/* Ukuran ikon SVG */
+.ui-icon {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+  vertical-align: -3px;
+}
+
+.phone-valid .ui-icon {
+  width: 18px;
+  height: 18px;
+}
+
+.otp-icon .ui-icon,
+.feature-icon .ui-icon,
+.privacy-icon .ui-icon,
+.security-icon .ui-icon {
+  width: 18px;
+  height: 18px;
+  vertical-align: middle;
+}
+
+.progress-note,
+.payment-badge,
+.verify-label span,
+.phone-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.phone-hint {
+  display: flex;
+}
+
+/* Kode negara */
+.country-select {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+  padding-right: 4px;
+}
+
+.flag-id {
+  width: 22px;
+  height: 15px;
+  flex-shrink: 0;
+  border-radius: 3px;
+  box-shadow: 0 0 0 1px rgba(0, 60, 43, 0.15);
+}
+
+.country-select select {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  padding: 0 20px 0 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.select-chevron {
+  position: absolute;
+  right: 4px;
+  width: 13px;
+  height: 13px;
+  color: #145b3d;
+  pointer-events: none;
 }
 
 .phone-field select {

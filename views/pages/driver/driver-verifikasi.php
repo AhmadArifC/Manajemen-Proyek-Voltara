@@ -97,26 +97,35 @@ ob_start();
         <!-- TOP NAVIGATION -->
         <div class="otp-top">
 
-      <a
-    href="<?= htmlspecialchars($backUrl) ?>"
-    class="change-number"
->
-    <span>←</span>
+      <a href="<?= htmlspecialchars($backUrl) ?>" class="change-number">
+    <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+         stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/>
+    </svg>
     GANTI NOMOR
 </a>
 
-            <span class="electric-badge">
-                ⚡ 100% ELECTRIC
-            </span>
+<span class="electric-badge">
+    <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+         stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/>
+    </svg>
+    100% ELECTRIC
+</span>
 
         </div>
 
         <!-- HEADER -->
         <div class="otp-heading">
 
-            <span class="security-badge">
-                ◈ VERIFIKASI KEAMANAN DRIVER
-            </span>
+           <span class="security-badge">
+    <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+         stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6l8-3z"/>
+        <path d="M9 12l2 2 4-4"/>
+    </svg>
+    VERIFIKASI KEAMANAN DRIVER
+</span>
 
             <h1>Masukkan 4 Digit Kode OTP</h1>
 
@@ -126,10 +135,13 @@ ob_start();
                 ke
             </p>
 
-            <span class="otp-phone">
-                <?= htmlspecialchars($phoneNumber) ?>
-                <span>↗</span>
-            </span>
+           <span class="otp-phone">
+    <?= htmlspecialchars($phoneNumber) ?>
+    <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+         stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M7 17L17 7"/><path d="M8 7h9v9"/>
+    </svg>
+</span>
 
         </div>
 
@@ -196,17 +208,24 @@ ob_start();
 
             <!-- OTP STATUS -->
             <div class="otp-status" id="otpStatus">
-                <span>✓</span>
-                Kode OTP lengkap terdeteksi
-            </div>
+    <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+         stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M20 6L9 17l-5-5"/>
+    </svg>
+    Kode OTP lengkap terdeteksi
+</div>
 
             <!-- RESEND TIMER -->
             <div class="otp-resend">
 
                 <p>
-                    ◷ Kirim ulang kode dalam
-                    <strong id="countdown">00:48</strong>
-                </p>
+    <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+         stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>
+    </svg>
+    Kirim ulang kode dalam
+    <strong id="countdown">00:48</strong>
+</p>
 
                 <button
                     type="button"
@@ -238,7 +257,14 @@ ob_start();
             <!-- CASH INFORMATION -->
             <div class="otp-cash-info">
 
-                <span class="cash-icon">▣</span>
+<span class="cash-icon">
+    <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+         stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="2" y="6" width="20" height="12" rx="2"/>
+        <circle cx="12" cy="12" r="2.5"/>
+        <path d="M6 12h.01"/><path d="M18 12h.01"/>
+    </svg>
+</span>
 
                 <div class="cash-text">
                     <strong>Tunai ke Driver</strong>
@@ -255,15 +281,23 @@ ob_start();
             </button>
 
             <!-- FOOTER NOTES -->
-            <div class="otp-security-note">
-                <span>♙</span>
-                Bebas password dan repot. Kerahasiaan data dijamin aman.
-            </div>
+          <div class="otp-security-note">
+    <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+         stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="4" y="11" width="16" height="10" rx="2"/>
+        <path d="M8 11V7a4 4 0 0 1 8 0v4"/>
+    </svg>
+    Bebas password dan repot. Kerahasiaan data dijamin aman.
+</div>
 
-            <div class="otp-emission">
-                <span></span>
-                0 Gram Emisi Perjalanan Bersama Voltara
-            </div>
+<div class="otp-emission">
+    <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+         stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.5 19 2c1 2 2 4.2 2 8 0 5.5-4.8 10-10 10z"/>
+        <path d="M2 21c0-3 1.9-5.4 5.1-6C9.5 14.5 12 13 13 12"/>
+    </svg>
+    0 Gram Emisi Perjalanan Bersama Voltara
+</div>
 
         </form>
 

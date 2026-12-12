@@ -68,17 +68,19 @@
 .hero-button {
   display: inline-block;
   margin-top: 24px;
-  padding: 12px 26px;
+  padding: 12px 28px;
   background: var(--lime);
   color: var(--dark-green);
   font-size: 11px;
   font-weight: 800;
-  border-radius: 10px;
+  border-radius: 999px;
+  box-shadow: 0 0 18px rgba(198, 242, 76, 0.55);
   transition: 0.2s;
 }
 
 .hero-button:hover {
   background: white;
+  box-shadow: 0 0 24px rgba(198, 242, 76, 0.75);
   transform: translateY(-2px);
 }
 
@@ -119,7 +121,8 @@
   width: 1em;
   height: 1em;
   fill: currentColor;
-  stroke: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
 }
 
 .leaf-one {
@@ -177,18 +180,6 @@
   display: inline-flex;
   align-items: center;
   gap: 5px;
-}
-
-.ticker-content span:first-child {
-  background: var(--lime);
-  color: var(--dark-green);
-  padding: 5px 10px;
-  border-radius: 15px;
-}
-
-.ticker-content span:nth-child(even) {
-  color: var(--lime);
-  font-size: 5px;
 }
 
 .ticker-content svg {
@@ -303,7 +294,8 @@
   width: 28px;
   height: 28px;
   border-radius: 7px;
-  background: #eaf0e7;
+  background: var(--dark-green);
+  color: #fff;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -313,7 +305,7 @@
 .step-icon svg {
   width: 15px;
   height: 15px;
-  color: #45574b;
+  color: #fff;
 }
 
 .highlight .step-icon {
@@ -602,6 +594,15 @@
 .driver-details .accept-button {
   background: #004b32;
   color: white;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+
+.accept-button svg {
+  width: 9px;
+  height: 9px;
 }
 
 .driver-price {
@@ -811,14 +812,19 @@
 }
 
 .benefit-icon {
-  color: #668b2a;
-  font-size: 18px;
-  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background: var(--dark-green);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
-
 .benefit-icon svg {
   width: 18px;
   height: 18px;
+  color: #fff;
 }
 
 .benefit-item h4 {
@@ -1028,4 +1034,35 @@
     background: var(--lime);
     color: var(--dark-green);
   }
+}
+
+/* Base icon */
+.ui-icon {
+  width: 1em;
+  height: 1em;
+  flex-shrink: 0;
+  fill: none;
+  stroke: currentColor;
+}
+
+/* Floating leaf: override aturan lama yang fill: currentColor */
+.floating-leaf svg {
+  width: 1em;
+  height: 1em;
+  fill: none;
+  stroke: currentColor;
+}
+
+/* Ticker: pemisah titik */
+.ticker-content span.ticker-sep {
+  color: var(--lime);
+  font-size: 5px;
+  background: none;
+  padding: 0;
+}
+.ticker-group span:first-child {
+  background: var(--lime);
+  color: var(--dark-green);
+  padding: 5px 10px;
+  border-radius: 15px;
 }

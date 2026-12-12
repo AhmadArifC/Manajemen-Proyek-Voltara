@@ -1,19 +1,10 @@
 (function () {
   function initializeDriverDashboard() {
-    const onlineSwitch = document.getElementById("ddOnlineSwitch");
-    const onlineText = document.getElementById("ddOnlineText");
-    const radarStatus = document.querySelector(".dd-radar-status");
-    const radarTitle = document.getElementById("ddRadarTitle");
-    const radarOnline = document.getElementById("ddRadarOnline");
-
     const sidebar = document.getElementById("ddSidebar");
-    const mobileMenu = document.getElementById("ddMobileMenu");
-
     const toast = document.getElementById("ddToast");
     const offerList = document.querySelector(".dd-offer-list");
     const emptyOrders = document.getElementById("ddEmptyOrders");
 
-    let isOnline = true;
     let toastTimer = null;
 
     // NOTIFIKASI
@@ -30,49 +21,12 @@
       }, 2800);
     }
 
-    // STATUS ONLINE / OFFLINE
-    function updateStatus() {
-      onlineSwitch.classList.toggle("is-on", isOnline);
-
-      onlineSwitch.setAttribute("aria-pressed", isOnline ? "true" : "false");
-
-      onlineText.textContent = isOnline ? "ONLINE" : "OFFLINE";
-
-      if (radarTitle) {
-        radarTitle.textContent = isOnline
-          ? "Siap Menerima Order"
-          : "Tidak Menerima Order";
-      }
-
-      if (radarOnline) {
-        radarOnline.textContent = isOnline ? "◉ ONLINE" : "○ OFFLINE";
-      }
-
-      if (radarStatus) {
-        radarStatus.classList.toggle("is-offline", !isOnline);
-      }
-
-      showToast(
-        isOnline
-          ? "Status Online aktif. Siap menerima order."
-          : "Status Offline aktif. Order baru tidak diterima.",
-      );
+    // Status online dibaca dari driver-header.js
+    function isDriverOnline() {
+      return window.voltaraDriver ? window.voltaraDriver.isOnline() : true;
     }
 
-    if (onlineSwitch) {
-      onlineSwitch.addEventListener("click", function () {
-        isOnline = !isOnline;
-        updateStatus();
-      });
-    }
-
-    // MENU MOBILE
-    if (mobileMenu && sidebar) {
-      mobileMenu.addEventListener("click", function () {
-        sidebar.classList.toggle("show");
-      });
-    }
-
+    // LINK SIDEBAR
     document.querySelectorAll(".dd-side-link").forEach(function (link) {
       link.addEventListener("click", function () {
         document.querySelectorAll(".dd-side-link").forEach(function (item) {
@@ -106,7 +60,7 @@
         const action = button.dataset.action;
 
         if (action === "accept") {
-          if (!isOnline) {
+          if (!isDriverOnline()) {
             showToast("Aktifkan status Online terlebih dahulu.");
             return;
           }
@@ -121,13 +75,12 @@
         }
 
         if (action === "counter") {
-          if (!isOnline) {
+          if (!isDriverOnline()) {
             showToast("Aktifkan status Online terlebih dahulu.");
             return;
           }
 
           const counter = Number(button.dataset.counter || 0);
-
           const formatted = new Intl.NumberFormat("id-ID").format(counter);
 
           showToast(
@@ -150,15 +103,6 @@
             emptyOrders.hidden = false;
           }
         }
-      });
-    }
-
-    // NOTIFIKASI HEADER
-    const notificationButton = document.getElementById("ddNotification");
-
-    if (notificationButton) {
-      notificationButton.addEventListener("click", function () {
-        showToast("Belum ada notifikasi baru.");
       });
     }
   }

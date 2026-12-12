@@ -2,6 +2,8 @@
 <?php
 require_once __DIR__ . '/../../../bootstrap.php';
 
+$base = BASE_URL;
+
 $user = requirePageLogin('/views/pages/public/login.php');
 setActiveMode('penumpang');
 
@@ -63,7 +65,11 @@ ob_start();
                     </p>
                 </div>
 
-                <div class="heading-icon">▣</div>
+<div class="heading-icon">
+    <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M5 17H3v-5l2-5h14l2 5v5h-2"/><path d="M3 12h18"/><circle cx="7.5" cy="17" r="2"/><circle cx="16.5" cy="17" r="2"/><path d="M9.5 17h5"/>
+    </svg>
+</div>
 
             </div>
 
@@ -90,14 +96,11 @@ ob_start();
                             >
                         </div>
 
-                        <button
-                            type="button"
-                            class="location-action"
-                            id="currentLocation"
-                            title="Gunakan lokasi saat ini"
-                        >
-                            ◎
-                        </button>
+                       <button type="button" class="location-action" id="currentLocation" title="Gunakan lokasi saat ini">
+    <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 2v3"/><path d="M12 19v3"/><path d="M2 12h3"/><path d="M19 12h3"/>
+    </svg>
+</button>
 
                     </div>
 
@@ -105,8 +108,10 @@ ob_start();
                     <div class="location-input destination-input">
 
                         <span class="location-indicator destination-indicator">
-                            ⚑
-                        </span>
+    <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/>
+    </svg>
+</span>
 
                         <div class="location-field">
                             <label for="destination">TUJUAN ANTAR</label>
@@ -122,14 +127,11 @@ ob_start();
                             >
                         </div>
 
-                        <button
-                            type="button"
-                            class="location-action"
-                            id="swapLocation"
-                            title="Tukar lokasi"
-                        >
-                            ↕
-                        </button>
+                        <button type="button" class="location-action" id="swapLocation" title="Tukar lokasi">
+    <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M8 4v16"/><path d="M4 8l4-4 4 4"/><path d="M16 20V4"/><path d="M12 16l4 4 4-4"/>
+    </svg>
+</button>
 
                     </div>
 
@@ -173,9 +175,11 @@ ob_start();
 
             <div class="vehicle-option">
 
-                <div class="vehicle-image">
-                    🚙
-                </div>
+                <img
+    class="vehicle-image"
+    src="<?= $base ?>/public/images/<?= rawurlencode('mobil voltara no bg.png') ?>"
+    alt="VOLTARA CAR"
+>
 
                 <div class="vehicle-description">
 
@@ -269,9 +273,12 @@ ob_start();
 
                 <div class="driver-search-heading">
 
-                    <strong>
-                        ◎ Belum ada penawaran
-                    </strong>
+                   <strong>
+    <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 2v3"/><path d="M12 19v3"/><path d="M2 12h3"/><path d="M19 12h3"/>
+    </svg>
+    Belum ada penawaran
+</strong>
 
                     <span class="bidding-badge">
                         BIDDING AKTIF
@@ -283,8 +290,10 @@ ob_start();
                 <div class="driver-search-status">
 
                     <div class="search-status-icon">
-                        ◎
-                    </div>
+    <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 2v3"/><path d="M12 19v3"/><path d="M2 12h3"/><path d="M19 12h3"/>
+    </svg>
+</div>
 
                     <div class="search-status-info">
 
@@ -313,15 +322,25 @@ ob_start();
 
                     <div class="search-illustration-circle">
 
-                        <span class="search-car">
-                            🚙
-                        </span>
+         <span class="search-car">
+    <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M5 17H3v-5l2-5h14l2 5v5h-2"/><path d="M3 12h18"/><circle cx="7.5" cy="17" r="2"/><circle cx="16.5" cy="17" r="2"/><path d="M9.5 17h5"/>
+    </svg>
+</span>
 
-                        <span class="search-magnifier">
-                            ⌕
-                        </span>
+<span class="search-magnifier">
+    <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>
+    </svg>
+</span>
 
                     </div>
+
+                    <img
+        class="search-illustration-image"
+        src="<?= $base ?>/public/images/Cari.png"
+        alt="Mencari driver"
+    >
 
                     <p id="driverSearchMessage">
                         Lagi mencari Driver...
@@ -333,8 +352,10 @@ ob_start();
                 <div class="driver-search-payment">
 
                     <div class="payment-icon">
-                        ▣
-                    </div>
+    <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01"/><path d="M18 12h.01"/>
+    </svg>
+</div>
 
                     <div>
 
@@ -353,13 +374,12 @@ ob_start();
                 </div>
 
                 <!-- BATALKAN PESANAN -->
-                <button
-                    type="button"
-                    class="cancel-booking-button"
-                    id="cancelBookingButton"
-                >
-                    ⊗ Batalkan Pesanan
-                </button>
+                <button type="button" class="cancel-booking-button" id="cancelBookingButton">
+    <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="9"/><path d="M9 9l6 6"/><path d="M15 9l-6 6"/>
+    </svg>
+    Batalkan Pesanan
+</button>
 
                 <p class="cancel-booking-note">
                     Pencarian driver sedang berlangsung.
@@ -382,9 +402,11 @@ ob_start();
 
         <div class="arrival-driver-profile">
 
-            <div class="arrival-driver-photo" id="arrivalDriverPhoto">
-                👨🏻
-            </div>
+           <div class="arrival-driver-photo" id="arrivalDriverPhoto">
+    <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/>
+    </svg>
+</div>
 
             <div class="arrival-driver-identity">
                 <h2 id="arrivalDriverName">Nama Driver</h2>
@@ -406,23 +428,19 @@ ob_start();
         <!-- KONTAK DRIVER -->
         <div class="arrival-contact">
 
-            <a
-                href="#"
-                id="arrivalWhatsapp"
-                class="arrival-contact-button"
-                target="_blank"
-                rel="noopener"
-            >
-                ☏ Hubungi WhatsApp
-            </a>
+           <a href="#" id="arrivalWhatsapp" class="arrival-contact-button" target="_blank" rel="noopener">
+    <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 12a9 9 0 0 1-13.4 7.8L3 21l1.3-4.4A9 9 0 1 1 21 12z"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.5-2-1-1 .8a4 4 0 0 1-2-2l.8-1-1-2z"/>
+    </svg>
+    Hubungi WhatsApp
+</a>
 
-            <a
-                href="#"
-                id="arrivalPhone"
-                class="arrival-contact-button"
-            >
-                ☎ Telepon Driver
-            </a>
+<a href="#" id="arrivalPhone" class="arrival-contact-button">
+    <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>
+    </svg>
+    Telepon Driver
+</a>
 
         </div>
 
@@ -433,8 +451,11 @@ ob_start();
 
             <div class="arrival-status-box">
 
-                <div class="arrival-status-symbol">♧</div>
-
+<div class="arrival-status-symbol">
+    <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.5 19 2c1 2 2 4.2 2 8 0 5.5-4.8 10-10 10z"/><path d="M2 21c0-3 1.9-5.4 5.1-6C9.5 14.5 12 13 13 12"/>
+    </svg>
+</div>
                 <div class="arrival-status-text">
                     <strong id="arrivalStatusTitle">
                         Driver menuju lokasi kamu
@@ -746,8 +767,11 @@ ob_start();
             <h3>Detail Perjalanan</h3>
 
             <div class="arrival-status-box onboard-status-box">
-                <div class="arrival-status-symbol">🚙</div>
-
+<div class="arrival-status-symbol">
+    <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M5 17H3v-5l2-5h14l2 5v5h-2"/><path d="M3 12h18"/><circle cx="7.5" cy="17" r="2"/><circle cx="16.5" cy="17" r="2"/><path d="M9.5 17h5"/>
+    </svg>
+</div>
                 <div class="arrival-status-text">
                     <strong id="onboardStatusTitle">Status Naik Mobil</strong>
                     <p>Perjalanan Eco-Ride Aktif</p>
@@ -765,8 +789,11 @@ ob_start();
             </div>
 
             <div class="arrival-location">
-                <span class="arrival-location-dot pickup-dot"></span>
-                <div>
+<span class="arrival-location-dot destination-dot">
+    <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/>
+    </svg>
+</span>                <div>
                     <small>TITIK JEMPUT</small>
                     <strong id="onboardPickup">Kopi Kenangan Merr</strong>
                     <p id="onboardPickupDetail">Depan Parkiran</p>
@@ -784,13 +811,21 @@ ob_start();
 
             <div class="arrival-extra-info">
                 <div>
-                    <small>♙ PENUMPANG</small>
-                    <strong id="onboardPassenger"><?= $passengerName ?> (1 Orang)</strong>
+<small>
+    <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/>
+    </svg>
+    PENUMPANG
+</small>                    <strong id="onboardPassenger"><?= $passengerName ?> (1 Orang)</strong>
                 </div>
 
                 <div>
-                    <small>▣ ARMADA</small>
-                    <strong>VOLTARA CAR EV</strong>
+<small>
+    <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M5 17H3v-5l2-5h14l2 5v5h-2"/><path d="M3 12h18"/><circle cx="7.5" cy="17" r="2"/><circle cx="16.5" cy="17" r="2"/><path d="M9.5 17h5"/>
+    </svg>
+    ARMADA
+</small>                    <strong>VOLTARA CAR EV</strong>
                 </div>
             </div>
         </div>
@@ -849,8 +884,12 @@ ob_start();
 
     <div class="offers-heading">
         <div>
-            <strong>◎ Penawaran Driver Masuk</strong>
-            <p id="offersDescription">Menunggu penawaran dari driver...</p>
+<strong>
+    <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8z"/><path d="M10 20a2 2 0 0 0 4 0"/>
+    </svg>
+    Penawaran Driver Masuk
+</strong>            <p id="offersDescription">Menunggu penawaran dari driver...</p>
         </div>
 
         <span class="offers-status" id="offersStatus">
@@ -879,13 +918,12 @@ ob_start();
             </div>
         </div>
 
-        <button
-            type="button"
-            class="confirm-booking-button"
-            id="confirmBookingButton"
-        >
-            ✓ Konfirmasi & Tunggu Driver Menuju Lokasi
-        </button>
+        <button type="button" class="confirm-booking-button" id="confirmBookingButton">
+    <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M20 6L9 17l-5-5"/>
+    </svg>
+    Konfirmasi & Tunggu Driver Menuju Lokasi
+</button>
 
         <button
             type="button"
@@ -1007,9 +1045,11 @@ ob_start();
 
             <div class="benefit-card">
 
-                <div class="benefit-icon protection-icon">
-                    ♧
-                </div>
+               <div class="benefit-icon protection-icon">
+    <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/>
+    </svg>
+</div>
 
                 <div>
                     <strong>
@@ -1027,8 +1067,10 @@ ob_start();
             <div class="benefit-card">
 
                 <div class="benefit-icon price-icon">
-                    $
-                </div>
+    <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="9"/><path d="M14.5 9c-.5-1-1.5-1.5-2.5-1.5-1.4 0-2.5.8-2.5 2s1 1.7 2.5 2 2.5.8 2.5 2-1.1 2-2.5 2c-1 0-2-.5-2.5-1.5"/><path d="M12 6v1.5"/><path d="M12 16.5V18"/>
+    </svg>
+</div>
 
                 <div>
                     <strong>
