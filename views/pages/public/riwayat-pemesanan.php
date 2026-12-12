@@ -1,9 +1,8 @@
-
 <?php
 /**
  * views/pages/public/riwayat-pemesanan.php
  * Halaman Riwayat Pemesanan VOLTARA
- * Front-end only - PHP Native
+ * Data diambil dari database lewat helpers/trip_data.php
  */
 
 require_once __DIR__ . '/../../../bootstrap.php';
@@ -17,68 +16,17 @@ $pageJs    = 'public/riwayat-pemesanan.js';
 $activePage = 'riwayat';
 
 // ========================================
-// DATA CONTOH RIWAYAT PERJALANAN
+// DATA RIWAYAT DARI DATABASE
 // ========================================
 
-$riwayat = [
-    [
-        'tanggal' => '16 Nov 2025',
-        'waktu' => '08:30 WIB',
-        'id' => '#VLT-20251116-44',
-        'jemput' => 'Grand City Mall, Gubeng',
-        'tujuan' => 'Stasiun Surabaya Gubeng Baru (Pintu Barat)',
-        'driver' => 'Pak Joko Santoso',
-        'kendaraan' => 'BYD M6 Superior (L 1890 EV)',
-        'inisial' => 'JS',
-        'status' => 'Selesai',
-        'pembayaran' => 'Bayar Tunai Rp35.000',
-        'harga' => 'Rp35.000',
-        'metode' => 'Tunai'
-    ],
-    [
-        'tanggal' => '12 Nov 2025',
-        'waktu' => '17:45 WIB',
-        'id' => '#VLT-20251112-18',
-        'jemput' => 'Terminal 1 Bandara Internasional Juanda',
-        'tujuan' => 'Lobby Pakuwon Mall Surabaya Barat',
-        'driver' => 'Ibu Rina Wulandari',
-        'kendaraan' => 'Innova Zenix EV (L 1024 EV)',
-        'inisial' => 'RW',
-        'status' => 'Selesai',
-        'pembayaran' => 'QRIS Driver Rp110.000',
-        'harga' => 'Rp110.000',
-        'metode' => 'QRIS'
-    ],
-    [
-        'tanggal' => '08 Nov 2025',
-        'waktu' => '19:15 WIB',
-        'id' => '#VLT-20251108-72',
-        'jemput' => 'Tunjungan Plaza 4 (Lobby Drop-Off)',
-        'tujuan' => 'Graha Family Golf Clubhouse',
-        'driver' => 'Pak Dimas Wahyu',
-        'kendaraan' => 'Hyundai Ioniq 5 (W 1717 EV)',
-        'inisial' => 'DW',
-        'status' => 'Selesai',
-        'pembayaran' => 'Bayar Tunai Rp52.000',
-        'harga' => 'Rp52.000',
-        'metode' => 'Tunai'
-    ],
-    [
-        'tanggal' => '02 Nov 2025',
-        'waktu' => '11:10 WIB',
-        'id' => '#VLT-20251102-05',
-        'jemput' => 'Galaxy Mall 1',
-        'tujuan' => 'RSUD Dr. Soetomo',
-        'driver' => '-',
-        'kendaraan' => '-',
-        'inisial' => '-',
-        'status' => 'Dibatalkan',
-        'pembayaran' => 'Biaya Pembatalan: Rp0 (Bebas Denda)',
-        'harga' => 'Rp0',
-        'metode' => '-',
-        'alasan' => 'Tawaran kesepakatan harga dari driver belum cocok dengan estimasi perjalanan.'
-    ]
-];
+require_once BASE_PATH . '/helpers/trip_data.php';
+
+$trips   = passengerTrips((int) $user['id']);
+$riwayat = $trips['items'];
+$active  = $trips['active'];
+$count   = $trips['count'];
+$months  = $trips['months'];
+$total   = count($riwayat);
 
 // ========================================
 // RENDER HALAMAN
@@ -93,11 +41,9 @@ ob_start();
     <section class="history-heading">
 
         <div class="history-label">
-    <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/>
-    </svg>
-    100% ARMADA LISTRIK MURNI
-</div>
+            <span>⚡</span>
+            100% ARMADA LISTRIK MURNI
+        </div>
 
         <h1>Riwayat Pemesanan &amp; Perjalanan EV</h1>
 
@@ -119,7 +65,7 @@ ob_start();
                 <span class="summary-caption">TOTAL PERJALANAN</span>
 
                 <div class="summary-value">
-                    28 <small>Trip</small>
+                    <?= (int) $count['selesai'] ?> <small>Trip</small>
                 </div>
 
                 <span class="summary-note">
@@ -129,10 +75,8 @@ ob_start();
             </div>
 
             <div class="summary-icon">
-    <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M5 17H3v-5l2-5h14l2 5v5h-2"/><path d="M3 12h18"/><circle cx="7.5" cy="17" r="2"/><circle cx="16.5" cy="17" r="2"/><path d="M9.5 17h5"/>
-    </svg>
-</div>
+                <i class="icon-car">▣</i>
+            </div>
 
         </div>
 
@@ -143,7 +87,7 @@ ob_start();
                 <span class="summary-caption">KESEPAKATAN TARIF</span>
 
                 <div class="summary-value">
-                    18% <small>Rata-rata Lebih Hemat</small>
+                    <?= (int) $trips['avg_saving'] ?>% <small>Rata-rata Lebih Hemat</small>
                 </div>
 
                 <span class="summary-note">
@@ -153,16 +97,19 @@ ob_start();
             </div>
 
             <div class="summary-icon">
-    <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M4 8h15"/><path d="M15 4l4 4-4 4"/><path d="M20 16H5"/><path d="M9 12l-4 4 4 4"/>
-    </svg>
-</div>
+                <i class="icon-money">⇄</i>
+            </div>
 
         </div>
 
     </section>
 
 
+    <?php
+    $activeLabels = ['diterima' => 'PERJALANAN AKTIF • DRIVER MENUJU JEMPUT', 'tiba' => 'PERJALANAN AKTIF • DRIVER SUDAH TIBA', 'berjalan' => 'PERJALANAN AKTIF • MENUJU TUJUAN'];
+    $activeLabel  = $active ? ($activeLabels[$active['status']] ?? 'PERJALANAN AKTIF') : '';
+    ?>
+    <?php if ($active): ?>
     <!-- ACTIVE TRIP -->
     <section class="active-trip-card">
 
@@ -172,16 +119,16 @@ ob_start();
                 <span class="green-dot"></span>
 
                 <span class="active-status-pill">
-                    PERJALANAN AKTIF • MENUJU TUJUAN
+                    <?= htmlspecialchars($activeLabel) ?>
                 </span>
 
                 <span class="active-time">
-                    Hari ini, 14:20 WIB
+                    <?= htmlspecialchars(tripDate($active['created_at']) . ', ' . tripTime($active['created_at'])) ?>
                 </span>
             </div>
 
             <div class="active-trip-id">
-                <span>ID: #VLT-20251118-09</span>
+                <span>ID: #<?= htmlspecialchars(tripReceiptNumber($active)) ?></span>
                 <span class="deal-badge">Deal Mandiri</span>
             </div>
 
@@ -193,20 +140,15 @@ ob_start();
             <!-- DRIVER INFORMATION -->
             <div class="active-driver">
 
-                <div class="driver-photo">
-                    <img
-                        src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150&h=150&fit=crop"
-                        alt="Foto pengemudi"
-                    >
-                </div>
+                <div class="driver-photo"><span class="driver-photo-initial"><?= htmlspecialchars(tripInitials($active['nama_driver'])) ?></span></div>
 
                 <div class="driver-information">
-                    <h3>Pak Hendra Gunawan</h3>
-                    <span>(1.240 Trip EV)</span>
+                    <h3><?= htmlspecialchars($active['nama_driver']) ?></h3>
+                    <span>(<?= (int) $active['jumlah_trip'] ?> Trip EV)</span>
 
                     <div class="driver-vehicle">
-                        Toyota Innova Zenix EV
-                        <span>B 2042 EV</span>
+                        <?= htmlspecialchars($active['merek_tipe']) ?>
+                        <span><?= htmlspecialchars($active['plat_nomor']) ?></span>
                     </div>
                 </div>
 
@@ -221,7 +163,7 @@ ob_start();
 
                     <div>
                         <small>TITIK JEMPUT</small>
-                        <strong>Kopi Kenangan Merr, Surabaya Timur</strong>
+                        <strong><?= htmlspecialchars($active['alamat_jemput']) ?></strong>
                     </div>
                 </div>
 
@@ -231,26 +173,16 @@ ob_start();
 
                     <div>
                         <small>TUJUAN ANTAR</small>
-                        <strong>Kampus UPN Veteran Jawa Timur, Rungkut</strong>
+                        <strong><?= htmlspecialchars($active['alamat_tujuan']) ?></strong>
                     </div>
                 </div>
 
 
-              <div class="route-distance">
-    <span>
-        <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.5 19 2c1 2 2 4.2 2 8 0 5.5-4.8 10-10 10z"/><path d="M2 21c0-3 1.9-5.4 5.1-6C9.5 14.5 12 13 13 12"/>
-        </svg>
-        8,4 km
-    </span>
-    <span>•</span>
-    <span>
-        <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>
-        </svg>
-        Estimasi Tiba: ~12 Menit
-    </span>
-</div>
+                <div class="route-distance">
+                    <span>♧ <?= number_format((float) $active['jarak_km'], 1, ',', '.') ?> km</span>
+                    <span>•</span>
+                    <span>◷ Status: <?= htmlspecialchars($activeLabel) ?></span>
+                </div>
 
             </div>
 
@@ -262,35 +194,21 @@ ob_start();
                     KESEPAKATAN TARIF (DEAL)
                 </span>
 
-                <strong class="active-price">Rp38.000</strong>
+                <strong class="active-price"><?= rupiah((int) $active['harga_sepakat']) ?></strong>
 
-                <small>
-    <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01"/><path d="M18 12h.01"/>
-    </svg>
-    Tunai Pas Saat Sampai
-</small>
+                <small>▣ Tunai Pas Saat Sampai</small>
 
-<button type="button" class="btn-live-map" onclick="showHistoryMessage('Fitur peta live akan dihubungkan dengan sistem lokasi pengemudi.')">
-    <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>
-    </svg>
-    Pantau di Peta Live
-</button>
+                <a href="pesan-kendaraan.php" class="btn-live-map">▣ Pantau di Peta Live</a>
 
-<button type="button" class="btn-whatsapp" onclick="showHistoryMessage('Fitur WhatsApp Driver akan dihubungkan dengan nomor pengemudi.')">
-    <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M21 12a9 9 0 0 1-13.4 7.8L3 21l1.3-4.4A9 9 0 1 1 21 12z"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.5-2-1-1 .8a4 4 0 0 1-2-2l.8-1-1-2z"/>
-    </svg>
-    WhatsApp Driver
-</button>
+                <?php $hp = preg_replace('/\D/', '', (string) $active['hp_driver']); ?>
+                <a href="<?= $hp ? 'https://wa.me/' . htmlspecialchars($hp) : '#' ?>" class="btn-whatsapp" target="_blank" rel="noopener">▤ WhatsApp Driver</a>
 
             </div>
 
         </div>
 
     </section>
-
+    <?php endif; ?>
 
     <!-- FILTER AND SEARCH -->
     <section class="history-toolbar">
@@ -298,20 +216,15 @@ ob_start();
         <div class="history-tabs">
 
             <button class="history-tab active" data-filter="Semua">
-                Semua Status (28)
+                Semua Status (<?= (int) $count['semua'] ?>)
             </button>
 
             <button class="history-tab" data-filter="Selesai">
-                Selesai (24)
+                Selesai (<?= (int) $count['selesai'] ?>)
             </button>
 
             <button class="history-tab" data-filter="Dibatalkan">
-                Dibatalkan (3)
-            </button>
-
-            <button class="history-tab" data-filter="Dalam Perjalanan">
-                <span class="green-dot"></span>
-                Dalam Perjalanan (1)
+                Dibatalkan (<?= (int) $count['dibatalkan'] ?>)
             </button>
 
         </div>
@@ -321,7 +234,9 @@ ob_start();
 
             <select id="historyDateFilter" class="history-date-filter">
                 <option value="all">Semua Waktu</option>
-                <option value="november">November 2025</option>
+                <?php foreach ($months as $key => $label): ?>
+                    <option value="<?= htmlspecialchars($key) ?>"><?= htmlspecialchars($label) ?></option>
+                <?php endforeach; ?>
             </select>
 
             <div class="history-search">
@@ -349,6 +264,7 @@ ob_start();
             <article
                 class="history-item"
                 data-status="<?= htmlspecialchars($item['status']) ?>"
+                data-month="<?= htmlspecialchars($item['bulan']) ?>"
                 data-search="<?= htmlspecialchars(
                     strtolower(
                         $item['jemput'] . ' ' .
@@ -364,11 +280,8 @@ ob_start();
 
                     <div class="history-date">
 
-<span class="history-car-icon">
-    <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M5 17H3v-5l2-5h14l2 5v5h-2"/><path d="M3 12h18"/><circle cx="7.5" cy="17" r="2"/><circle cx="16.5" cy="17" r="2"/><path d="M9.5 17h5"/>
-    </svg>
-</span>
+                        <span class="history-car-icon">▣</span>
+
                         <div>
                             <strong>
                                 <?= htmlspecialchars($item['tanggal']) ?>
@@ -387,12 +300,9 @@ ob_start();
 
                         <?php if ($item['status'] === 'Selesai'): ?>
 
-                           <span class="status-badge completed">
-    <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M20 6L9 17l-5-5"/>
-    </svg>
-    Selesai
-</span>
+                            <span class="status-badge completed">
+                                ✓ Selesai
+                            </span>
 
                         <?php else: ?>
 
@@ -473,19 +383,14 @@ ob_start();
                         <!-- ACTION BUTTONS -->
                         <div class="history-actions">
 
-                           <a href="pesan-kendaraan.php" class="btn-book-again">
-    <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M20 12a8 8 0 1 1-2.3-5.7"/><path d="M20 4v5h-5"/>
-    </svg>
-    Pesan Lagi
-</a>
+                            <a
+                                href="pesan-kendaraan.php"
+                                class="btn-book-again"
+                            >
+                                ↻ Pesan Lagi
+                            </a>
 
-<button type="button" class="btn-receipt" onclick="showReceipt(<?= $index ?>)">
-    <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6"/><path d="M9 12h6"/>
-    </svg>
-    E-Receipt
-</button>
+                            <a href="pemesanan-selesai.php?id=<?= (int) $item['id_pesanan'] ?>" class="btn-receipt">▤ E-Receipt</a>
 
                         </div>
 
@@ -520,12 +425,13 @@ ob_start();
                             </div>
 
 
-                           <button type="button" class="btn-retry" onclick="showHistoryMessage('Silakan masukkan kembali lokasi jemput dan tujuan untuk mencari pengemudi.')">
-    <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M20 12a8 8 0 1 1-2.3-5.7"/><path d="M20 4v5h-5"/>
-    </svg>
-    Cari Ulang Rute
-</button>
+                            <button
+                                type="button"
+                                class="btn-retry"
+                                onclick="showHistoryMessage('Silakan masukkan kembali lokasi jemput dan tujuan untuk mencari pengemudi.')"
+                            >
+                                ↻ Cari Ulang Rute
+                            </button>
 
                         </div>
 
@@ -539,71 +445,29 @@ ob_start();
 
 
         <div class="history-empty" id="historyEmpty" style="display:none;">
-<span>
-    <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>
-    </svg>
-</span>            <h3>Riwayat tidak ditemukan</h3>
+            <span>⌕</span>
+            <h3>Riwayat tidak ditemukan</h3>
             <p>Coba gunakan kata kunci atau status yang berbeda.</p>
         </div>
 
     </section>
 
 
-    <!-- PAGINATION -->
+    <!-- RINGKASAN JUMLAH -->
     <section class="history-pagination">
-
-        <span id="historyCount">
-            Menampilkan 1 – 4 dari total 28 riwayat perjalanan
+        <span id="historyCount" data-total="<?= (int) $total ?>">
+            <?= $total > 0
+                ? 'Menampilkan ' . $total . ' dari total ' . $total . ' riwayat perjalanan'
+                : 'Belum ada riwayat perjalanan' ?>
         </span>
-
-        <div class="pagination-buttons">
-
-            <button type="button" disabled>
-    <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M15 6l-6 6 6 6"/>
-    </svg>
-    Sebelumnya
-</button>
-
-            <button type="button" class="page-number active">
-                1
-            </button>
-
-            <button type="button" class="page-number" onclick="showHistoryMessage('Halaman 2 merupakan contoh tampilan front-end.')">
-                2
-            </button>
-
-            <button type="button" class="page-number" onclick="showHistoryMessage('Halaman 3 merupakan contoh tampilan front-end.')">
-                3
-            </button>
-
-            <span>...</span>
-
-            <button type="button" class="page-number" onclick="showHistoryMessage('Halaman 7 merupakan contoh tampilan front-end.')">
-                7
-            </button>
-
-            <button type="button" onclick="showHistoryMessage('Data halaman berikutnya akan tersedia setelah database terhubung.')">
-    Berikutnya
-    <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M9 6l6 6-6 6"/>
-    </svg>
-</button>
-
-        </div>
-
     </section>
-
 
     <!-- VOLTARA INFORMATION -->
     <section class="history-principle">
 
-       <div class="principle-icon">
-    <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M20 6L9 17l-5-5"/>
-    </svg>
-</div>
+        <div class="principle-icon">
+        ✓
+        </div>
 
         <div>
             <strong>PRINSIP KESEPAKATAN NYATA VOLTARA</strong>

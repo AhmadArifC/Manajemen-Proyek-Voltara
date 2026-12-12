@@ -707,3 +707,32 @@ body {
   background: currentColor;
   vertical-align: middle;
 }
+
+/* ===== ULASAN DRIVER (review/create) ===== */
+.review-card {
+  margin: 24px auto 0;
+  max-width: 1180px;
+  padding: 24px;
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 20px;
+}
+.review-card h2 { margin: 0 0 6px; font-size: 20px; color: #0f172a; }
+.review-card p { margin: 0 0 14px; color: #64748b; }
+.review-stars { display: flex; gap: 6px; margin-bottom: 14px; }
+.review-star {
+  border: 0; background: transparent; cursor: pointer;
+  font-size: 34px; line-height: 1; color: #cbd5e1;
+}
+.review-star.active { color: #f59e0b; }
+.review-star:disabled { cursor: default; }
+.review-card textarea {
+  width: 100%; box-sizing: border-box; padding: 12px 14px; resize: vertical;
+  border: 1px solid #cbd5e1; border-radius: 12px; font: inherit;
+}
+.review-submit {
+  margin-top: 12px; padding: 12px 22px; border: 0; border-radius: 12px;
+  background: #164e3b; color: #fff; font-weight: 700; cursor: pointer;
+}
+.review-submit:disabled { opacity: .5; cursor: not-allowed; }
+.review-message { margin: 10px 0 0; min-height: 20px; }

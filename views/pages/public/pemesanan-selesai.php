@@ -13,6 +13,29 @@ $showHeader = true;
 $showFooter = true;
 $includeMap = false;
 
+require_once BASE_PATH . '/helpers/trip_data.php';
+
+// Struk diambil dari database. ?id=... untuk struk tertentu, tanpa id = perjalanan selesai terakhir.
+$receipt = passengerReceipt((int) $user['id'], (int) ($_GET['id'] ?? 0));
+if (!$receipt) {
+    header('Location: riwayat-pemesanan.php');
+    exit;
+}
+
+$recent = [];
+foreach (passengerRecentTrips((int) $user['id'], 4) as $row) {
+    $recent[] = [
+        'route'   => $row['alamat_jemput'] . ' → ' . $row['alamat_tujuan'],
+        'meta'    => tripDate($row['waktu_selesai'] ?: $row['created_at']) . ', ' . tripTime($row['waktu_selesai'] ?: $row['created_at']) . ' • VOLTARA Car',
+        'status'  => '● SELESAI (' . strtoupper(tripMethodLabel($row['metode_bayar'])) . ')',
+        'price'   => rupiah((int) $row['harga_sepakat']),
+        'current' => (int) $row['id_pesanan'] === $receipt['id_pesanan'],
+    ];
+}
+
+// Aman disisipkan ke dalam <script>
+$jsonFlags = JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_UNICODE;
+
 $passengerName = htmlspecialchars(
     $user['name'] ?? 'Dimas Pratama',
     ENT_QUOTES,
@@ -28,10 +51,8 @@ ob_start();
     <section class="completed-hero-banner">
         <div class="completed-hero-left">
             <div class="completed-hero-check" aria-hidden="true">
-    <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M20 6L9 17l-5-5"/>
-    </svg>
-</div>
+                <i class="fa-solid fa-check"></i>
+            </div>
 
             <div class="completed-hero-copy">
                 <div class="completed-hero-eyebrow">
@@ -46,12 +67,10 @@ ob_start();
             </div>
         </div>
 
-       <a href="pesan-kendaraan.php" class="completed-new-order-btn">
-    <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M12 5v14"/><path d="M5 12h14"/>
-    </svg>
-    Pesan Kendaraan Baru
-</a>
+        <a href="pesan-kendaraan.php" class="completed-new-order-btn">
+            <i class="fa-solid fa-plus" aria-hidden="true"></i>
+            Pesan Kendaraan Baru
+        </a>
     </section>
 
     <!-- GRID KONTEN UTAMA (STRUK KIRI + RIWAYAT KANAN) -->
@@ -77,12 +96,10 @@ ob_start();
                     </div>
 
                     <div class="receipt-status-right">
-                       <span class="receipt-paid-badge">
-    <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/>
-    </svg>
-    STATUS: LUNAS (TUNAI)
-</span>
+                        <span class="receipt-paid-badge">
+                            <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+                            STATUS: LUNAS (TUNAI)
+                        </span>
                         <small id="receiptDateTime">13 Nov 2025 • 11:45 WIB</small>
                     </div>
                 </div>
@@ -92,12 +109,10 @@ ob_start();
                     <div class="receipt-trip-panel-head">
                         <span>DETAIL PERJALANAN ANTAR-KOTA</span>
                         <span class="receipt-vehicle-pill">
-    <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.5 19 2c1 2 2 4.2 2 8 0 5.5-4.8 10-10 10z"/><path d="M2 21c0-3 1.9-5.4 5.1-6C9.5 14.5 12 13 13 12"/>
-    </svg>
-    <strong id="receiptVehicleName">Toyota Innova Zenix EV</strong>
-    <span class="receipt-plate-mini" id="receiptPlateNumber">B 3552 EV</span>
-</span>
+                            <i class="fa-solid fa-leaf" aria-hidden="true"></i>
+                            <strong id="receiptVehicleName">Toyota Innova Zenix EV</strong>
+                            <span class="receipt-plate-mini" id="receiptPlateNumber">B 3552 EV</span>
+                        </span>
                     </div>
 
                     <div class="receipt-route-list">
@@ -111,11 +126,9 @@ ob_start();
                         </div>
 
                         <div class="receipt-route-row">
-                           <span class="receipt-node dest-node" aria-hidden="true">
-    <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>
-    </svg>
-</span>
+                            <span class="receipt-node dest-node" aria-hidden="true">
+                                <i class="fa-solid fa-location-dot"></i>
+                            </span>
                             <div class="receipt-route-info">
                                 <small id="receiptDestLabel">TITIK ANTAR (11:45 WIB)</small>
                                 <strong id="receiptDestTitle">UPN Veteran Jawa Timur</strong>
@@ -149,9 +162,7 @@ ob_start();
                     <div class="receipt-line-item">
                         <span class="receipt-line-label">
                             Kesepakatan Tarif Nego Awal (VOLTARA Car)
-<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    <circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7"/><path d="M12 17h.01"/>
-</svg>
+                            <i class="fa-regular fa-circle-question" aria-hidden="true"></i>
                         </span>
                         <strong id="receiptNegotiatedFare">Rp38.000</strong>
                     </div>
@@ -181,26 +192,20 @@ ob_start();
                 <div class="receipt-actions">
                     <div class="receipt-actions-left">
                         <button type="button" class="receipt-secondary-btn" id="downloadPdfBtn">
-    <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M12 4v11"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/>
-    </svg>
-    Unduh Struk PDF
-</button>
+                            <i class="fa-solid fa-download" aria-hidden="true"></i>
+                            Unduh Struk PDF
+                        </button>
 
-                       <button type="button" class="receipt-secondary-btn" id="sendEmailBtn">
-    <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>
-    </svg>
-    Kirim ke Email
-</button>
+                        <button type="button" class="receipt-secondary-btn" id="sendEmailBtn">
+                            <i class="fa-regular fa-envelope" aria-hidden="true"></i>
+                            Kirim ke Email
+                        </button>
                     </div>
 
                     <a href="pesan-kendaraan.php" class="receipt-primary-btn">
-    <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M5 17H3v-5l2-5h14l2 5v5h-2"/><path d="M3 12h18"/><circle cx="7.5" cy="17" r="2"/><circle cx="16.5" cy="17" r="2"/><path d="M9.5 17h5"/>
-    </svg>
-    Pesan Perjalanan Baru
-</a>
+                        <i class="fa-solid fa-car" aria-hidden="true"></i>
+                        Pesan Perjalanan Baru
+                    </a>
                 </div>
             </div>
         </article>
@@ -209,11 +214,9 @@ ob_start();
         <aside class="recent-history-card">
             <div class="recent-history-head">
                 <h2>
-    <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/><path d="M12 7v5l3 2"/>
-    </svg>
-    Riwayat Perjalanan Terkini
-</h2>
+                    <i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i>
+                    Riwayat Perjalanan Terkini
+                </h2>
                 <a href="riwayat-pemesanan.php" class="recent-history-link">Lihat Semua</a>
             </div>
 
@@ -221,14 +224,13 @@ ob_start();
                 <!-- Diisi dinamis oleh pemesanan-selesai.js (dengan fallback bawaan) -->
                 <div class="history-item-card is-current">
                     <div class="history-item-icon" aria-hidden="true">
-    <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M5 17H3v-5l2-5h14l2 5v5h-2"/><path d="M3 12h18"/><circle cx="7.5" cy="17" r="2"/><circle cx="16.5" cy="17" r="2"/><path d="M9.5 17h5"/>
-    </svg>
-</div>
+                        <i class="fa-solid fa-car"></i>
+                    </div>
                     <div class="history-item-info">
                         <strong>Kopi Kenangan Merr &rarr; UPN Veteran Jatim</strong>
                         <p>Hari Ini, 10:30 WIB • VOLTARA Car</p>
-<span class="history-status-text"><i class="status-dot"></i> SELESAI (TUNAI)</span>                    </div>
+                        <span class="history-status-text">● SELESAI (TUNAI)</span>
+                    </div>
                     <strong class="history-item-price">Rp38.000</strong>
                 </div>
 
@@ -248,7 +250,31 @@ ob_start();
 
     </section>
 
+    <!-- ULASAN DRIVER -->
+    <section class="review-card" id="reviewCard">
+        <?php if ($receipt['reviewed']): ?>
+            <h2>Ulasanmu sudah tersimpan</h2>
+            <p>Terima kasih sudah membantu menjaga kualitas mitra VOLTARA.</p>
+        <?php else: ?>
+            <h2>Beri ulasan untuk <?= htmlspecialchars($receipt['driverName']) ?></h2>
+            <p>Bagaimana perjalananmu tadi? Ulasan tampil di profil driver.</p>
+            <div class="review-stars" id="reviewStars" role="radiogroup" aria-label="Rating">
+                <?php for ($i = 1; $i <= 5; $i++): ?>
+                    <button type="button" class="review-star" data-value="<?= $i ?>" aria-label="<?= $i ?> bintang">★</button>
+                <?php endfor; ?>
+            </div>
+            <textarea id="reviewComment" maxlength="500" rows="3" placeholder="Tulis komentar (opsional)"></textarea>
+            <button type="button" id="reviewSubmit" class="review-submit" disabled>Kirim Ulasan</button>
+            <p class="review-message" id="reviewMessage" role="status"></p>
+        <?php endif; ?>
+    </section>
+
 </main>
+
+<script>
+    window.VOLTARA_RECEIPT = <?= json_encode($receipt, $jsonFlags) ?>;
+    window.VOLTARA_RECENT  = <?= json_encode($recent, $jsonFlags) ?>;
+</script>
 
 <?php
 $content = ob_get_clean();

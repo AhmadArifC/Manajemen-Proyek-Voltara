@@ -282,9 +282,10 @@ function driverNearbyOrders(array $in): array
 
     $s = db()->prepare(
         'SELECT p.id_pesanan, p.alamat_jemput, p.jemput_lat, p.jemput_lng, p.alamat_tujuan, p.jarak_km,
-                p.tarif_min, p.tarif_max, p.harga_awal, p.status, p.created_at,
+                p.tarif_min, p.tarif_max, p.harga_awal, p.status, p.created_at, u.nama AS nama_penumpang,
                 (SELECT o.harga_tawar FROM penawaran o WHERE o.id_pesanan = p.id_pesanan AND o.id_drivers = ? LIMIT 1) AS tawaran_saya
          FROM pesanan p
+         JOIN users u ON u.id_users = p.id_penumpang
          WHERE p.status IN (\'mencari\', \'menawar\')
            AND p.id_penumpang <> ?
            AND p.jemput_lat BETWEEN ? AND ?
@@ -320,7 +321,7 @@ function driverSubmitOffer(array $in): array
     $idPesanan = inputInt($in, 'id_pesanan');
     $harga     = inputInt($in, 'harga_tawar');
 
-    dbTransaction(function (PDO $pdo) use ($driver, $idPesanan, $harga) {
+    dbTransaction(function (PDO $pdo) use ($user, $driver, $idPesanan, $harga) {
         $s = $pdo->prepare('SELECT * FROM pesanan WHERE id_pesanan = ? FOR UPDATE');
         $s->execute([$idPesanan]);
         $order = $s->fetch();

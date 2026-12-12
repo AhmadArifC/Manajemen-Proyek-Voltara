@@ -1,4 +1,3 @@
-
 <?php
 /**
  * views/pages/driver/driver-pendapatan.php
@@ -27,69 +26,13 @@ if (count($nameParts) >= 2) {
     $initials = strtoupper(substr($nameParts[0], 0, 2));
 }
 
-// DATA CONTOH PENDAPATAN
-$transactions = [
-    [
-        'initials' => 'DR',
-        'name' => 'Dita Rahmawati',
-        'distance' => '8.4 km',
-        'pickup' => 'Kopi Kenangan Merr',
-        'destination' => 'Kampus UPN Veteran Jatim',
-        'fare' => 45000,
-        'type' => 'deal',
-        'category' => 'tawar',
-    ],
-    [
-        'initials' => 'BS',
-        'name' => 'Budi Santoso',
-        'distance' => '11.2 km',
-        'pickup' => 'Stasiun Gubeng',
-        'destination' => 'Pakuwon Mall',
-        'fare' => 58000,
-        'type' => 'cash',
-        'category' => 'semua',
-    ],
-    [
-        'initials' => 'SA',
-        'name' => 'Siti Aminah',
-        'distance' => '18.5 km',
-        'pickup' => 'Bandara Juanda T1',
-        'destination' => 'Hotel Majapahit',
-        'fare' => 95000,
-        'type' => 'cash',
-        'category' => 'semua',
-    ],
-    [
-        'initials' => 'RP',
-        'name' => 'Rizky Pratama',
-        'distance' => '5.6 km',
-        'pickup' => 'Tunjungan Plaza',
-        'destination' => 'Universitas Airlangga',
-        'fare' => 32000,
-        'type' => 'cash',
-        'category' => 'rekomendasi',
-    ],
-    [
-        'initials' => 'MS',
-        'name' => 'Maya Sari',
-        'distance' => '12.0 km',
-        'pickup' => 'Galaxy Mall',
-        'destination' => 'Ciputra World',
-        'fare' => 62000,
-        'type' => 'cash',
-        'category' => 'rekomendasi',
-    ],
-];
+// DATA PENDAPATAN DARI DATABASE
+require_once BASE_PATH . '/helpers/trip_data.php';
 
-$weeklyChart = [
-    ['day' => 'Sen', 'amount' => 260000],
-    ['day' => 'Sel', 'amount' => 290000],
-    ['day' => 'Rab', 'amount' => 230000],
-    ['day' => 'Kam', 'amount' => 320000],
-    ['day' => 'Jum', 'amount' => 320000],
-    ['day' => 'Sab', 'amount' => 275000],
-    ['day' => 'Min', 'amount' => 348000],
-];
+$driverRow    = authDriverSummary((int) $user['id']);
+$earn         = driverEarnings((int) ($driverRow['id_drivers'] ?? 0));
+$transactions = $earn['transactions'];
+$weeklyChart  = $earn['weekly'];
 
 function driverIncomeRupiah($amount)
 {
@@ -104,7 +47,7 @@ $pageJs = 'driver/driver-pendapatan.js';
 
 // HEADER DRIVER BERSAMA
 $headerCss = 'driver-dashboard.css';
-$headerJs = 'driver/driver-header.js';
+$headerJs = '';
 
 $activePage = '';
 $isLoginPage = false;
@@ -130,30 +73,21 @@ ob_start();
 
             <a href="<?= htmlspecialchars($base) ?>/views/pages/driver/driver-dashboard.php"
                class="dp-side-link">
-<span class="dp-side-icon">
-    <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 2v3"/><path d="M12 19v3"/><path d="M2 12h3"/><path d="M19 12h3"/>
-    </svg>
-</span>                <span>Orderan Aktif</span>
+                <span class="dp-side-icon">◎</span>
+                <span>Order Aktif</span>
             </a>
 
             <a href="<?= htmlspecialchars($base) ?>/views/pages/driver/driver-pendapatan.php"
                class="dp-side-link active">
-<span class="dp-side-icon">
-    <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01"/><path d="M18 12h.01"/>
-    </svg>
-</span>                <span>Pendapatan & Tunai</span>
+                <span class="dp-side-icon">▣</span>
+                <span>Pendapatan & Tunai</span>
             </a>
 
-                                <a href="<?= htmlspecialchars($base) ?>/views/pages/driver/driver-bantuan.php" class="dp-side-link">
-                <span class="dp-side-icon">
-                    <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7"/><path d="M12 17h.01"/>
-                    </svg>
-                </span>
+            <a href="<?= htmlspecialchars($base) ?>/views/pages/driver/driver-bantuan.php" class="dp-side-link">
+                <span class="dp-side-icon">◉</span>
                 <span>Bantuan Mitra</span>
             </a>
+
         </nav>
 
         <a href="<?= htmlspecialchars($base) ?>/views/pages/landing.php"
@@ -224,12 +158,11 @@ ob_start();
 
                     </div>
 
-                   <button type="button" class="dp-pdf-button" id="dpPrintButton">
-    <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M12 4v11"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/>
-    </svg>
-    Unduh Laporan (PDF)
-</button>
+                    <button type="button"
+                            class="dp-pdf-button"
+                            id="dpPrintButton">
+                        ▣ Unduh Laporan (PDF)
+                    </button>
 
                 </div>
 
@@ -242,43 +175,35 @@ ob_start();
 
                     <div class="dp-stat-card-heading">
                         <span>Total Tunai Diterima<br>(Hari Ini)</span>
-<span class="dp-stat-icon">
-    <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01"/><path d="M18 12h.01"/>
-    </svg>
-</span>                    </div>
+                        <span class="dp-stat-icon">▣</span>
+                    </div>
 
                     <strong class="dp-primary-amount" id="dpMainIncome">
-                        Rp<br>348.000
+                        Rp<br><?= number_format($earn['today_total'], 0, ',', '.') ?>
                     </strong>
 
                     <span class="dp-commission-badge">
                         0% Komisi • 100% Tunai
                     </span>
 
-<small class="dp-growth">
-    <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M7 17L17 7"/><path d="M8 7h9v9"/>
-    </svg>
-    +18% dari kemarin
-</small>
+                    <?php if ($earn['growth'] !== null): ?>
+                        <small class="dp-growth"><?= $earn['growth'] >= 0 ? '↗ +' : '↘ ' ?><?= (int) $earn['growth'] ?>% dari kemarin</small>
+                    <?php endif; ?>
+
                 </article>
 
                 <article class="dp-stat-card">
 
                     <div class="dp-stat-card-heading">
                         <span>Total Perjalanan<br>Selesai</span>
-<span class="dp-stat-icon">
-    <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M5 17H3v-5l2-5h14l2 5v5h-2"/><path d="M3 12h18"/><circle cx="7.5" cy="17" r="2"/><circle cx="16.5" cy="17" r="2"/><path d="M9.5 17h5"/>
-    </svg>
-</span>                    </div>
+                        <span class="dp-stat-icon">⑂</span>
+                    </div>
 
                     <strong class="dp-stat-number" id="dpTripCount">
-                        8 Trip
+                        <?= (int) $earn['today_trips'] ?> Trip
                     </strong>
 
-                    <p>Rata-rata <b>Rp 43.500</b>/trip</p>
+                    <p>Rata-rata <b><?= driverIncomeRupiah($earn['today_avg']) ?></b>/trip</p>
 
                 </article>
 
@@ -286,11 +211,8 @@ ob_start();
 
                     <div class="dp-stat-card-heading">
                         <span>Efisiensi Energi EV</span>
-<span class="dp-stat-icon dp-energy-icon">
-    <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/>
-    </svg>
-</span>                    </div>
+                        <span class="dp-stat-icon dp-energy-icon">ϟ</span>
+                    </div>
 
                     <strong class="dp-stat-number">
                         Rp 28.500
@@ -307,11 +229,8 @@ ob_start();
 
                     <div class="dp-stat-card-heading">
                         <span>Uang Kembalian<br>Disarankan</span>
-<span class="dp-stat-icon">
-    <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <circle cx="9" cy="9" r="6"/><path d="M15 11a6 6 0 1 1-4 8"/>
-    </svg>
-</span>                    </div>
+                        <span class="dp-stat-icon">▣</span>
+                    </div>
 
                     <strong class="dp-change-title">
                         Siap Pecahan<br>Kecil
@@ -346,7 +265,7 @@ ob_start();
                     <div class="dp-chart" id="dpChart">
 
                         <?php
-                        $maxChartAmount = max(array_column($weeklyChart, 'amount'));
+                        $maxChartAmount = max(1, max(array_column($weeklyChart, 'amount')));
                         ?>
 
                         <?php foreach ($weeklyChart as $index => $chart): ?>
@@ -380,12 +299,8 @@ ob_start();
                     </div>
 
                     <div class="dp-chart-total">
-<span>
-    <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01"/><path d="M18 12h.01"/>
-    </svg>
-    Total 7 Hari Terakhir:
-</span>                        <strong>Rp 2.303.000 (100% Tunai)</strong>
+                        <span>▣ &nbsp;Total 7 Hari Terakhir:</span>
+                        <strong>Rp 2.303.000 (100% Tunai)</strong>
                     </div>
 
                 </article>
@@ -393,12 +308,9 @@ ob_start();
                 <!-- TRANSPARANSI KOMISI -->
                 <aside class="dp-transparency-card">
 
-                   <div class="dp-guarantee-label">
-    <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/>
-    </svg>
-    JAMINAN MITRA
-</div>
+                    <div class="dp-guarantee-label">
+                        ✹ JAMINAN MITRA
+                    </div>
 
                     <h2>Transparansi 0% Komisi VOLTARA</h2>
 
@@ -406,7 +318,7 @@ ob_start();
 
                         <div class="dp-breakdown-row">
                             <span>Total Tarif Kesepakatan</span>
-                            <strong>Rp 348.000</strong>
+                            <strong><?= driverIncomeRupiah($earn['today_total']) ?></strong>
                         </div>
 
                         <div class="dp-breakdown-row">
@@ -418,17 +330,14 @@ ob_start();
 
                         <div class="dp-net-income">
                             <span>Penghasilan Bersih<br>di Tangan</span>
-                            <strong>Rp<br>348.000</strong>
+                            <strong>Rp<br><?= number_format($earn['today_total'], 0, ',', '.') ?></strong>
                         </div>
 
                     </div>
 
                     <div class="dp-cash-notice">
-<span>
-    <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <circle cx="12" cy="12" r="9"/><path d="M12 8h.01"/><path d="M11 12h1v4h1"/>
-    </svg>
-</span>                        <p>
+                        <span>ⓘ</span>
+                        <p>
                             Semua transaksi dibayar tunai langsung
                             oleh penumpang di tujuan. Tidak ada saldo tertahan.
                         </p>
@@ -444,7 +353,7 @@ ob_start();
                 <div class="dp-transactions-heading">
 
                     <div>
-                        <h2>Riwayat Transaksi Tunai Hari Ini</h2>
+                        <h2>Riwayat Transaksi Tunai Terbaru (30 Hari)</h2>
                         <p>
                             <?= htmlspecialchars($driverName) ?>
                             • <?= htmlspecialchars($vehicleName) ?>
@@ -476,16 +385,8 @@ ob_start();
                         </div>
 
                         <label class="dp-search-box">
-                        <label class="dp-search-box">
-                            <span>
-                                <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                    <circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>
-                                </svg>
-                            </span>
+                            <span>⌕</span>
                             <input type="search"
-                                   id="dpTransactionSearch"
-                                   placeholder="Cari rute atau penumpang...">
-                        </label>                          <input type="search"
                                    id="dpTransactionSearch"
                                    placeholder="Cari rute atau penumpang...">
                         </label>
@@ -519,11 +420,8 @@ ob_start();
 
                                 <p>
                                     <?= htmlspecialchars($transaction['pickup']) ?>
-<span>
-    <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M5 12h14"/><path d="M13 6l6 6-6 6"/>
-    </svg>
-</span>                                    <?= htmlspecialchars($transaction['destination']) ?>
+                                    <span>→</span>
+                                    <?= htmlspecialchars($transaction['destination']) ?>
                                 </p>
 
                             </div>
@@ -541,7 +439,7 @@ ob_start();
                             </div>
 
                             <div class="dp-transaction-fare">
-                                <small>Tarif Deal</small>
+                                <small><?= htmlspecialchars($transaction['time']) ?></small>
                                 <strong>
                                     <?= driverIncomeRupiah($transaction['fare']) ?>
                                 </strong>
@@ -553,8 +451,8 @@ ob_start();
 
                 </div>
 
-                <div class="dp-no-results" id="dpNoResults" hidden>
-                    Tidak ada transaksi yang sesuai dengan pencarian.
+                <div class="dp-no-results" id="dpNoResults"<?= $transactions ? ' hidden' : '' ?>>
+                    <?= $transactions ? 'Tidak ada transaksi yang sesuai dengan pencarian.' : 'Belum ada perjalanan selesai.' ?>
                 </div>
 
             </section>

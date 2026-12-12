@@ -1324,3 +1324,45 @@ body {
     margin-left: 0;
   }
 }
+
+/* ===== PERJALANAN AKTIF DAN TAWAR BALIK (tersambung API) ===== */
+.dd-active-job {
+  margin-bottom: 20px;
+  padding: 22px;
+  background: #fff;
+  border: 2px solid #16a34a;
+  border-radius: 20px;
+}
+.dd-active-job[hidden] { display: none; }
+.dd-active-head {
+  display: flex; justify-content: space-between; gap: 16px;
+  align-items: flex-start; margin-bottom: 16px;
+}
+.dd-active-head small { color: #16a34a; font-weight: 800; letter-spacing: .04em; }
+.dd-active-head h2 { margin: 4px 0 0; font-size: 22px; }
+.dd-active-fare { text-align: right; }
+.dd-active-fare small { display: block; color: #64748b; font-weight: 700; }
+.dd-active-fare strong { font-size: 24px; color: #0f172a; }
+.dd-active-actions {
+  display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 16px;
+}
+.dd-active-link {
+  padding: 11px 16px; border: 1px solid #cbd5e1; border-radius: 12px;
+  color: #0f172a; text-decoration: none; font-weight: 700; font-size: 14px;
+}
+.dd-active-payment { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: #64748b; }
+.dd-active-payment[hidden] { display: none; }
+.dd-active-payment select { padding: 9px 12px; border: 1px solid #cbd5e1; border-radius: 10px; font: inherit; }
+.dd-active-button {
+  margin-left: auto; padding: 13px 22px; border: 0; border-radius: 12px;
+  background: #16a34a; color: #fff; font-weight: 800; cursor: pointer;
+}
+.dd-active-button:disabled { opacity: .6; cursor: wait; }
+
+.dd-counter-stepper { display: inline-flex; align-items: stretch; gap: 6px; }
+.dd-counter-step {
+  width: 38px; border: 1px solid #cbd5e1; border-radius: 10px;
+  background: #fff; font-size: 18px; font-weight: 800; cursor: pointer;
+}
+.dd-counter-step:disabled { opacity: .4; cursor: not-allowed; }
+.dd-offer-actions button:disabled { opacity: .6; cursor: wait; }

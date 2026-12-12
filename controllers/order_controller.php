@@ -126,9 +126,12 @@ function orderStatus(array $in): array
     }
 
     $driver = null;
-    if ($order['id_drivers'] && in_array($order['status'], ['diterima', 'tiba', 'berjalan'], true)) {
+    if ($order['id_drivers'] && in_array($order['status'], ['diterima', 'tiba', 'berjalan', 'selesai'], true)) {
         $s = db()->prepare(
-            'SELECT u.nama, u.no_hp, d.merek_tipe, d.plat_nomor, d.lat, d.lng, d.updated_at
+            'SELECT u.nama, u.no_hp, d.merek_tipe, d.plat_nomor, d.lat, d.lng, d.updated_at,
+                    (SELECT ROUND(AVG(r.rating), 1) FROM ulasan r WHERE r.id_drivers = d.id_drivers) AS rating,
+                    (SELECT COUNT(*) FROM ulasan r WHERE r.id_drivers = d.id_drivers) AS jumlah_ulasan,
+                    (SELECT COUNT(*) FROM pesanan t WHERE t.id_drivers = d.id_drivers AND t.status = \'selesai\') AS jumlah_trip
              FROM drivers d JOIN users u ON u.id_users = d.id_users
              WHERE d.id_drivers = ?'
         );
@@ -136,7 +139,26 @@ function orderStatus(array $in): array
         $driver = $s->fetch() ?: null;
     }
 
-    return ['order' => $order, 'offers' => $offers, 'driver' => $driver];
+    // Data tambahan setelah perjalanan selesai: waktu, metode bayar, dan status ulasan.
+    $detail      = null;
+    $sudahUlasan = false;
+    if ($order['status'] === 'selesai') {
+        $s = db()->prepare('SELECT waktu_jemput, waktu_selesai, total_bayar, metode_bayar FROM detail_pesanan WHERE id_pesanan = ?');
+        $s->execute([$id]);
+        $detail = $s->fetch() ?: null;
+
+        $s = db()->prepare('SELECT 1 FROM ulasan WHERE id_pesanan = ? LIMIT 1');
+        $s->execute([$id]);
+        $sudahUlasan = (bool) $s->fetchColumn();
+    }
+
+    return [
+        'order'        => $order,
+        'offers'       => $offers,
+        'driver'       => $driver,
+        'detail'       => $detail,
+        'sudah_ulasan' => $sudahUlasan,
+    ];
 }
 
 /** POST. Input: id_pesanan, id_penawaran. */

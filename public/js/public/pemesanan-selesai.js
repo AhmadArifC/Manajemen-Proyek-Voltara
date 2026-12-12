@@ -1,146 +1,95 @@
+/*
+ * public/js/public/pemesanan-selesai.js
+ * Struk perjalanan dari database (window.VOLTARA_RECEIPT diisi oleh pemesanan-selesai.php)
+ * dan pengiriman ulasan lewat API review/create.
+ */
 document.addEventListener("DOMContentLoaded", function () {
+  "use strict";
+
+  const receipt = window.VOLTARA_RECEIPT;
+  const recent = window.VOLTARA_RECENT || [];
+  if (!receipt) return;
+
   function formatRupiah(value) {
-    const num = Number(value) || 0;
-    return "Rp" + num.toLocaleString("id-ID");
+    return "Rp" + (Number(value) || 0).toLocaleString("id-ID");
   }
 
-  function escapeHtml(text) {
-    return String(text || "")
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;");
-  }
-
-  // Ambil data orderan aktif dari sessionStorage / localStorage
-  let activeOrder = null;
-  try {
-    const raw =
-      sessionStorage.getItem("voltara_completed_order") ||
-      localStorage.getItem("voltara_completed_order");
-    if (raw) {
-      activeOrder = JSON.parse(raw);
-    }
-  } catch (err) {
-    activeOrder = null;
-  }
-
-  const defaultOrder = {
-    receiptNumber: "VOL-20251113-882",
-    dateLabel: "13 Nov 2025",
-    pickupTime: "10:30 WIB",
-    finishTime: "11:45 WIB",
-    vehicle: "Toyota Innova Zenix EV",
-    vehicleShort: "VOLTARA Car",
-    plate: "B 3552 EV",
-    pickupTitle: "Kopi Kenangan Merr",
-    pickupAddress: "Jl. Diponegoro No. 1, Kaliwungu, Kec. Jombang",
-    destTitle: "UPN Veteran Jawa Timur",
-    destAddress: "Jl. Rungkut Madya No. 1, Gunung Anyar, Surabaya",
-    distance: "72.4 km",
-    duration: "1j 15m",
-    driverName: "Pak Hendra",
-    price: 38000,
-    statusLabel: "SELESAI (TUNAI)",
-  };
-
-  const order = Object.assign({}, defaultOrder, activeOrder || {});
-
-  // Isi elemen struk sesuai orderan aktif
-  const setText = function (id, val) {
+  function setText(id, value) {
     const el = document.getElementById(id);
-    if (el && val !== undefined && val !== null && String(val).trim() !== "") {
-      el.textContent = val;
+    if (el && value !== undefined && value !== null && String(value).trim() !== "") {
+      el.textContent = value;
     }
-  };
+  }
 
-  setText("receiptNumber", order.receiptNumber);
-  setText("receiptPickupTimeBadge", order.pickupTime);
-  setText("receiptDateTime", order.dateLabel + " • " + order.finishTime);
-  setText("receiptVehicleName", order.vehicle);
-  setText("receiptPlateNumber", order.plate);
-  setText("receiptPickupLabel", "TITIK JEMPUT (" + order.pickupTime + ")");
-  setText("receiptPickupTitle", order.pickupTitle);
-  setText("receiptPickupAddress", order.pickupAddress);
-  setText("receiptDestLabel", "TITIK ANTAR (" + order.finishTime + ")");
-  setText("receiptDestTitle", order.destTitle);
-  setText("receiptDestAddress", order.destAddress);
-  setText("receiptDistance", order.distance);
-  setText("receiptDuration", order.duration);
-  setText("receiptDriverName", order.driverName);
-  setText("receiptNegotiatedFare", formatRupiah(order.price));
-  setText("receiptFinalTotal", formatRupiah(order.price));
+  // ---------- Struk ----------
+  // Alamat dari Nominatim panjang. Bagian sebelum koma pertama dipakai sebagai judul.
+  const pickupTitle = String(receipt.pickup).split(",")[0];
+  const destTitle = String(receipt.dest).split(",")[0];
+
+  setText("receiptNumber", receipt.receiptNumber);
+  setText("receiptPickupTimeBadge", receipt.pickupTime);
+  setText("receiptDateTime", receipt.dateLabel + " • " + receipt.finishTime);
+  setText("receiptVehicleName", receipt.vehicle);
+  setText("receiptPlateNumber", receipt.plate);
+  setText("receiptPickupLabel", "TITIK JEMPUT (" + receipt.pickupTime + ")");
+  setText("receiptPickupTitle", pickupTitle);
+  setText("receiptPickupAddress", receipt.pickup);
+  setText("receiptDestLabel", "TITIK ANTAR (" + receipt.finishTime + ")");
+  setText("receiptDestTitle", destTitle);
+  setText("receiptDestAddress", receipt.dest);
+  setText("receiptDistance", receipt.distance);
+  setText("receiptDuration", receipt.duration);
+  setText("receiptDriverName", receipt.driverName);
+  setText("receiptNegotiatedFare", formatRupiah(receipt.price));
+  setText("receiptFinalTotal", formatRupiah(receipt.price));
   setText(
     "receiptCashNote",
-    "Dibayarkan langsung ke " + order.driverName + " di lokasi",
+    receipt.method === "Tunai"
+      ? "Dibayarkan langsung ke " + receipt.driverName + " di lokasi"
+      : "Dibayar via " + receipt.method + " langsung ke " + receipt.driverName,
   );
 
-  // Render Riwayat Perjalanan Terkini (orderan aktif di paling atas)
+  // ---------- Riwayat terkini ----------
   const historyListEl = document.getElementById("recentHistoryList");
   if (historyListEl) {
-    let historyItems = [];
-    try {
-      const savedHistory = localStorage.getItem("voltara_trip_history");
-      if (savedHistory) {
-        historyItems = JSON.parse(savedHistory);
-      }
-    } catch (e) {
-      historyItems = [];
-    }
+    historyListEl.innerHTML = "";
 
-    const carIcon =
-      '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
-      '<path d="M5 17H3v-5l2-5h14l2 5v5h-2"/><path d="M3 12h18"/><circle cx="7.5" cy="17" r="2"/><circle cx="16.5" cy="17" r="2"/><path d="M9.5 17h5"/></svg>';
+    recent.forEach(function (item) {
+      const card = document.createElement("div");
+      card.className = "history-item-card" + (item.current ? " is-current" : "");
 
-    const currentItem = {
-      route: order.pickupTitle + " → " + order.destTitle,
-      meta:
-        "Hari Ini, " +
-        order.pickupTime +
-        " • " +
-        (order.vehicleShort || "VOLTARA Car"),
-      status: "SELESAI (TUNAI)",
-      price: formatRupiah(order.price),
-      isCurrent: true,
-    };
+      const icon = document.createElement("div");
+      icon.className = "history-item-icon";
+      icon.setAttribute("aria-hidden", "true");
+      const i = document.createElement("i");
+      i.className = "fa-solid " + (item.current ? "fa-car" : "fa-car-side");
+      icon.appendChild(i);
 
-    const previousSample = {
-      route: "SCBD Jakarta → Pondok Indah",
-      meta: "10 Nov 2025, 17:15 WIB • VOLTARA Car",
-      status: "SELESAI",
-      price: "Rp35.000",
-      isCurrent: false,
-    };
+      const info = document.createElement("div");
+      info.className = "history-item-info";
+      const route = document.createElement("strong");
+      route.textContent = item.route;
+      const meta = document.createElement("p");
+      meta.textContent = item.meta;
+      const status = document.createElement("span");
+      status.className = "history-status-text";
+      status.textContent = item.status;
+      info.appendChild(route);
+      info.appendChild(meta);
+      info.appendChild(status);
 
-    const combined = [currentItem].concat(
-      Array.isArray(historyItems) && historyItems.length > 0
-        ? historyItems.slice(0, 3)
-        : [previousSample],
-    );
+      const price = document.createElement("strong");
+      price.className = "history-item-price";
+      price.textContent = item.price;
 
-    historyListEl.innerHTML = combined
-      .map(function (item, idx) {
-        // Hapus "●" jika data lama dari localStorage masih membawanya
-        const statusText = String(item.status || "").replace(/^●\s*/, "");
-
-        return `
-          <div class="history-item-card ${idx === 0 ? "is-current" : ""}">
-            <div class="history-item-icon" aria-hidden="true">${carIcon}</div>
-            <div class="history-item-info">
-              <strong>${escapeHtml(item.route)}</strong>
-              <p>${escapeHtml(item.meta)}</p>
-              <span class="history-status-text">
-                <i class="status-dot"></i> ${escapeHtml(statusText)}
-              </span>
-            </div>
-            <strong class="history-item-price">${escapeHtml(item.price)}</strong>
-          </div>
-        `;
-      })
-      .join("");
+      card.appendChild(icon);
+      card.appendChild(info);
+      card.appendChild(price);
+      historyListEl.appendChild(card);
+    });
   }
 
-  // Tombol Unduh Struk PDF (print dialog)
+  // ---------- Tombol struk ----------
   const downloadPdfBtn = document.getElementById("downloadPdfBtn");
   if (downloadPdfBtn) {
     downloadPdfBtn.addEventListener("click", function () {
@@ -148,15 +97,68 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
-  // Tombol Kirim ke Email (front-end feedback)
   const sendEmailBtn = document.getElementById("sendEmailBtn");
   if (sendEmailBtn) {
     sendEmailBtn.addEventListener("click", function () {
-      alert(
-        "Struk perjalanan " +
-          order.receiptNumber +
-          " telah dijadwalkan untuk dikirim ke email akun kamu.",
-      );
+      // Pengiriman email belum dibuat di backend, jadi jangan berpura-pura terkirim.
+      alert("Fitur kirim struk lewat email belum tersedia. Gunakan tombol Unduh PDF.");
     });
   }
+
+  // ---------- Ulasan (review/create) ----------
+  const stars = Array.from(document.querySelectorAll(".review-star"));
+  const submit = document.getElementById("reviewSubmit");
+  const comment = document.getElementById("reviewComment");
+  const message = document.getElementById("reviewMessage");
+  if (!stars.length || !submit) return;
+
+  let rating = 0;
+
+  function paintStars(value) {
+    stars.forEach(function (star) {
+      star.classList.toggle("active", Number(star.dataset.value) <= value);
+    });
+  }
+
+  stars.forEach(function (star) {
+    star.addEventListener("click", function () {
+      rating = Number(star.dataset.value);
+      paintStars(rating);
+      submit.disabled = false;
+    });
+  });
+
+  submit.addEventListener("click", async function () {
+    if (rating < 1) return;
+    submit.disabled = true;
+    message.textContent = "Mengirim ulasan...";
+
+    try {
+      const response = await fetch((window.VOLTARA_BASE || "") + "/api/index.php?r=review/create", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        credentials: "same-origin",
+        body: JSON.stringify({
+          id_pesanan: receipt.id_pesanan,
+          rating: rating,
+          komentar: comment ? comment.value.trim() : "",
+        }),
+      });
+      const json = await response.json();
+
+      if (!json.ok) {
+        message.textContent = json.message || "Ulasan gagal dikirim.";
+        // 409 = sudah pernah mengulas, tombol tidak perlu aktif lagi
+        submit.disabled = response.status === 409;
+        return;
+      }
+
+      message.textContent = json.data.message || "Terima kasih atas ulasanmu.";
+      stars.forEach(function (star) { star.disabled = true; });
+      if (comment) comment.disabled = true;
+    } catch (error) {
+      message.textContent = "Koneksi bermasalah. Coba kirim lagi.";
+      submit.disabled = false;
+    }
+  });
 });
