@@ -53,7 +53,7 @@ function loadSettings($file, $defaults) {
     return array_merge($defaults, $data);
 }
 
-function jsonResponse($success, $message, $data = []) {
+function pengaturanJson($success, $message, $data = []) {
     header('Content-Type: application/json; charset=utf-8');
 
     echo json_encode([
@@ -76,13 +76,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $request = json_decode(file_get_contents('php://input'), true);
 
     if (!is_array($request)) {
-        jsonResponse(false, 'Format permintaan tidak valid.');
+        pengaturanJson(false, 'Format permintaan tidak valid.');
     }
 
     $csrf = $request['csrf'] ?? '';
 
     if (!hash_equals($_SESSION['volt_csrf'], $csrf)) {
-        jsonResponse(false, 'Sesi keamanan tidak valid. Silakan muat ulang halaman.');
+        pengaturanJson(false, 'Sesi keamanan tidak valid. Silakan muat ulang halaman.');
     }
 
     $action = $request['action'] ?? '';
@@ -130,7 +130,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         ];
 
     } else {
-        jsonResponse(false, 'Aksi tidak dikenali.');
+        pengaturanJson(false, 'Aksi tidak dikenali.');
     }
 
     $saved = file_put_contents(
@@ -140,10 +140,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     );
 
     if ($saved === false) {
-        jsonResponse(false, 'Gagal menyimpan pengaturan. Periksa izin folder storage.');
+        pengaturanJson(false, 'Gagal menyimpan pengaturan. Periksa izin folder storage.');
     }
 
-    jsonResponse(true, 'Pengaturan berhasil disimpan.', $settings);
+    pengaturanJson(true, 'Pengaturan berhasil disimpan.', $settings);
 }
 
 $settings = loadSettings($storageFile, $defaults);

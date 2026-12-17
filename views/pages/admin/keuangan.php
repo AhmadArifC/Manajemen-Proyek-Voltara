@@ -67,7 +67,7 @@ function e($value) {
     return htmlspecialchars((string)$value, ENT_QUOTES, 'UTF-8');
 }
 
-function rupiah($value) {
+function rupiahAdmin($value) {
     return 'Rp ' . number_format((float)$value, 0, ',', '.');
 }
 
@@ -310,7 +310,7 @@ $totalCommission = 0;
                         </div>
                     </div>
 
-                    <h2><?= rupiah($totalRevenue) ?></h2>
+                    <h2><?= rupiahAdmin($totalRevenue) ?></h2>
 
                     <p>100% diterima langsung oleh driver</p>
 
@@ -344,7 +344,7 @@ $totalCommission = 0;
                         </div>
                     </div>
 
-                    <h2><?= rupiah($averageFare) ?></h2>
+                    <h2><?= rupiahAdmin($averageFare) ?></h2>
 
                     <p>Hasil negosiasi penumpang & driver</p>
 
@@ -361,7 +361,7 @@ $totalCommission = 0;
                         </div>
                     </div>
 
-                    <h2><?= rupiah($totalCommission) ?></h2>
+                    <h2><?= rupiahAdmin($totalCommission) ?></h2>
 
                     <p>Kebijakan 0% bebas potongan</p>
 
@@ -477,7 +477,7 @@ $totalCommission = 0;
                                     </td>
 
                                     <td class="fare-cell">
-                                        <?= rupiah($transaction['fare']) ?>
+                                        <?= rupiahAdmin($transaction['fare']) ?>
                                     </td>
 
                                     <td>
@@ -490,7 +490,7 @@ $totalCommission = 0;
                                     </td>
 
                                     <td class="commission-value">
-                                        <?= rupiah($transaction['commission']) ?>
+                                        <?= rupiahAdmin($transaction['commission']) ?>
                                     </td>
 
                                 </tr>
